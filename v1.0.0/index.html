@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch_flow · 중국어 실전 타자·문장 학습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3/dist/index.js"></script>
+<style>
+:root{
+  --bg:#f5f2ec; --panel:#fffdf9; --ink:#1f1d1a; --ink2:#5d5850; --ink3:#958e83; --line:#e4ddd1;
+  --accent:#b8402e; --accent-soft:#f6e4df; --ok:#2f7a5f; --ok-soft:#e1efe8; --ng:#c43b33; --ng-soft:#f8e1de;
+  --warn:#a8741a; --warn-soft:#f6ecd6; --blue:#36618e; --blue-soft:#e2ebf4;
+  --r:12px; --zh:'Noto Sans SC','Microsoft YaHei',sans-serif; --kr:'Noto Sans KR','Malgun Gothic',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--kr);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:224px 1fr;min-height:100vh}
+aside{background:#1f1d1a;color:#e9e4da;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+.brand .seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:'Noto Serif SC',serif;font-size:21px}
+.brand b{font-size:17px;letter-spacing:.02em;display:block}
+.brand small{color:#a39b8e;font-size:11.5px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;cursor:pointer;color:#d6d0c4;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:#2c2925}
+.nav.on{background:#38332d;color:#fff}
+.nav .ic{width:20px;text-align:center;opacity:.85}
+.nav .cnt{margin-left:auto;background:var(--accent);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;line-height:18px}
+aside .foot{margin-top:auto;font-size:11.5px;color:#8a8377;padding:10px}
+main{padding:30px 38px 60px;max-width:1080px;width:100%}
+h1{font-size:23px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 12px}
+.sub{color:var(--ink2);margin:0 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.tile .k{font-size:12.5px;color:var(--ink2)}
+.tile .v{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.tile .v small{font-size:13px;font-weight:500;color:var(--ink3);margin-left:3px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#cbbfae}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#a33726}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ng{background:var(--ng);border-color:var(--ng);color:#fff}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn.ghost{background:none;border-color:transparent;color:var(--ink2)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+.muted{color:var(--ink3)}
+.tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;background:#efe9df;color:var(--ink2)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.ng{background:var(--ng-soft);color:var(--ng)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.blue{background:var(--blue-soft);color:var(--blue)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+input[type=text],input[type=number],select,textarea{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical}
+.zh{font-family:var(--zh)}
+.py{font-family:var(--kr);color:var(--blue)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--ink3);font-weight:500}
+/* mode cards */
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.mode{display:flex;flex-direction:column;justify-content:flex-start;border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:16px;cursor:pointer;text-align:left;transition:.15s}
+.mode:hover{border-color:var(--accent);transform:translateY(-1px)}
+.mode .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.mode b{display:block;margin:2px 0 4px}
+.mode p{margin:0;font-size:12.5px;color:var(--ink2)}
+.mode.off{opacity:.5;cursor:default}.mode.off:hover{transform:none;border-color:var(--line)}
+.chk{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.chk.on{border-color:var(--accent);background:var(--accent-soft)}
+.chk input{margin-top:4px}
+/* session */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.prog{flex:1;height:6px;background:#e8e1d5;border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:.3s}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px 34px}
+.instr{font-size:13px;color:var(--ink2);margin-bottom:14px}
+.target{font-family:var(--zh);font-size:38px;line-height:1.9;letter-spacing:.04em;margin:4px 0 6px;word-break:break-all}
+.target .c{position:relative;display:inline-block;cursor:pointer;border-radius:4px;transition:color .1s}
+.target .c:hover{background:#f1ebe1}
+.target .c.done{color:var(--ok)}.target .c.bad{color:var(--ng);background:var(--ng-soft)}.target .c.todo{color:var(--ink)}
+.target .c .rt{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:12px;font-family:var(--kr);color:var(--blue);white-space:nowrap;letter-spacing:0}
+.target .p{color:var(--ink3)}
+.blank{display:inline-block;min-width:2.2em;border-bottom:3px solid var(--accent);margin:0 .12em;text-align:center;color:var(--accent)}
+.pyline{font-size:16px;color:var(--blue);min-height:24px;letter-spacing:.02em}
+.koline{font-size:15px;color:var(--ink2);min-height:22px}
+.scene{font-size:64px;line-height:1.1;margin-bottom:6px}
+.answer{width:100%;font-family:var(--zh);font-size:24px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;margin-top:18px}
+.answer:focus{border-color:var(--ink)}
+.answer.okb{border-color:var(--ok);background:#f6fbf8}.answer.ngb{border-color:var(--ng)}
+.livebar{height:4px;background:#eee7dc;border-radius:9px;margin-top:8px;overflow:hidden}
+.livebar i{display:block;height:100%;background:var(--ok);width:0;transition:width .12s}
+.livebar.bad i{background:var(--ng)}
+.ime{font-size:12px;color:var(--ink3);margin-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+.ime .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#cfc6b8;margin-right:5px;vertical-align:1px}
+.ime .dot.on{background:var(--warn)}
+.hints{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fb{margin-top:20px;border-radius:12px;padding:18px 20px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft)}.fb.ng{background:var(--ng-soft)}.fb.pend{background:var(--warn-soft)}
+.fb .st{font-weight:700;font-size:17px;margin-bottom:8px}
+.fb .ans{font-family:var(--zh);font-size:22px}
+.diff span{font-family:var(--zh);font-size:22px}
+.diff .eq{color:var(--ok)}.diff .del{color:var(--ng);text-decoration:underline wavy;text-underline-offset:5px}.diff .ins{color:var(--ink3);text-decoration:line-through;font-size:16px}
+.diff.py span{font-family:var(--kr);font-size:17px;margin-right:6px}
+.meta{font-size:12.5px;color:var(--ink2);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.keys{font-size:12px;color:var(--ink3);margin-top:16px;text-align:center}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;background:#fff;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.star{cursor:pointer;color:#cfc6b8;font-size:17px;border:0;background:none;padding:0}
+.star.on{color:#d99a1e}
+.lv{font-family:var(--mono);font-size:11.5px;border-radius:6px;padding:1px 6px;background:#efe9df}
+.lv5{background:var(--ok);color:#fff}.lv4{background:#5f9a7f;color:#fff}.lv3{background:var(--ok-soft);color:var(--ok)}.lv2{background:var(--blue-soft);color:var(--blue)}.lv1{background:var(--warn-soft);color:var(--warn)}
+.modal{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.show{display:flex}
+.modal .card{width:min(620px,92vw);max-height:88vh;overflow:auto}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+.bars{display:flex;align-items:flex-end;gap:5px;height:130px;padding-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bars .b i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.bars .b i.z{background:#e4ddd1}
+.bars .b span{font-size:10.5px;color:var(--ink3)}
+.hbar{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.hbar .t{height:9px;background:#eee7dc;border-radius:9px;overflow:hidden}
+.hbar .t i{display:block;height:100%;background:var(--ok)}
+.empty{padding:30px;text-align:center;color:var(--ink3)}
+.sec{margin-top:26px}
+.note{font-size:12.5px;color:var(--ink2);background:#f0ebe2;border-radius:9px;padding:10px 12px}
+.selfgrade{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.exlist{margin:6px 0 0;padding-left:18px;font-family:var(--zh);font-size:17px}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}main{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="seal">流</div><div><b>Ch_flow</b><small>중국어 실전 타자·문장</small></div></div>
+    <button class="nav" data-v="home"><span class="ic">⌂</span>대시보드</button>
+    <button class="nav" data-v="setup"><span class="ic">▶</span>학습 시작</button>
+    <button class="nav" data-v="library"><span class="ic">文</span>문장 라이브러리</button>
+    <button class="nav" data-v="wrong"><span class="ic">✎</span>오답노트<span class="cnt" id="wrongCnt" hidden></span></button>
+    <button class="nav" data-v="stats"><span class="ic">▤</span>학습 기록</button>
+    <button class="nav" data-v="settings"><span class="ic">⚙</span>설정</button>
+    <div class="foot" id="footInfo"></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* =========================================================
+   기본 데이터
+   [id, 한자, 병음(한자 1자당 1음절), 단어 구분, 한국어 뜻, 분류, 난이도]
+   ========================================================= */
+const CATS=['일상생활','친구·인간관계','취미·운동','회사·게임 개발','SNS·인터넷 문화','여행','개인 문장집'];
+const BUILTIN=[
+['s01','我今天想去攀岩。','wǒ jīn tiān xiǎng qù pān yán','我 今天 想 去 攀岩','나 오늘 클라이밍 가고 싶어.','취미·운동',1],
+['s02','我喜欢攀岩。','wǒ xǐ huan pān yán','我 喜欢 攀岩','나는 클라이밍을 좋아해.','취미·운동',1],
+['s03','我今天去公司。','wǒ jīn tiān qù gōng sī','我 今天 去 公司','나 오늘 회사에 가.','회사·게임 개발',1],
+['s04','我今天想喝咖啡。','wǒ jīn tiān xiǎng hē kā fēi','我 今天 想 喝 咖啡','나 오늘 커피 마시고 싶어.','일상생활',1],
+['s05','今天天气很好。','jīn tiān tiān qì hěn hǎo','今天 天气 很 好','오늘 날씨가 좋아.','일상생활',1],
+['s06','我昨天看了电影。','wǒ zuó tiān kàn le diàn yǐng','我 昨天 看 了 电影','나 어제 영화 봤어.','일상생활',1],
+['s07','你吃饭了吗？','nǐ chī fàn le ma','你 吃饭 了 吗','밥 먹었어?','친구·인간관계',1],
+['s08','你周末有空吗？','nǐ zhōu mò yǒu kòng ma','你 周末 有 空 吗','주말에 시간 있어?','친구·인간관계',1],
+['s09','我们一起去攀岩吧！','wǒ men yì qǐ qù pān yán ba','我们 一起 去 攀岩 吧','우리 같이 클라이밍 가자!','취미·운동',2],
+['s10','下午两点怎么样？','xià wǔ liǎng diǎn zěn me yàng','下午 两 点 怎么样','오후 두 시 어때?','친구·인간관계',2],
+['s11','好啊！几点见面？','hǎo a jǐ diǎn jiàn miàn','好 啊 几 点 见面','좋아! 몇 시에 만나?','친구·인간관계',1],
+['s12','我每天坐地铁上班。','wǒ měi tiān zuò dì tiě shàng bān','我 每天 坐 地铁 上班','나는 매일 지하철로 출근해.','일상생활',2],
+['s13','我有点累。','wǒ yǒu diǎn lèi','我 有点 累','나 좀 피곤해.','일상생활',1],
+['s14','这个多少钱？','zhè ge duō shao qián','这个 多少 钱','이거 얼마예요?','여행',1],
+['s15','我想要一杯冰美式。','wǒ xiǎng yào yì bēi bīng měi shì','我 想要 一 杯 冰 美式','아이스 아메리카노 한 잔 주세요.','여행',2],
+['s16','请问，地铁站在哪里？','qǐng wèn dì tiě zhàn zài nǎ lǐ','请问 地铁站 在 哪里','실례지만, 지하철역이 어디예요?','여행',2],
+['s17','可以刷卡吗？','kě yǐ shuā kǎ ma','可以 刷卡 吗','카드 결제 되나요?','여행',1],
+['s18','我要去机场。','wǒ yào qù jī chǎng','我 要 去 机场','공항에 가려고요.','여행',1],
+['s19','这个特效太亮了。','zhè ge tè xiào tài liàng le','这个 特效 太 亮 了','이 이펙트 너무 밝아요.','회사·게임 개발',2],
+['s20','我们明天开会吧。','wǒ men míng tiān kāi huì ba','我们 明天 开会 吧','우리 내일 회의해요.','회사·게임 개발',2],
+['s21','这个版本还有问题。','zhè ge bǎn běn hái yǒu wèn tí','这个 版本 还 有 问题','이 버전 아직 문제가 있어요.','회사·게임 개발',2],
+['s22','我已经改好了。','wǒ yǐ jīng gǎi hǎo le','我 已经 改 好 了','이미 다 수정했어요.','회사·게임 개발',2],
+['s23','你可以帮我看一下吗？','nǐ kě yǐ bāng wǒ kàn yí xià ma','你 可以 帮 我 看 一下 吗','좀 봐줄 수 있어요?','회사·게임 개발',2],
+['s24','颜色再暗一点。','yán sè zài àn yì diǎn','颜色 再 暗 一点','색을 조금 더 어둡게요.','회사·게임 개발',2],
+['s25','笑死我了。','xiào sǐ wǒ le','笑 死 我 了','웃겨 죽겠다.','SNS·인터넷 문화',1],
+['s26','太可爱了吧！','tài kě ài le ba','太 可爱 了 吧','너무 귀엽잖아!','SNS·인터넷 문화',1],
+['s27','这也太好看了！','zhè yě tài hǎo kàn le','这 也 太 好看 了','이거 진짜 예쁘다!','SNS·인터넷 문화',1],
+['s28','我也想去！','wǒ yě xiǎng qù','我 也 想 去','나도 가고 싶어!','SNS·인터넷 문화',1],
+['s29','我是韩国人。','wǒ shì hán guó rén','我 是 韩国 人','저는 한국 사람이에요.','친구·인간관계',1],
+['s30','很高兴认识你。','hěn gāo xìng rèn shi nǐ','很 高兴 认识 你','만나서 반가워요.','친구·인간관계',1],
+['s31','我最近很忙。','wǒ zuì jìn hěn máng','我 最近 很 忙','나 요즘 바빠.','친구·인간관계',1],
+['s32','你最近怎么样？','nǐ zuì jìn zěn me yàng','你 最近 怎么样','요즘 어떻게 지내?','친구·인간관계',1],
+['s33','我周末常常去爬山。','wǒ zhōu mò cháng cháng qù pá shān','我 周末 常常 去 爬山','나는 주말에 자주 등산 가.','취미·운동',2],
+['s34','我在学中文。','wǒ zài xué zhōng wén','我 在 学 中文','나는 중국어를 배우고 있어.','일상생활',1],
+['s35','她们在聊天。','tā men zài liáo tiān','她们 在 聊天','그녀들은 수다 떨고 있어.','일상생활',1],
+['s36','我去过上海。','wǒ qù guo shàng hǎi','我 去 过 上海','나 상하이 가 봤어.','여행',2],
+['s37','我一般十二点睡觉。','wǒ yì bān shí èr diǎn shuì jiào','我 一般 十二 点 睡觉','나는 보통 12시에 자.','일상생활',2],
+['s38','明天可能会下雨。','míng tiān kě néng huì xià yǔ','明天 可能 会 下雨','내일 비가 올 수도 있어.','일상생활',2],
+['s39','我喝了两杯咖啡。','wǒ hē le liǎng bēi kā fēi','我 喝 了 两 杯 咖啡','나 커피 두 잔 마셨어.','일상생활',2],
+['s40','今天的训练很累。','jīn tiān de xùn liàn hěn lèi','今天 的 训练 很 累','오늘 운동 힘들었어.','취미·운동',2],
+['s41','我想买一本书。','wǒ xiǎng mǎi yì běn shū','我 想 买 一 本 书','책 한 권 사고 싶어.','일상생활',1],
+['s42','他会说中文。','tā huì shuō zhōng wén','他 会 说 中文','그는 중국어를 할 줄 알아.','친구·인간관계',1],
+['s43','这家餐厅很有名。','zhè jiā cān tīng hěn yǒu míng','这 家 餐厅 很 有名','이 식당 유명해.','여행',2],
+['s44','下次再一起玩吧。','xià cì zài yì qǐ wán ba','下次 再 一起 玩 吧','다음에 또 같이 놀자.','친구·인간관계',2],
+['s45','这个动作有点慢。','zhè ge dòng zuò yǒu diǎn màn','这个 动作 有点 慢','이 동작 좀 느려요.','회사·게임 개발',2],
+];
+
+/* 문장 변형 문제 (05) */
+const TRANSFORMS=[
+ {id:'t1',sid:'s03',base:'我今天去公司。',items:[
+  {cond:'今天 → 明天',ans:['我明天去公司。']},
+  {cond:'부정: 不',ans:['我今天不去公司。']},
+  {cond:'의문: 吗 (주어 我 유지)',ans:['我今天去公司吗？']},
+  {cond:'의향: 想',ans:['我今天想去公司。']},
+  {cond:'주어: 我 → 他',ans:['他今天去公司。']},
+  {cond:'완료: 了',ans:['我今天去公司了。','我今天去了公司。']}]},
+ {id:'t2',sid:'s02',base:'我喜欢攀岩。',items:[
+  {cond:'정도: 很',ans:['我很喜欢攀岩。']},
+  {cond:'부정: 不',ans:['我不喜欢攀岩。']},
+  {cond:'의문: 吗 (주어 → 你)',ans:['你喜欢攀岩吗？']},
+  {cond:'정반의문문 (주어 → 你)',ans:['你喜欢不喜欢攀岩？','你喜不喜欢攀岩？']},
+  {cond:'주어: 我们 + 都',ans:['我们都喜欢攀岩。']}]},
+ {id:'t3',sid:'s06',base:'我昨天看了电影。',items:[
+  {cond:'부정: 没',ans:['我昨天没看电影。','我昨天没有看电影。']},
+  {cond:'의문: 吗 (주어 → 你)',ans:['你昨天看了电影吗？','你昨天看电影了吗？']},
+  {cond:'목적어: 电影 → 书',ans:['我昨天看了书。']},
+  {cond:'경험: 过 (昨天 삭제)',ans:['我看过电影。']}]},
+ {id:'t4',sid:'s34',base:'我在学中文。',items:[
+  {cond:'부정: 没',ans:['我没在学中文。','我没有在学中文。']},
+  {cond:'의문: 吗 (주어 → 你)',ans:['你在学中文吗？']},
+  {cond:'시간 추가: 现在',ans:['我现在在学中文。']},
+  {cond:'在 → 想 (진행 → 의향)',ans:['我想学中文。']}]},
+ {id:'t5',sid:'s39',base:'我喝了两杯咖啡。',items:[
+  {cond:'수량: 两 → 三',ans:['我喝了三杯咖啡。']},
+  {cond:'목적어: 咖啡 → 茶',ans:['我喝了两杯茶。']},
+  {cond:'의문사: 几 (주어 → 你)',ans:['你喝了几杯咖啡？']},
+  {cond:'축소: 수량 삭제',ans:['我喝了咖啡。']}]},
+ {id:'t6',sid:'s31',base:'我最近很忙。',items:[
+  {cond:'부정: 不',ans:['我最近不忙。','我最近不太忙。']},
+  {cond:'의문: 吗 (주어 → 你)',ans:['你最近忙吗？','你最近很忙吗？']},
+  {cond:'정도: 很 → 太 ……了',ans:['我最近太忙了。']},
+  {cond:'주어: 我 → 我们 + 都',ans:['我们最近都很忙。']}]},
+];
+
+/* 문장 완성 (02) */
+const COMPLETES=[
+ {id:'c1',sid:'s04',scene:'☕🧾',desc:'카페 메뉴판 앞',tpl:'我今天想喝___。',ans:['咖啡','茶','水','奶茶','冰美式','美式','拿铁','果汁','啤酒','一杯咖啡','绿茶','可乐']},
+ {id:'c2',sid:'s02',scene:'🧗‍♀️🏃‍♂️🎮',desc:'취미 이야기',tpl:'我喜欢___。',ans:['攀岩','爬山','运动','跑步','游泳','看电影','喝咖啡','玩游戏','听音乐','看书','旅行','画画','打篮球','踢足球']},
+ {id:'c3',sid:'s12',scene:'🚇🚌🏢',desc:'출근길',tpl:'我每天坐___上班。',ans:['地铁','公交车','公交','出租车','车','公共汽车']},
+ {id:'c4',sid:'s38',scene:'🌥️🌧️❄️',desc:'내일 날씨 예보',tpl:'明天可能会___。',ans:['下雨','下雪','很冷','很热','刮风','变冷','晴天','阴天']},
+ {id:'c5',sid:'s13',scene:'😴🥱',desc:'퇴근 후 소파에서',tpl:'我有点___。',ans:['累','困','饿','忙','冷','热','渴','不舒服','紧张','无聊']},
+ {id:'c6',scene:'🎬🧗‍♀️🛋️',desc:'주말 계획',tpl:'周末我想___。',ans:['看电影','去攀岩','睡觉','在家休息','休息','去爬山','见朋友','玩游戏','去咖啡厅','逛街','去旅行']},
+ {id:'c7',sid:'s19',scene:'✨💥🖥️',desc:'이펙트 리뷰 중',tpl:'这个特效太___了。',ans:['亮','暗','慢','快','大','小','夸张','复杂','简单','多','少','好看']},
+ {id:'c8',sid:'s41',scene:'🛍️📚',desc:'쇼핑하는 중',tpl:'我想买___。',ans:['一本书','书','衣服','一件衣服','咖啡','手机','鞋','一双鞋','水','电脑']},
+];
+
+/* 이미지·상황 (03) */
+const SITUATIONS=[
+ {id:'q1',scene:'👩‍🦰☕💬👩',desc:'카페에서 두 여자가 대화하고 있다',q:'她们在做什么？',ex:['她们在聊天。','她们在喝咖啡。']},
+ {id:'q2',scene:'🧗‍♀️🧱',desc:'여자가 실내 클라이밍을 하고 있다',q:'她喜欢什么运动？',ex:['她喜欢攀岩。']},
+ {id:'q3',scene:'🌧️☂️🚶',desc:'비가 와서 우산을 쓰고 걷는다',q:'今天天气怎么样？',ex:['今天下雨。','今天天气不好。','今天在下雨。']},
+ {id:'q4',scene:'🍜😋',desc:'국수를 맛있게 먹고 있다 (상대가 나에게 묻는다)',q:'你在做什么？',ex:['我在吃饭。','我在吃面条。','我在吃面。']},
+ {id:'q5',scene:'💻😩🌙',desc:'밤늦게 사무실에서 일하는 중 (상대가 나에게 묻는다)',q:'你怎么了？',ex:['我在加班。','我很累。','我有点累。']},
+ {id:'q6',scene:'✈️🧳🚕',desc:'캐리어를 끌고 택시를 탄다 (기사가 묻는다)',q:'你要去哪儿？',ex:['我要去机场。','去机场。']},
+ {id:'q7',scene:'📱🗓️👋',desc:'친구가 주말 약속을 잡으려고 메시지를 보냈다',q:'你周末有空吗？',ex:['有啊，怎么了？','有空。','没有空，我很忙。']},
+ {id:'q8',scene:'🛒💳❓',desc:'계산대에서 카드로 결제하고 싶다',q:'你想问店员什么？',ex:['可以刷卡吗？','能刷卡吗？']},
+];
+
+const POS={
+ '了':'조사','吗':'조사','吧':'조사','过':'조사','的':'조사','啊':'조사','呢':'조사','着':'조사',
+ '想':'조동사','要':'조동사','会':'조동사','可以':'조동사','可能':'조동사','能':'조동사','想要':'조동사',
+ '杯':'양사','本':'양사','家':'양사','个':'양사','点':'양사','次':'양사','件':'양사','双':'양사',
+ '去':'동사','喝':'동사','看':'동사','吃饭':'동사','坐':'동사','上班':'동사','喜欢':'동사','有':'동사','是':'동사','学':'동사','买':'동사','说':'동사','玩':'동사','改':'동사','帮':'동사','开会':'동사','聊天':'동사','睡觉':'동사','见面':'동사','认识':'동사','下雨':'동사','刷卡':'동사','爬山':'동사','请问':'동사','在':'동사/개사',
+ '很':'부사','也':'부사','太':'부사','再':'부사','都':'부사','还':'부사','已经':'부사','常常':'부사','一起':'부사','有点':'부사','一般':'부사',
+ '好':'형용사','累':'형용사','忙':'형용사','亮':'형용사','暗':'형용사','慢':'형용사','可爱':'형용사','好看':'형용사','高兴':'형용사','有名':'형용사','冰':'형용사',
+ '公司':'명사','咖啡':'명사','电影':'명사','天气':'명사','地铁':'명사','周末':'명사','机场':'명사','特效':'명사','版本':'명사','问题':'명사','颜色':'명사','中文':'명사','上海':'명사','训练':'명사','书':'명사','餐厅':'명사','动作':'명사','钱':'명사','地铁站':'명사','韩国':'명사','人':'명사','攀岩':'명사','美式':'명사','空':'명사',
+ '今天':'시간사','明天':'시간사','昨天':'시간사','下午':'시간사','最近':'시간사','每天':'시간사','下次':'시간사',
+ '两':'수사','一':'수사','十二':'수사','几':'의문사','哪里':'의문사','怎么样':'의문사','多少':'의문사',
+};
+const PRON=new Set(['我','你','他','她','我们','她们','你们','他们','这','这个','那','那个']);
+
+const MODES={
+ copy:{n:'01',name:'문장 따라 쓰기',desc:'제시 문장을 한자나 영문 병음으로 그대로 입력'},
+ complete:{n:'02',name:'문장 완성하기',desc:'앞부분과 상황을 보고 뒷부분을 직접 작성'},
+ situation:{n:'03',name:'이미지·상황 표현',desc:'장면과 중국어 질문에 중국어로 답하기'},
+ blank:{n:'04',name:'빈칸 채우기',desc:'문맥에 맞는 한자를 빈칸에 입력'},
+ transform:{n:'05',name:'문장 변형하기',desc:'조건에 맞춰 기본 문장을 바꿔 쓰기'},
+ dictation:{n:'06',name:'듣고 받아쓰기',desc:'음성만 듣고 문장 입력'},
+ messenger:{n:'07',name:'메신저 대화',desc:'AI 대화 상대 연결이 필요해 준비 중이에요',off:true},
+};
+const ERR={input:'입력·철자 오류',vocab:'어휘·문법 오류',order:'어순 오류',listen:'청취 오류 의심',improve:'표현 개선',hint:'힌트 의존·입력 지연'};
+const LVNAME=['미학습','힌트가 있어야 입력 가능','보고 따라 입력 가능','완성·빈칸 가능','변형·응용 가능','새 상황에서 스스로 표현'];
+const INTERVALS=[1,3,7,14,30];
+const DAY=86400000;
+const DEFAULTS={pyHint:false,koHint:false,liveMark:true,gradePunct:false,count:10,reviewRatio:30,slowPerChar:3,rate:1,voice:'',blankCount:1,autoNext:false,autoSpeak:true};
+
+/* =========================================================
+   저장소
+   ========================================================= */
+const KEY='chflow_v1';
+let S=load();
+function load(){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!s){
+    s={v:1,sentences:[],attempts:[],reviews:{},accepted:{},weak:{},daily:{},resolved:{},settings:{...DEFAULTS},builtinSeen:[]};
+  }
+  s.settings={...DEFAULTS,...(s.settings||{})};
+  ['attempts'].forEach(k=>s[k]=s[k]||[]);
+  ['reviews','accepted','weak','daily','resolved'].forEach(k=>s[k]=s[k]||{});
+  s.builtinSeen=s.builtinSeen||[];
+  for(const b of BUILTIN){
+    if(s.builtinSeen.includes(b[0]))continue;
+    s.sentences.push({id:b[0],zh:b[1],py:b[2],words:b[3].split(' '),ko:b[4],cat:b[5],lv:b[6],fav:false,active:true,src:'builtin',created:Date.now()});
+    s.builtinSeen.push(b[0]);
+  }
+  return s;
+}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('저장 실패: 브라우저 저장 공간을 확인하세요')}},150)}
+
+/* =========================================================
+   유틸
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HAN=/\p{Script=Han}/u;
+const isHan=c=>HAN.test(c);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const sById=id=>S.sentences.find(s=>s.id===id);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200)}
+function fmtDur(sec){sec=Math.round(sec);if(sec<60)return sec+'초';const m=Math.floor(sec/60);if(m<60)return m+'분';return Math.floor(m/60)+'시간 '+(m%60)+'분'}
+function relDay(t){if(!t)return '-';const d=Math.round((new Date(dkey(t))-new Date(dkey()))/DAY);if(d<=0)return '오늘';if(d===1)return '내일';return d+'일 후'}
+
+/* 병음 정규화: 대소문자·공백·문장부호·성조(기호/숫자) 제거, ü/u:/v → v */
+function normPy(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/u\u0308/g,'v').replace(/u:/g,'v').replace(/[\u0300-\u036f]/g,'').replace(/[0-9]/g,'').replace(/[^a-z]/g,'');
+}
+/* 한자 정규화 */
+function normHan(s,punct=S.settings.gradePunct){
+  s=String(s).normalize('NFKC').replace(/\s+/g,'');
+  if(!punct)return s.replace(/[\p{P}\p{S}]/gu,'');
+  return s.replace(/\./g,'。').replace(/[~～]/g,'');
+}
+const hanChars=s=>[...s].filter(isHan);
+const syl=s=>s.py.trim().split(/\s+/).filter(Boolean);
+function charPy(s){const c=hanChars(s.zh),p=syl(s);return c.length===p.length?p:null}
+/* 단어 단위로 묶은 병음 */
+function pyByWords(s){
+  const p=syl(s);if(!s.words||!s.words.length)return p.join(' ');
+  let k=0;const out=[];
+  for(const w of s.words){const n=hanChars(w).length;out.push(p.slice(k,k+n).join(''));k+=n}
+  if(k!==p.length)return p.join(' ');
+  return out.join(' ');
+}
+/* 단어 → 문장 내 한자 인덱스 범위 */
+function wordRanges(s){let k=0;return s.words.map(w=>{const n=hanChars(w).length;const r=[k,k+n];k+=n;return r})}
+
+function lcs(a,b){
+  const n=a.length,m=b.length;const dp=Array.from({length:n+1},()=>new Int16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const ops=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){ops.push({t:'eq',v:a[i],ai:i});i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){ops.push({t:'del',v:a[i],ai:i});i++}else{ops.push({t:'ins',v:b[j]});j++}}
+  while(i<n){ops.push({t:'del',v:a[i],ai:i});i++}while(j<m)ops.push({t:'ins',v:b[j++]});
+  return ops;
+}
+
+/* =========================================================
+   음성 (브라우저 TTS)
+   ========================================================= */
+let zhVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices();
+  zhVoice=vs.find(v=>v.name===S.settings.voice)||vs.find(v=>/zh[-_]CN/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang))||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,rate){
+  if(!('speechSynthesis' in window)){toast('이 브라우저는 음성 재생을 지원하지 않아요');return}
+  if(!zhVoice)pickVoice();
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=rate||S.settings.rate;
+  speechSynthesis.speak(u);
+  if(!zhVoice&&!speak.warned){speak.warned=1;toast('중국어 음성이 설치되어 있지 않을 수 있어요 (설정 참고)')}
+}
+
+/* =========================================================
+   복습 · 숙련도
+   ========================================================= */
+function rev(sid){return S.reviews[sid]||(S.reviews[sid]={n:0,stage:0,next:0,last:0,wrong:0,f:{}})}
+function level(sid){
+  const r=S.reviews[sid];if(!r||!r.n)return 0;
+  let lv=1;
+  if(r.f.c||r.f.d)lv=2;
+  if(r.f.b||r.f.m)lv=Math.max(lv,3);
+  if(r.f.t)lv=lv>=3?4:Math.max(lv,3);
+  if(lv>=4&&r.stage>=5)lv=5;
+  return lv;
+}
+const MODEFLAG={copy:'c',dictation:'d',blank:'b',complete:'m',transform:'t',situation:'m'};
+function updateReview(sid,mode,ok,usedHint){
+  if(!sid||!sById(sid))return;
+  const r=rev(sid),now=Date.now();
+  r.n++;r.last=now;
+  if(!ok){r.wrong++;r.stage=0;r.next=now;return}
+  if(usedHint){r.next=Math.max(r.next,now+DAY);return}
+  r.f[MODEFLAG[mode]]=1;
+  if(r.stage===0||now>=r.next-12*3600000){r.stage=Math.min(r.stage+1,5);r.next=now+INTERVALS[r.stage-1]*DAY}
+}
+const isDue=s=>{const r=S.reviews[s.id];return r&&r.n>0&&r.next<=Date.now()};
+
+/* =========================================================
+   문제 생성
+   ========================================================= */
+function blankCandidates(s){return s.words.map((w,i)=>({w,i})).filter(o=>hanChars(o.w).length&&!PRON.has(o.w))}
+function posAcc(){
+  const m={};for(const a of S.attempts){if(a.mode!=='blank'||!a.pos)continue;for(const p of a.pos){m[p]=m[p]||{n:0,ok:0};m[p].n++;if(a.ok)m[p].ok++}}
+  return m;
+}
+function pickBlank(s,cnt){
+  let c=blankCandidates(s);if(!c.length)return null;
+  cnt=Math.min(cnt,c.length>=4?2:1);
+  const acc=posAcc();
+  const weak=Object.entries(acc).filter(([,v])=>v.n>=3&&v.ok/v.n<.7).map(([k])=>k);
+  const pick=[];
+  for(let k=0;k<cnt;k++){
+    let pool=c.filter(o=>!pick.includes(o.i));
+    const wp=pool.filter(o=>weak.includes(POS[o.w]));
+    if(wp.length&&Math.random()<.5)pool=wp;
+    pick.push(rnd(pool).i);
+  }
+  return pick.sort((a,b)=>a-b);
+}
+function qFromId(qid){
+  const [m,a,b]=qid.split(':');
+  if(m==='copy'||m==='dict'){const s=sById(a);return s?{mode:m==='copy'?'copy':'dictation',sid:a,s,qid}:null}
+  if(m==='blank'){const s=sById(a);if(!s)return null;const idx=b.split(',').map(Number).filter(i=>i<s.words.length);return idx.length?{mode:'blank',sid:a,s,idx,qid}:null}
+  if(m==='t'){const t=TRANSFORMS.find(x=>x.id===a);if(!t||!t.items[+b])return null;return {mode:'transform',sid:t.sid,t,it:t.items[+b],qid}}
+  if(m==='c'){const c=COMPLETES.find(x=>x.id===a);return c?{mode:'complete',sid:c.sid,c,qid}:null}
+  if(m==='q'){const q=SITUATIONS.find(x=>x.id===a);return q?{mode:'situation',q,qid}:null}
+  return null;
+}
+function buildSession(o){
+  const st=S.settings;
+  let pool=S.sentences.filter(s=>s.active&&(!o.cat||s.cat===o.cat)&&(!o.lv||s.lv==o.lv)&&(!o.fav||s.fav));
+  if(o.dueOnly)pool=pool.filter(isDue);
+  const due=shuffle(pool.filter(isDue));
+  const fresh=shuffle(pool.filter(s=>!isDue(s)));
+  const used={};const q=[];
+  const takeS=mode=>{
+    const k=mode;used[k]=used[k]||new Set();
+    const wantDue=Math.random()*100<st.reviewRatio;
+    const lists=wantDue?[due,fresh]:[fresh,due];
+    for(const L of lists){const s=L.find(x=>!used[k].has(x.id));if(s){used[k].add(s.id);return s}}
+    return null;
+  };
+  const tItems=shuffle(TRANSFORMS.filter(t=>{const s=sById(t.sid);return !o.cat||(s&&s.cat===o.cat)||o.mixAll}).flatMap(t=>t.items.map((_,i)=>t.id+':'+i)));
+  const cItems=shuffle(COMPLETES.map(c=>c.id)),qItems=shuffle(SITUATIONS.map(x=>x.id));
+  const tAll=shuffle(TRANSFORMS.flatMap(t=>t.items.map((_,i)=>t.id+':'+i)));
+  let modes=o.modes.filter(m=>!MODES[m].off);if(!modes.length)return [];
+  let guard=0;
+  while(q.length<o.count&&guard++<o.count*6){
+    const m=modes[(q.length+(guard>modes.length?guard:0))%modes.length];
+    let id=null;
+    if(m==='copy'){const s=takeS('copy');if(s)id='copy:'+s.id}
+    else if(m==='dictation'){const s=takeS('dict');if(s)id='dict:'+s.id}
+    else if(m==='blank'){const s=takeS('blank');if(s){const ix=pickBlank(s,st.blankCount);if(ix)id='blank:'+s.id+':'+ix.join(',')}}
+    else if(m==='transform'){const t=(tItems.length?tItems:tAll).shift();if(t)id='t:'+t}
+    else if(m==='complete'){const c=cItems.shift();if(c)id='c:'+c}
+    else if(m==='situation'){const c=qItems.shift();if(c)id='q:'+c}
+    if(id&&!q.includes(id))q.push(id);
+  }
+  return o.keepOrder?q:shuffle(q);
+}
+
+/* =========================================================
+   기록
+   ========================================================= */
+function record(a){
+  a.t=Date.now();S.attempts.push(a);
+  if(S.attempts.length>6000)S.attempts.splice(0,S.attempts.length-6000);
+  const d=dkey();const D=S.daily[d]||(S.daily[d]={sec:0,n:0,ok:0});
+  D.n++;if(a.ok)D.ok++;D.sec+=Math.min((a.ms||0)/1000,180);
+  updateReview(a.sid,a.mode,a.ok,a.hints>0);
+  if(a.weakWords)for(const w of a.weakWords)S.weak[w]=(S.weak[w]||0)+1;
+  save();updateBadges();
+}
+function wrongGroups(){
+  const g={};
+  for(const a of S.attempts){
+    if(a.ok&&!a.err)continue;
+    const k=a.qid;const r=S.resolved[k];if(r&&a.t<=r)continue;
+    const x=g[k]||(g[k]={qid:k,mode:a.mode,sid:a.sid,count:0,hints:0,errs:new Set(),last:null});
+    x.count++;x.hints+=a.hints||0;if(a.err)x.errs.add(a.err);x.last=a;
+  }
+  return Object.values(g).sort((a,b)=>b.last.t-a.last.t);
+}
+
+/* =========================================================
+   라우팅
+   ========================================================= */
+let view='home';
+function go(v,arg){
+  if(view==='session'&&v!=='session')speechSynthesis&&speechSynthesis.cancel();
+  view=v;$$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.v===v));
+  window.scrollTo(0,0);
+  ({home:vHome,setup:vSetup,library:vLibrary,wrong:vWrong,stats:vStats,settings:vSettings,session:vSession,summary:vSummary})[v](arg);
+}
+$$('.nav').forEach(n=>n.onclick=()=>{if(view==='session'&&sess&&sess.i<sess.q.length&&!confirm('학습을 중단할까요? 지금까지 푼 문제는 기록돼요.'))return;go(n.dataset.v)});
+function updateBadges(){
+  const n=wrongGroups().length;const c=$('#wrongCnt');c.hidden=!n;c.textContent=n;
+  $('#footInfo').innerHTML=`문장 ${S.sentences.length}개 · 복습 예정 ${S.sentences.filter(isDue).length}개<br>데이터는 이 브라우저에 저장돼요`;
+}
+
+/* =========================================================
+   통계 계산
+   ========================================================= */
+function streak(){
+  let n=0;let t=Date.now();
+  if(!S.daily[dkey(t)])t-=DAY;
+  while(S.daily[dkey(t)]&&S.daily[dkey(t)].n){n++;t-=DAY}
+  return n;
+}
+function cpmAvg(){
+  const L=S.attempts.filter(a=>a.mode==='copy'&&a.ok&&a.method==='hanzi'&&a.ms>800&&a.chars).slice(-30);
+  if(!L.length)return 0;
+  return Math.round(L.reduce((s,a)=>s+a.chars/(a.ms/60000),0)/L.length);
+}
+function totals(){
+  const studied=new Set(S.attempts.filter(a=>a.sid).map(a=>a.sid));
+  const words=new Set();studied.forEach(id=>{const s=sById(id);s&&s.words.forEach(w=>words.add(w))});
+  const sec=Object.values(S.daily).reduce((s,d)=>s+d.sec,0);
+  const typ=S.attempts.filter(a=>a.mode==='copy'||a.mode==='dictation');
+  const acc=typ.length?Math.round(typ.filter(a=>a.ok).length/typ.length*100):null;
+  const hintRate=S.attempts.length?Math.round(S.attempts.filter(a=>a.hints>0).length/S.attempts.length*100):0;
+  return {studied:studied.size,words:words.size,sec,acc,hintRate};
+}
+function barsHTML(data){
+  const max=Math.max(1,...data.map(d=>d.v));
+  return `<div class="bars">${data.map(d=>`<div class="b" title="${esc(d.l)}: ${d.v}"><i class="${d.v?'':'z'}" style="height:${Math.max(2,d.v/max*100)}%"></i><span>${esc(d.s)}</span></div>`).join('')}</div>`;
+}
+function seriesDaily(days){const out=[];for(let i=days-1;i>=0;i--){const t=Date.now()-i*DAY;const k=dkey(t);out.push({l:k,s:String(new Date(t).getDate()),v:(S.daily[k]||{}).n||0})}return out}
+function seriesWeekly(w){const out=[];const now=new Date(dkey());const dow=(now.getDay()+6)%7;const start=now.getTime()-dow*DAY;for(let i=w-1;i>=0;i--){const s=start-i*7*DAY;let v=0;for(let d=0;d<7;d++)v+=(S.daily[dkey(s+d*DAY)]||{}).n||0;const dt=new Date(s);out.push({l:dkey(s)+' 주',s:(dt.getMonth()+1)+'/'+dt.getDate(),v})}return out}
+function seriesMonthly(m){const out=[];const n=new Date();for(let i=m-1;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);const p=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');let v=0;for(const k in S.daily)if(k.startsWith(p))v+=S.daily[k].n;out.push({l:p,s:(d.getMonth()+1)+'월',v})}return out}
+
+/* =========================================================
+   화면: 대시보드
+   ========================================================= */
+function vHome(){
+  const T=totals(),today=S.daily[dkey()]||{n:0,ok:0,sec:0};
+  const due=S.sentences.filter(isDue);
+  const wg=wrongGroups();
+  $('#main').innerHTML=`
+  <h1>오늘도 한 문장씩 🌱</h1>
+  <p class="sub">${new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})} · 연속 학습 <b>${streak()}일</b></p>
+  <div class="grid g4">
+    <div class="card tile"><div class="k">오늘 푼 문제</div><div class="v">${today.n}<small>정답 ${today.ok}</small></div></div>
+    <div class="card tile"><div class="k">오늘 학습 시간</div><div class="v">${fmtDur(today.sec)}</div></div>
+    <div class="card tile"><div class="k">한자 입력 속도</div><div class="v">${cpmAvg()||'-'}<small>CPM</small></div></div>
+    <div class="card tile"><div class="k">입력 정확도</div><div class="v">${T.acc??'-'}<small>${T.acc!=null?'%':''}</small></div></div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="card">
+      <div class="row"><h2 style="margin:0">맞춤 복습</h2><span class="sp"></span><span class="tag ${due.length?'warn':''}">예정 ${due.length}문장</span></div>
+      <p class="muted" style="margin:8px 0 14px;font-size:13.5px">${due.length?'오답이나 복습일이 된 문장을 여러 모드로 다시 확인해요.':'지금 복습할 문장이 없어요. 새 문장을 학습해 보세요.'}</p>
+      <div class="row"><button class="btn pri" id="hRev" ${due.length?'':'disabled'}>복습 시작</button><button class="btn" id="hWrong" ${wg.length?'':'disabled'}>오답만 학습 (${wg.length})</button></div>
+    </div>
+    <div class="card">
+      <h2>최근 14일 학습량</h2>${barsHTML(seriesDaily(14))}
+    </div>
+  </div>
+  <div class="sec"><h2>빠른 시작</h2>
+  <div class="modes">${Object.entries(MODES).map(([k,m])=>`<button class="mode ${m.off?'off':''}" data-m="${k}"><span class="n">${m.n}</span><b>${m.name}</b><p>${m.desc}</p></button>`).join('')}</div></div>
+  <div class="sec card"><h2>추천 흐름</h2><p class="muted" style="margin:0;font-size:13.5px">하나의 문장을 <b>따라 쓰기 → 빈칸 → 완성 → 변형 → 받아쓰기</b> 순으로 만나면 숙련도(Lv.0~5)가 올라가요. ‘학습 시작’에서 여러 모드를 섞을 수 있어요.</p></div>`;
+  $('#hRev').onclick=()=>startSession({modes:['copy','blank','dictation'],dueOnly:true,count:Math.min(20,Math.max(due.length,5))});
+  $('#hWrong').onclick=()=>startSession({qids:wg.map(g=>g.qid)});
+  $$('.mode[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MODES[m].off)return toast('메신저 대화는 AI 연결이 필요해서 4차 단계로 남겨 두었어요');startSession({modes:[m]})});
+}
+
+/* =========================================================
+   화면: 학습 시작 (설정)
+   ========================================================= */
+let setupSel=new Set(['copy']);
+function vSetup(){
+  const st=S.settings;
+  $('#main').innerHTML=`
+  <h1>학습 시작</h1><p class="sub">모드를 섞고 범위를 고른 뒤 시작해요.</p>
+  <div class="card"><h2>학습 모드 <span class="muted" style="font-weight:400;font-size:13px">여러 개 선택하면 섞어서 출제</span></h2>
+   <div class="grid g3" id="mSel">${Object.entries(MODES).map(([k,m])=>`<label class="chk ${setupSel.has(k)?'on':''}" style="${m.off?'opacity:.5;cursor:default':''}"><input type="checkbox" value="${k}" ${setupSel.has(k)?'checked':''} ${m.off?'disabled':''}><div><b>${m.n}. ${m.name}</b><div class="muted" style="font-size:12.5px">${m.desc}</div></div></label>`).join('')}</div>
+  </div>
+  <div class="card sec"><h2>범위</h2>
+   <div class="grid g4">
+    <label class="f">카테고리<select id="sCat"><option value="">전체</option>${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <label class="f">난이도<select id="sLv"><option value="">전체</option><option value="1">★ 기초</option><option value="2">★★ 중급</option><option value="3">★★★ 심화</option></select></label>
+    <label class="f">문제 수<input type="number" id="sCnt" min="1" max="60" value="${st.count}"></label>
+    <label class="f">복습 문장 비율 (%)<input type="number" id="sRev" min="0" max="100" step="10" value="${st.reviewRatio}"></label>
+   </div>
+   <div class="row" style="margin-top:14px"><label class="row" style="gap:6px"><input type="checkbox" id="sFav"> 즐겨찾기 문장만</label><label class="row" style="gap:6px"><input type="checkbox" id="sDue"> 복습 예정 문장만</label></div>
+   <p class="note" style="margin:14px 0 0">변형·완성·상황 문제는 준비된 문제 세트에서 출제돼요. 따라 쓰기·빈칸·받아쓰기는 라이브러리의 ‘학습 대상’ 문장에서 출제돼요.</p>
+  </div>
+  <div class="row sec"><span class="sp"></span><button class="btn pri" id="sGo" style="padding:11px 26px;font-size:16px">시작하기 ▶</button></div>`;
+  $$('#mSel input').forEach(i=>i.onchange=()=>{i.checked?setupSel.add(i.value):setupSel.delete(i.value);i.closest('.chk').classList.toggle('on',i.checked)});
+  $('#sGo').onclick=()=>{
+    if(!setupSel.size)return toast('모드를 하나 이상 고르세요');
+    const cnt=Math.max(1,Math.min(60,+$('#sCnt').value||10));const rr=Math.max(0,Math.min(100,+$('#sRev').value||0));
+    S.settings.count=cnt;S.settings.reviewRatio=rr;save();
+    startSession({modes:[...setupSel],cat:$('#sCat').value,lv:$('#sLv').value,count:cnt,fav:$('#sFav').checked,dueOnly:$('#sDue').checked});
+  };
+}
+
+/* =========================================================
+   세션
+   ========================================================= */
+let sess=null,qs=null;
+function startSession(o){
+  let q=o.qids?o.qids.filter(id=>qFromId(id)):buildSession({count:S.settings.count,...o});
+  if(!q.length)return toast('출제할 문제가 없어요. 범위나 학습 대상 문장을 확인하세요.');
+  sess={q,i:0,res:[],start:Date.now(),opts:o};
+  go('session');
+}
+function vSession(){renderQ()}
+function renderQ(){
+  if(sess.i>=sess.q.length)return go('summary');
+  const Q=qFromId(sess.q[sess.i]);
+  if(!Q){sess.i++;return renderQ()}
+  qs={Q,start:null,hints:[],done:false,composing:false,pyShown:S.settings.pyHint,koShown:S.settings.koHint,charHints:new Set()};
+  const m=MODES[Q.mode];
+  $('#main').innerHTML=`
+   <div class="qtop"><span class="tag blue">${m.n} ${m.name}</span><div class="prog"><i style="width:${sess.i/sess.q.length*100}%"></i></div><span class="muted" style="font-size:13px">${sess.i+1} / ${sess.q.length}</span><button class="btn sm ghost" id="qEnd">종료 <kbd>Esc</kbd></button></div>
+   <div class="qcard" id="qcard"></div>
+   <div class="keys"><kbd>Enter</kbd> 제출·다음 &nbsp; <kbd>Alt</kbd>+<kbd>1</kbd> 병음 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>2</kbd> 뜻 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>R</kbd> 음성 재생 &nbsp; IME 조합 중 Enter는 제출되지 않아요</div>`;
+  $('#qEnd').onclick=endSession;
+  ({copy:rCopy,dictation:rDict,blank:rBlank,transform:rTrans,complete:rComp,situation:rSit})[Q.mode](Q);
+}
+function endSession(){if(sess.res.length===0){go('home');return}sess.q=sess.q.slice(0,sess.i);go('summary')}
+
+/* 공통 입력창: IME 조합 보호 */
+function inputHTML(ph){return `<input class="answer" id="ans" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(ph)}"><div class="livebar" id="live"><i></i></div><div class="ime"><span><span class="dot" id="imeDot"></span><span id="imeTxt">입력 대기</span></span><span id="detTxt"></span></div>`}
+function bindInput(onSubmit,onLive){
+  const el=$('#ans');el.focus();
+  const mark=()=>{if(!qs.start)qs.start=performance.now()};
+  const imeState=on=>{qs.composing=on;$('#imeDot').classList.toggle('on',on);$('#imeTxt').textContent=on?'IME 조합 중 (확정 후 채점)':'확정 입력'};
+  el.addEventListener('compositionstart',()=>{mark();imeState(true)});
+  el.addEventListener('compositionend',()=>{imeState(false);setTimeout(()=>onLive&&!qs.done&&onLive(el.value),0)});
+  el.addEventListener('input',e=>{mark();if(e.isComposing||qs.composing)return;onLive&&!qs.done&&onLive(el.value)});
+  el.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    if(e.isComposing||qs.composing||e.keyCode===229)return;
+    e.preventDefault();e.stopPropagation();
+    if(qs.pending)return;
+    if(qs.done){if(!qs.pending)nextQ();return}
+    if(!el.value.trim())return;
+    onSubmit(el.value);
+  });
+  el.addEventListener('keydown',e=>{if(!qs.start&&e.key.length===1)mark()});
+}
+function detect(v){const t=$('#detTxt');if(!t)return;if(!v.trim()){t.textContent='';return}t.textContent=HAN.test(v)?'인식: 한자 입력':'인식: 영문 병음 입력'}
+function elapsed(){return qs.start?Math.round(performance.now()-qs.start):0}
+function hintBtns(list){return `<div class="hints">${list.map(([id,t])=>`<button class="btn sm" id="${id}">${t}</button>`).join('')}</div>`}
+function useHint(name){if(!qs.hints.includes(name))qs.hints.push(name)}
+function showPy(text){qs.pyShown=true;const e=$('#pyl');if(e)e.textContent=text}
+function showKo(text){qs.koShown=true;const e=$('#kol');if(e)e.textContent=text||'(등록된 뜻 없음)'}
+function sentenceInfo(s){return `<div class="ans zh">${esc(s.zh)}</div><div class="py" style="margin-top:2px">${esc(pyByWords(s))}</div>${s.ko?`<div class="muted" style="font-size:14px">${esc(s.ko)}</div>`:''}`}
+
+/* 결과 표시 */
+function feedback(cls,html){
+  const card=$('#qcard');let fb=$('#fb');
+  if(!fb){fb=document.createElement('div');fb.id='fb';card.appendChild(fb)}
+  fb.className='fb show '+cls;fb.innerHTML=html;
+}
+function lock(ok){qs.done=true;const el=$('#ans');if(el){el.readOnly=true;el.classList.add(ok?'okb':'ngb');el.focus()}}
+function nextQ(){speechSynthesis&&speechSynthesis.cancel();sess.i++;renderQ()}
+function retryQ(){renderQ()}
+function navBtns(retry){return `<div class="row" style="margin-top:14px">${retry?'<button class="btn" id="fbRetry">다시 입력</button>':''}<span class="sp"></span><button class="btn pri" id="fbNext">다음 <kbd style="background:transparent;color:#fff;border-color:#ffffff66">Enter</kbd></button></div>`}
+function bindNav(){const n=$('#fbNext');if(n)n.onclick=nextQ;const r=$('#fbRetry');if(r)r.onclick=retryQ;$$('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+function sayBtn(t){return `<button class="btn sm" data-say="${esc(t)}">🔊 듣기</button>`}
+
+function diffHan(s,v){
+  const gp=S.settings.gradePunct;
+  const tgt=[...normHan(s.zh,gp)],inp=[...normHan(v,gp)];
+  const ops=lcs(tgt,inp);
+  const bad=new Set();let hi=-1;
+  const html=ops.map(o=>{if(o.t!=='ins'){/* map ai to han index */}return `<span class="${o.t}">${esc(o.v)}</span>`}).join('');
+  // 틀린 한자 인덱스
+  let k=0;ops.forEach(o=>{if(o.t==='ins')return;if(isHan(o.v)){if(o.t==='del')bad.add(k);k++}});
+  return {html:`<div class="diff">${html}</div>`,bad};
+}
+function diffPy(s,v){
+  const sy=syl(s);const letters=[],own=[];
+  sy.forEach((x,i)=>{for(const c of normPy(x)){letters.push(c);own.push(i)}});
+  const ops=lcs(letters,[...normPy(v)]);
+  const bad=new Set();ops.forEach(o=>{if(o.t==='del')bad.add(own[o.ai])});
+  return {html:`<div class="diff py">${sy.map((x,i)=>`<span class="${bad.has(i)?'del':'eq'}">${esc(x)}</span>`).join('')}</div>`,bad};
+}
+function wordsAt(s,badIdx){if(!badIdx.size)return [];const R=wordRanges(s);return s.words.filter((w,i)=>{for(let k=R[i][0];k<R[i][1];k++)if(badIdx.has(k))return true;return false})}
+function isOrderErr(target,input){const a=[...normHan(target,false)].sort().join(''),b=[...normHan(input,false)].sort().join('');return a===b&&normHan(target,false)!==normHan(input,false)}
+
+/* ---------- 01 문장 따라 쓰기 ---------- */
+function targetHTML(s){
+  const p=charPy(s);let k=0;
+  return [...s.zh].map(c=>{if(isHan(c)){const i=k++;return `<span class="c todo" data-i="${i}" title="클릭: 이 글자 병음 보기">${esc(c)}</span>`}return `<span class="p">${esc(c)}</span>`}).join('');
+}
+function rCopy(Q){
+  const s=Q.s;
+  $('#qcard').innerHTML=`<div class="instr">문장을 그대로 입력하세요. 한자 / 영문 병음(띄어쓰기·성조 숫자·성조 기호 모두 가능) 자동 인식.</div>
+   <div class="target" id="tgt">${targetHTML(s)}</div>
+   <div class="pyline" id="pyl">${qs.pyShown?esc(pyByWords(s)):''}</div><div class="koline" id="kol">${qs.koShown?esc(s.ko):''}</div>
+   ${inputHTML('여기에 입력…')}
+   ${hintBtns([['hPy','병음 보기'],['hKo','뜻 보기'],['hSay','🔊 음성']])}`;
+  const cp=charPy(s);
+  $$('#tgt .c').forEach(el=>el.onclick=()=>{if(qs.done||!cp)return;const i=+el.dataset.i;if(el.querySelector('.rt'))return;el.insertAdjacentHTML('beforeend',`<span class="rt">${esc(cp[i])}</span>`);qs.charHints.add(i);useHint('char')});
+  $('#hPy').onclick=()=>{useHint('py');showPy(pyByWords(s))};
+  $('#hKo').onclick=()=>{useHint('ko');showKo(s.ko)};
+  $('#hSay').onclick=()=>{useHint('audio');speak(s.zh)};
+  const tH=hanChars(s.zh),tP=normPy(s.py);
+  const live=v=>{
+    detect(v);const bar=$('#live');const spans=$$('#tgt .c');
+    if(HAN.test(v)){
+      const ih=[...normHan(v,false)];
+      let wrong=false;
+      spans.forEach((el,i)=>{el.classList.remove('done','bad','todo');if(i<ih.length){const ok=ih[i]===tH[i];if(!ok)wrong=true;el.classList.add(ok?'done':(S.settings.liveMark?'bad':'todo'))}else el.classList.add('todo')});
+      bar.classList.toggle('bad',wrong&&S.settings.liveMark);bar.firstChild.style.width=Math.min(100,ih.length/tH.length*100)+'%';
+      if(!wrong&&normHan(v)===normHan(s.zh))submit(v);
+    }else{
+      spans.forEach(el=>{el.classList.remove('done','bad');el.classList.add('todo')});
+      const n=normPy(v);const ok=tP.startsWith(n);
+      bar.classList.toggle('bad',!ok&&S.settings.liveMark);bar.firstChild.style.width=Math.min(100,n.length/tP.length*100)+'%';
+      if(n&&n===tP&&/[\s\d]$|[a-zü]$/i.test(v)&&n.length===tP.length){/* 병음은 Enter로 제출 */}
+    }
+  };
+  const submit=v=>{
+    if(qs.done)return;
+    const ms=elapsed();const han=HAN.test(v);
+    const ok=han?normHan(v)===normHan(s.zh):normPy(v)===tP;
+    const d=han?diffHan(s,v):diffPy(s,v);
+    const chars=tH.length;
+    const slow=ok&&ms>S.settings.slowPerChar*1000*chars;
+    let err=null;if(!ok)err=isOrderErr(s.zh,v)&&han?'order':'input';else if(qs.hints.length||slow)err='hint';
+    record({mode:'copy',qid:Q.qid,sid:s.id,input:v,method:han?'hanzi':'pinyin',ok,err,hints:qs.hints.length,ms,chars,weakWords:ok?[]:wordsAt(s,d.bad)});
+    sess.res.push({qid:Q.qid,ok,ms});
+    lock(ok);
+    const cpm=han&&ms>500?Math.round(chars/(ms/60000)):null;
+    feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'다시 확인해 보세요'}</div>
+      ${ok?'':`<div style="margin-bottom:8px">${d.html}</div><div class="muted" style="font-size:12.5px;margin-bottom:8px">입력: <span class="zh">${esc(v)}</span></div>`}
+      ${sentenceInfo(s)}
+      <div class="meta"><span>⏱ ${(ms/1000).toFixed(1)}초</span>${cpm?`<span>⌨ ${cpm} CPM</span>`:''}<span>방식: ${han?'한자':'영문 병음'}</span>${qs.hints.length?`<span class="tag warn">힌트 ${qs.hints.length}</span>`:''}${slow?'<span class="tag warn">입력 지연</span>':''}${err&&err!=='hint'?`<span class="tag ng">${ERR[err]}</span>`:''}</div>
+      <div class="row" style="margin-top:10px">${sayBtn(s.zh)}</div>${navBtns(!ok)}`);
+    bindNav();
+    if(S.settings.autoSpeak)speak(s.zh);
+    $$('#tgt .c').forEach((el,i)=>{el.classList.remove('todo','bad');el.classList.add(ok||!d.bad.has(i)?'done':'bad')});
+  };
+  bindInput(submit,live);
+}
+
+/* ---------- 06 듣고 받아쓰기 ---------- */
+function rDict(Q){
+  const s=Q.s;let rate=S.settings.rate;
+  $('#qcard').innerHTML=`<div class="instr">음성만 듣고 문장을 입력하세요. (한자 권장 · 영문 병음도 채점)</div>
+   <div class="row" style="margin:6px 0 4px"><button class="btn pri" id="dPlay" style="font-size:17px;padding:12px 22px">🔊 재생</button>
+   <div class="chips" id="dRate">${[0.75,1,1.25].map(r=>`<button class="chip ${r===rate?'on':''}" data-r="${r}">${r}×</button>`).join('')}</div>
+   <span class="sp"></span><span class="muted" style="font-size:13px" id="dCnt">재생 0회</span></div>
+   <div class="target" id="tgt" style="min-height:20px;font-size:30px;color:var(--ink3)">${'＿'.repeat(hanChars(s.zh).length)}</div>
+   <div class="pyline" id="pyl"></div><div class="koline" id="kol"></div>
+   ${inputHTML('들리는 대로 입력…')}
+   ${hintBtns([['hPy','병음 보기'],['hKo','뜻 보기'],['hPeek','원문 엿보기']])}`;
+  let plays=0;
+  const play=()=>{speak(s.zh,rate);plays++;$('#dCnt').textContent='재생 '+plays+'회'};
+  $('#dPlay').onclick=()=>{play();$('#ans').focus()};
+  $$('#dRate .chip').forEach(c=>c.onclick=()=>{rate=+c.dataset.r;$$('#dRate .chip').forEach(x=>x.classList.toggle('on',x===c));play();$('#ans').focus()});
+  $('#hPy').onclick=()=>{useHint('py');showPy(pyByWords(s))};
+  $('#hKo').onclick=()=>{useHint('ko');showKo(s.ko)};
+  $('#hPeek').onclick=()=>{useHint('peek');const t=$('#tgt');t.textContent=s.zh;t.style.color='';setTimeout(()=>{if(!qs.done){t.textContent='＿'.repeat(hanChars(s.zh).length);t.style.color='var(--ink3)'}},1500)};
+  qs.replay=play;
+  setTimeout(play,350);
+  const submit=v=>{
+    if(qs.done)return;
+    const ms=elapsed(),han=HAN.test(v);
+    const ok=han?normHan(v)===normHan(s.zh):normPy(v)===normPy(s.py);
+    const d=han?diffHan(s,v):diffPy(s,v);
+    const ww=ok?[]:wordsAt(s,d.bad);
+    let err=null;if(!ok)err=han&&isOrderErr(s.zh,v)?'order':'input';else if(qs.hints.length)err='hint';
+    record({mode:'dictation',qid:Q.qid,sid:s.id,input:v,method:han?'hanzi':'pinyin',ok,err,hints:qs.hints.length,ms,chars:hanChars(s.zh).length,plays,weakWords:ww});
+    sess.res.push({qid:Q.qid,ok,ms});lock(ok);
+    $('#tgt').innerHTML=targetHTML(s);$('#tgt').style.color='';
+    $$('#tgt .c').forEach((el,i)=>el.classList.add(ok||!d.bad.has(i)?'done':'bad'));
+    feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'원문과 비교해 보세요'}</div>
+     ${ok?'':`<div style="margin-bottom:8px">${d.html}</div><div class="muted" style="font-size:12.5px;margin-bottom:8px">입력: <span class="zh">${esc(v)}</span></div>`}
+     ${sentenceInfo(s)}
+     ${ww.length?`<div class="meta"><span>복습 목록에 추가: <span class="zh">${ww.map(esc).join(', ')}</span></span></div><div class="muted" style="font-size:12px;margin-top:4px">입력 오류인지 청취 오류인지는 확실한 근거가 없어 구분하지 않아요.</div>`:''}
+     <div class="meta"><span>⏱ ${(ms/1000).toFixed(1)}초</span><span>재생 ${plays}회</span>${qs.hints.length?`<span class="tag warn">힌트 ${qs.hints.length}</span>`:''}</div>
+     <div class="row" style="margin-top:10px">${sayBtn(s.zh)}<button class="btn sm" data-slow="1">🐢 0.75×</button></div>${navBtns(!ok)}`);
+    bindNav();$('[data-slow]').onclick=()=>speak(s.zh,.75);
+  };
+  bindInput(submit,detect);
+}
+
+/* ---------- 04 빈칸 채우기 ---------- */
+function rBlank(Q){
+  const s=Q.s,idx=Q.idx;const cp=charPy(s);const R=wordRanges(s);
+  const wpy=i=>cp?cp.slice(R[i][0],R[i][1]).join(''):'';
+  // 원문을 단어 단위로 재구성 (문장부호 유지)
+  let html='',k=0,wi=0,rest=[...s.zh];const parts=[];
+  // 단어 순서대로 원문 문자열을 소비
+  let pos=0;const zh=[...s.zh];
+  s.words.forEach((w,i)=>{
+    const wc=[...w];
+    while(pos<zh.length&&zh[pos]!==wc[0]){parts.push({p:zh[pos]});pos++}
+    parts.push({w,i});pos+=wc.length;
+  });
+  while(pos<zh.length){parts.push({p:zh[pos]});pos++}
+  html=parts.map(o=>o.p!==undefined?`<span class="p">${esc(o.p)}</span>`:idx.includes(o.i)?`<span class="blank" data-b="${o.i}">${idx.length>1?'('+(idx.indexOf(o.i)+1)+')':'&nbsp;'}</span>`:esc(o.w)).join('');
+  const types=idx.map(i=>POS[s.words[i]]||'기타');
+  $('#qcard').innerHTML=`<div class="instr">빈칸에 들어갈 한자를 입력하세요. ${idx.length>1?'빈칸이 여러 개면 <b>띄어쓰기</b>로 구분하거나 문장 전체를 입력해도 돼요.':''} <span class="tag">${types.map(esc).join(' · ')}</span></div>
+   <div class="target">${html}</div>
+   <div class="pyline" id="pyl">${qs.pyShown?esc(pyByWords(s)):''}</div><div class="koline" id="kol">${qs.koShown?esc(s.ko):''}</div>
+   ${inputHTML(idx.length>1?'예: 看 电影':'빈칸 단어 입력…')}
+   ${hintBtns([['hPy','문장 병음'],['hKo','뜻 보기'],['hWp','빈칸 병음'],['hSay','🔊 음성']])}`;
+  $('#hPy').onclick=()=>{useHint('py');showPy(pyByWords(s))};
+  $('#hKo').onclick=()=>{useHint('ko');showKo(s.ko)};
+  $('#hWp').onclick=()=>{useHint('wpy');$$('.blank').forEach(b=>b.textContent=wpy(+b.dataset.b))};
+  $('#hSay').onclick=()=>{useHint('audio');speak(s.zh)};
+  const accKey=i=>'blank:'+s.id+':'+i;
+  const okWord=(i,v)=>{const w=s.words[i];const nv=normHan(v,false);if(HAN.test(v))return nv===w||(S.accepted[accKey(i)]||[]).includes(nv);return normPy(v)===normPy(wpy(i))&&!!wpy(i)};
+  const submit=v=>{
+    if(qs.done)return;
+    const ms=elapsed();
+    let ok=false,perOk=[];
+    if(HAN.test(v)&&normHan(v,false)===normHan(s.zh,false)){ok=true;perOk=idx.map(()=>true)}
+    else{
+      let parts=v.trim().split(/[\s,，、/]+/).filter(Boolean);
+      if(parts.length!==idx.length&&idx.length===1)parts=[v.trim()];
+      if(parts.length===idx.length){perOk=idx.map((i,j)=>okWord(i,parts[j]));ok=perOk.every(Boolean)}
+      else perOk=idx.map(()=>false);
+    }
+    const err=ok?(qs.hints.length?'hint':null):'vocab';
+    const A={mode:'blank',qid:Q.qid,sid:s.id,input:v,method:HAN.test(v)?'hanzi':'pinyin',ok,err,hints:qs.hints.length,ms,pos:types,weakWords:ok?[]:idx.filter((_,j)=>!perOk[j]).map(i=>s.words[i])};
+    record(A);sess.res.push({qid:Q.qid,ok,ms});lock(ok);
+    $$('.blank').forEach(b=>{b.textContent=s.words[+b.dataset.b];b.style.color=ok?'var(--ok)':'var(--ng)'});
+    feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'정답과 달라요'}</div>
+      <div class="muted" style="font-size:13px">빈칸 정답: <span class="zh" style="font-size:18px;color:var(--ink)">${idx.map(i=>esc(s.words[i])).join(' / ')}</span> · 내 답: <span class="zh">${esc(v)}</span></div>
+      <div style="margin-top:8px">${sentenceInfo(s)}</div>
+      ${!ok&&HAN.test(v)?`<div class="selfgrade"><button class="btn sm" id="accOk">내 답도 자연스러워요 (정답 인정)</button></div>`:''}
+      <div class="row" style="margin-top:10px">${sayBtn(s.zh)}</div>${navBtns(!ok)}`);
+    bindNav();
+    const a=$('#accOk');if(a)a.onclick=()=>{
+      const parts=v.trim().split(/[\s,，、/]+/).filter(Boolean);
+      if(parts.length===idx.length)idx.forEach((i,j)=>{const k=accKey(i);S.accepted[k]=S.accepted[k]||[];const n=normHan(parts[j],false);if(!S.accepted[k].includes(n))S.accepted[k].push(n)});
+      overrideLast(true);a.parentElement.innerHTML='<span class="tag ok">인정 답안으로 저장했어요</span>';
+    };
+  };
+  bindInput(submit,detect);
+}
+/* 마지막 시도 결과 정정 (자가 판정·답안 인정) */
+function overrideLast(ok,err=null){
+  const a=S.attempts[S.attempts.length-1];if(!a)return;
+  if(a.ok===ok&&a.err===err)return;
+  const d=S.daily[dkey()];if(d){if(a.ok&&!ok)d.ok--;if(!a.ok&&ok)d.ok++}
+  a.ok=ok;a.err=err;a.weakWords=[];
+  if(a.sid){const r=rev(a.sid);r.n--;if(!ok){}else{r.wrong=Math.max(0,r.wrong-1)}updateReview(a.sid,a.mode,ok,a.hints>0)}
+  const x=sess.res[sess.res.length-1];if(x)x.ok=ok;
+  const fb=$('#fb');if(fb&&ok){fb.classList.remove('ng','pend');fb.classList.add('ok');const st=fb.querySelector('.st');if(st)st.textContent='정답으로 인정 ✓'}
+  save();updateBadges();
+}
+
+/* ---------- 05 문장 변형하기 ---------- */
+function rTrans(Q){
+  const t=Q.t,it=Q.it;const s=sById(t.sid);
+  $('#qcard').innerHTML=`<div class="instr">기본 문장을 조건에 맞게 바꿔 새 문장을 입력하세요.</div>
+   <div class="muted" style="font-size:13px">기본 문장</div>
+   <div class="target" style="font-size:32px">${esc(t.base)}</div>
+   <div style="margin:4px 0 8px"><span class="tag warn" style="font-size:15px;padding:4px 12px">조건: <span class="zh">${esc(it.cond)}</span></span></div>
+   <div class="pyline" id="pyl">${qs.pyShown&&s?esc(pyByWords(s)):''}</div><div class="koline" id="kol">${qs.koShown&&s?esc(s.ko):''}</div>
+   ${inputHTML('바꾼 문장 입력…')}
+   ${hintBtns([['hPy','기본 문장 병음'],['hKo','기본 문장 뜻'],['hFirst','정답 첫 글자']])}`;
+  $('#hPy').onclick=()=>{useHint('py');s&&showPy(pyByWords(s))};
+  $('#hKo').onclick=()=>{useHint('ko');s&&showKo(s.ko)};
+  $('#hFirst').onclick=()=>{useHint('first');$('#kol').textContent='첫 글자: '+[...it.ans[0]][0]};
+  const key='t:'+Q.qid;
+  const submit=v=>{
+    if(qs.done)return;const ms=elapsed();
+    const nv=normHan(v);const acc=[...it.ans,...(S.accepted[key]||[])];
+    const ok=HAN.test(v)&&acc.some(a=>normHan(a)===nv);
+    const err=ok?(qs.hints.length?'hint':null):(acc.some(a=>isOrderErr(a,v))?'order':'vocab');
+    record({mode:'transform',qid:Q.qid,sid:t.sid,input:v,method:HAN.test(v)?'hanzi':'pinyin',ok,err,hints:qs.hints.length,ms});
+    sess.res.push({qid:Q.qid,ok,ms});lock(ok);
+    feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'예상 답안과 달라요'}</div>
+     ${ok?'':`<div style="margin-bottom:6px">${(()=>{const o=lcs([...normHan(it.ans[0])],[...nv]);return `<div class="diff">${o.map(x=>`<span class="${x.t}">${esc(x.v)}</span>`).join('')}</div>`})()}</div>`}
+     <div class="muted" style="font-size:13px">인정 답안</div><ul class="exlist">${acc.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+     ${err==='order'?'<div class="note" style="margin-top:8px">글자는 맞지만 <b>어순</b>이 달라요. 중국어 기본 어순: 주어 + 시간 + (부사/조동사) + 동사 + 목적어</div>':''}
+     ${!ok&&HAN.test(v)?`<div class="selfgrade"><button class="btn sm" id="accOk">내 답도 조건에 맞아요 (정답 인정)</button></div>`:''}
+     <div class="row" style="margin-top:10px">${sayBtn(it.ans[0])}</div>${navBtns(!ok)}`);
+    bindNav();
+    const a=$('#accOk');if(a)a.onclick=()=>{S.accepted[key]=S.accepted[key]||[];S.accepted[key].push(v.trim());overrideLast(true);a.parentElement.innerHTML='<span class="tag ok">인정 답안으로 저장했어요</span>'};
+  };
+  bindInput(submit,detect);
+}
+
+/* ---------- 02 문장 완성 / 03 이미지·상황 : 자유 답안 ---------- */
+function selfGrade(Q,v,examples,onDone){
+  qs.pending=true;
+  feedback('pend',`<div class="st">판정 보류 — 직접 확인해 주세요</div>
+   <div class="muted" style="font-size:13px">등록된 답안 목록에 없는 답이에요. AI 평가가 없어서 오답으로 단정하지 않아요.</div>
+   <div style="margin:10px 0 4px">내 답: <span class="zh" style="font-size:20px">${esc(v)}</span></div>
+   <div class="muted" style="font-size:13px;margin-top:8px">참고 답안</div><ul class="exlist">${examples.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+   <div class="selfgrade"><button class="btn ok" data-g="ok">맞아요 <kbd>1</kbd></button><button class="btn" data-g="improve">통하지만 어색해요 <kbd>2</kbd></button><button class="btn ng" data-g="ng">틀렸어요 <kbd>3</kbd></button></div>`);
+  const pick=g=>{
+    if(!qs.pending)return;qs.pending=false;document.removeEventListener('keydown',kh,true);
+    onDone(g);
+  };
+  const kh=e=>{if(qs.pending&&['1','2','3'].includes(e.key)){e.preventDefault();e.stopPropagation();pick({1:'ok',2:'improve',3:'ng'}[e.key])}};
+  document.addEventListener('keydown',kh,true);
+  $$('[data-g]').forEach(b=>b.onclick=()=>pick(b.dataset.g));
+}
+function freeFinish(Q,v,ok,err,examples,auto,extraHTML){
+  lock(ok);
+  feedback(ok?'ok':'ng',`<div class="st">${ok?(err==='improve'?'의미는 통해요 — 표현 개선 기록':'좋아요 ✓'):'오답으로 기록했어요'}</div>
+   <div>내 답: <span class="zh" style="font-size:20px">${esc(v)}</span> ${auto?'<span class="tag ok">등록 답안과 일치</span>':''}</div>
+   <div class="muted" style="font-size:13px;margin-top:8px">${err==='improve'?'더 자연스러운 표현':'다른 답안 예시'}</div><ul class="exlist">${examples.slice(0,8).map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+   ${extraHTML||''}
+   <div class="row" style="margin-top:10px">${sayBtn(v)}</div>${navBtns(false)}`);
+  bindNav();$('#ans').focus();
+}
+function rComp(Q){
+  const c=Q.c;const [pre,suf]=c.tpl.split('___');const s=c.sid?sById(c.sid):null;
+  const key='c:'+c.id;
+  $('#qcard').innerHTML=`<div class="instr">상황에 맞게 문장을 완성하세요. 빈 부분만 쓰거나 문장 전체를 써도 돼요.</div>
+   <div class="scene">${c.scene}</div><div class="muted" style="font-size:13px">${esc(c.desc)}</div>
+   <div class="target" style="font-size:34px">${esc(pre)}<span class="blank">……</span>${esc(suf)}</div>
+   <div class="pyline" id="pyl"></div><div class="koline" id="kol"></div>
+   ${inputHTML('이어서 입력…')}
+   ${hintBtns([['hEx','예시 하나 보기']])}`;
+  $('#hEx').onclick=()=>{useHint('example');$('#kol').innerHTML='예: <span class="zh">'+esc(pre+rnd(c.ans)+suf)+'</span>'};
+  const full=a=>pre+a+suf;
+  const submit=v=>{
+    if(qs.done)return;const ms=elapsed();
+    if(!HAN.test(v))return toast('이 모드는 한자로 입력해 주세요');
+    let nv=normHan(v,false);const np=normHan(pre,false),ns=normHan(suf,false);
+    if(np&&nv.startsWith(np)&&nv.length>np.length)nv=nv.slice(np.length);
+    if(ns&&nv.endsWith(ns)&&nv.length>ns.length)nv=nv.slice(0,-ns.length);
+    const acc=[...c.ans,...(S.accepted[key]||[])];
+    const shown=full(nv);
+    const examples=acc.filter(a=>normHan(a,false)!==nv).map(full);
+    const base={mode:'complete',qid:Q.qid,sid:c.sid,input:shown,method:'hanzi',hints:qs.hints.length,ms};
+    sess.res.push({qid:Q.qid,ok:true,ms});
+    if(acc.some(a=>normHan(a,false)===nv)){
+      record({...base,ok:true,err:qs.hints.length?'hint':null});freeFinish(Q,shown,true,null,examples,true);
+    }else{
+      $('#ans').readOnly=true;
+      selfGrade(Q,shown,c.ans.slice(0,8).map(full),g=>{
+        const ok=g!=='ng';const err=g==='improve'?'improve':(g==='ng'?'vocab':(qs.hints.length?'hint':null));
+        if(g==='ok'){S.accepted[key]=S.accepted[key]||[];S.accepted[key].push(nv)}
+        sess.res[sess.res.length-1].ok=ok;
+        record({...base,ok,err,self:true});freeFinish(Q,shown,ok,err,c.ans.map(full),false,g==='ok'?'<div class="tag ok" style="margin-top:6px">다음부터 자동 인정돼요</div>':'');
+      });
+    }
+  };
+  bindInput(submit,detect);
+}
+function rSit(Q){
+  const q=Q.q;const key='q:'+q.id;
+  $('#qcard').innerHTML=`<div class="instr">장면을 보고 중국어 질문에 중국어로 답하세요.</div>
+   <div class="scene" style="font-size:78px">${q.scene}</div>
+   <div class="muted" style="font-size:13px" id="sDesc">${esc(q.desc)}</div>
+   <div class="target" style="font-size:32px">${esc(q.q)} <button class="btn sm" id="sSay" style="vertical-align:middle">🔊</button></div>
+   <div class="pyline" id="pyl"></div><div class="koline" id="kol"></div>
+   ${inputHTML('중국어로 답하기…')}
+   ${hintBtns([['hPy','질문 병음'],['hEx','답안 예시']])}`;
+  $('#sSay').onclick=()=>{speak(q.q);$('#ans').focus()};
+  $('#hPy').onclick=()=>{useHint('py');let p='';try{p=window.pinyinPro?pinyinPro.pinyin(q.q):''}catch(e){}showPy(p||'(병음 생성 라이브러리를 불러오지 못했어요)')};
+  $('#hEx').onclick=()=>{useHint('example');$('#kol').innerHTML='예: <span class="zh">'+esc(q.ex[0])+'</span>'};
+  const submit=v=>{
+    if(qs.done)return;const ms=elapsed();
+    if(!HAN.test(v))return toast('이 모드는 한자로 입력해 주세요');
+    const nv=normHan(v,false);const acc=[...q.ex,...(S.accepted[key]||[])];
+    const base={mode:'situation',qid:Q.qid,sid:null,input:v,method:'hanzi',hints:qs.hints.length,ms};
+    sess.res.push({qid:Q.qid,ok:true,ms});
+    if(acc.some(a=>normHan(a,false)===nv)){record({...base,ok:true,err:qs.hints.length?'hint':null});freeFinish(Q,v,true,null,acc.filter(a=>normHan(a,false)!==nv),true)}
+    else{
+      $('#ans').readOnly=true;
+      selfGrade(Q,v,q.ex,g=>{
+        const ok=g!=='ng';const err=g==='improve'?'improve':(g==='ng'?'vocab':(qs.hints.length?'hint':null));
+        if(g==='ok'){S.accepted[key]=S.accepted[key]||[];S.accepted[key].push(v.trim())}
+        sess.res[sess.res.length-1].ok=ok;
+        record({...base,ok,err,self:true});freeFinish(Q,v,ok,err,q.ex,false);
+      });
+    }
+  };
+  bindInput(submit,detect);
+}
+
+/* 전역 단축키 */
+document.addEventListener('keydown',e=>{
+  if(view!=='session'||!qs)return;
+  if(e.altKey&&(e.key==='1'||e.code==='Digit1')){e.preventDefault();const b=$('#hPy')||$('#hWp');b&&!qs.done&&b.click()}
+  else if(e.altKey&&(e.key==='2'||e.code==='Digit2')){e.preventDefault();const b=$('#hKo')||$('#hEx');b&&!qs.done&&b.click()}
+  else if(e.altKey&&e.code==='KeyR'){e.preventDefault();if(qs.replay)qs.replay();else{const s=qs.Q.s||(qs.Q.sid&&sById(qs.Q.sid));if(qs.Q.mode==='situation')speak(qs.Q.q.q);else if(s)speak(s.zh)}}
+  else if(e.key==='Escape'&&!$('#modal').classList.contains('show')){endSession()}
+  else if(e.key==='Enter'&&qs.done&&!qs.pending&&e.target.id!=='ans'&&!e.target.closest('button')){e.preventDefault();nextQ()}
+});
+
+/* ---------- 세션 결과 ---------- */
+function vSummary(){
+  const r=sess?sess.res:[];
+  const ok=r.filter(x=>x.ok).length;const avg=r.length?r.reduce((s,x)=>s+x.ms,0)/r.length/1000:0;
+  const wrongQ=r.filter(x=>!x.ok).map(x=>x.qid);
+  $('#main').innerHTML=`<h1>학습 완료 🎉</h1><p class="sub">수고했어요. 결과는 학습 기록과 오답노트에 저장됐어요.</p>
+   <div class="grid g3"><div class="card tile"><div class="k">푼 문제</div><div class="v">${r.length}</div></div>
+   <div class="card tile"><div class="k">정답률</div><div class="v">${r.length?Math.round(ok/r.length*100):0}<small>%</small></div></div>
+   <div class="card tile"><div class="k">문제당 평균 시간</div><div class="v">${avg.toFixed(1)}<small>초</small></div></div></div>
+   <div class="card sec"><h2>문제별 결과</h2><table><tr><th>모드</th><th>문제</th><th>결과</th><th>시간</th></tr>
+   ${r.map(x=>{const Q=qFromId(x.qid);if(!Q)return '';const t=Q.s?Q.s.zh:Q.t?Q.t.base+' → '+Q.it.cond:Q.c?Q.c.tpl.replace('___','……'):Q.q.q;return `<tr><td><span class="tag">${MODES[Q.mode].name}</span></td><td class="zh">${esc(t)}</td><td>${x.ok?'<span class="tag ok">정답</span>':'<span class="tag ng">오답</span>'}</td><td class="muted">${(x.ms/1000).toFixed(1)}초</td></tr>`}).join('')}</table></div>
+   <div class="row sec"><button class="btn" id="smHome">대시보드</button><span class="sp"></span>${wrongQ.length?`<button class="btn" id="smWrong">틀린 문제만 다시 (${wrongQ.length})</button>`:''}<button class="btn pri" id="smAgain">같은 설정으로 한 번 더</button></div>`;
+  $('#smHome').onclick=()=>go('home');
+  const w=$('#smWrong');if(w)w.onclick=()=>startSession({qids:wrongQ});
+  $('#smAgain').onclick=()=>startSession(sess.opts.qids?{qids:sess.opts.qids}:sess.opts);
+}
+
+/* =========================================================
+   화면: 문장 라이브러리
+   ========================================================= */
+let libF={q:'',cat:'',lv:'',fav:false,due:false};
+function vLibrary(){
+  const ok=!!window.pinyinPro;
+  $('#main').innerHTML=`<h1>문장 라이브러리</h1><p class="sub">모든 학습 모드가 이 문장들을 함께 써요. 체크된 ‘학습 대상’ 문장만 출제돼요.</p>
+  <div class="card"><div class="row"><h2 style="margin:0">문장 등록</h2><span class="sp"></span><span class="tag ${ok?'ok':'ng'}">${ok?'병음 자동 생성 사용 가능':'병음 자동 생성 불가 (오프라인) — 직접 입력 필요'}</span></div>
+   <p class="muted" style="font-size:13px;margin:6px 0 10px">한 줄에 한 문장. <code>중국어 | 한국어 뜻</code> 형식으로 뜻을 함께 적을 수 있어요. 병음·단어 구분은 자동 생성되고 나중에 수정할 수 있어요.</p>
+   <textarea id="addTxt" rows="4" style="width:100%;font-family:var(--zh);font-size:16px" placeholder="我周末想去攀岩。 | 주말에 클라이밍 가고 싶어&#10;这个特效颜色太亮了。"></textarea>
+   <div class="row" style="margin-top:10px"><select id="addCat">${CATS.map(c=>`<option ${c==='개인 문장집'?'selected':''}>${c}</option>`).join('')}</select>
+   <select id="addLv"><option value="1">★ 기초</option><option value="2" selected>★★ 중급</option><option value="3">★★★ 심화</option></select>
+   <span class="sp"></span><button class="btn pri" id="addGo">등록</button></div>
+   <p class="muted" style="font-size:12px;margin:8px 0 0">이미지 OCR 추출은 이후 단계에서 추가할 예정이에요.</p></div>
+  <div class="card sec">
+   <div class="row" style="margin-bottom:12px"><input type="text" id="lq" placeholder="검색 (한자·병음·뜻)" value="${esc(libF.q)}" style="flex:1;min-width:180px">
+    <select id="lcat"><option value="">모든 카테고리</option>${CATS.map(c=>`<option ${libF.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+    <select id="llv"><option value="">모든 난이도</option>${[1,2,3].map(l=>`<option value="${l}" ${libF.lv==l?'selected':''}>${'★'.repeat(l)}</option>`).join('')}</select>
+    <label class="row" style="gap:5px;font-size:13px"><input type="checkbox" id="lfav" ${libF.fav?'checked':''}>★만</label>
+    <label class="row" style="gap:5px;font-size:13px"><input type="checkbox" id="ldue" ${libF.due?'checked':''}>복습 예정</label></div>
+   <div id="libList"></div></div>`;
+  $('#addGo').onclick=addSentences;
+  const re=()=>{libF={q:$('#lq').value,cat:$('#lcat').value,lv:$('#llv').value,fav:$('#lfav').checked,due:$('#ldue').checked};libList()};
+  ['lq','lcat','llv','lfav','ldue'].forEach(id=>$('#'+id).addEventListener(id==='lq'?'input':'change',re));
+  libList();
+}
+function libList(){
+  const q=libF.q.trim().toLowerCase();const nq=normPy(q);
+  const L=S.sentences.filter(s=>(!libF.cat||s.cat===libF.cat)&&(!libF.lv||s.lv==libF.lv)&&(!libF.fav||s.fav)&&(!libF.due||isDue(s))&&(!q||s.zh.includes(q)||(s.ko||'').toLowerCase().includes(q)||(nq&&normPy(s.py).includes(nq))));
+  const allOn=L.length&&L.every(s=>s.active);
+  $('#libList').innerHTML=L.length?`<div class="row" style="margin-bottom:6px;font-size:13px"><span class="muted">${L.length}문장</span><span class="sp"></span><button class="btn sm" id="lAll">${allOn?'표시된 문장 학습 대상 해제':'표시된 문장 모두 학습 대상'}</button></div>
+  <table><tr><th style="width:28px"></th><th>문장</th><th>분류</th><th>숙련도</th><th>다음 복습</th><th style="width:60px">학습</th><th style="width:130px"></th></tr>
+  ${L.map(s=>{const lv=level(s.id);const r=S.reviews[s.id];return `<tr data-id="${s.id}">
+   <td><button class="star ${s.fav?'on':''}" data-a="fav">★</button></td>
+   <td><div class="zh" style="font-size:18px">${esc(s.zh)}</div><div class="py" style="font-size:13px">${esc(pyByWords(s))}</div><div class="muted" style="font-size:12.5px">${esc(s.ko||'')}</div></td>
+   <td><span class="tag">${esc(s.cat)}</span><div class="muted" style="font-size:12px;margin-top:3px">${'★'.repeat(s.lv)}${s.src==='user'?' · 직접 등록':''}</div></td>
+   <td><span class="lv lv${lv}" title="${LVNAME[lv]}">Lv.${lv}</span>${r&&r.wrong?`<div class="muted" style="font-size:11.5px;margin-top:3px">오답 ${r.wrong}</div>`:''}</td>
+   <td class="muted" style="font-size:13px">${r&&r.n?relDay(r.next):'-'}</td>
+   <td><input type="checkbox" data-a="act" ${s.active?'checked':''}></td>
+   <td style="white-space:nowrap"><button class="btn sm" data-a="say">🔊</button> <button class="btn sm" data-a="edit">수정</button></td></tr>`}).join('')}</table>`:'<div class="empty">조건에 맞는 문장이 없어요.</div>';
+  const b=$('#lAll');if(b)b.onclick=()=>{L.forEach(s=>s.active=!allOn);save();libList()};
+  $$('#libList tr[data-id]').forEach(tr=>{
+    const s=sById(tr.dataset.id);
+    tr.querySelector('[data-a=fav]').onclick=e=>{s.fav=!s.fav;e.target.classList.toggle('on',s.fav);save()};
+    tr.querySelector('[data-a=act]').onchange=e=>{s.active=e.target.checked;save()};
+    tr.querySelector('[data-a=say]').onclick=()=>speak(s.zh);
+    tr.querySelector('[data-a=edit]').onclick=()=>editSentence(s);
+  });
+}
+function autoPy(zh){
+  const h=hanChars(zh).join('');if(!h||!window.pinyinPro)return '';
+  try{const a=pinyinPro.pinyin(h,{type:'array'});return Array.isArray(a)?a.join(' '):''}catch(e){return ''}
+}
+function autoWords(zh){
+  try{if(window.Intl&&Intl.Segmenter){const seg=new Intl.Segmenter('zh',{granularity:'word'});const w=[...seg.segment(zh)].map(x=>x.segment).filter(x=>HAN.test(x));if(w.length&&hanChars(w.join('')).length===hanChars(zh).length)return w}}catch(e){}
+  return hanChars(zh);
+}
+function addSentences(){
+  const lines=$('#addTxt').value.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return toast('문장을 입력하세요');
+  const cat=$('#addCat').value,lv=+$('#addLv').value;let n=0,dup=0,nopy=0;
+  for(const l of lines){
+    const [zhRaw,...rest]=l.split(/\s*[|｜]\s*/);const zh=zhRaw.trim();
+    if(!HAN.test(zh))continue;
+    if(S.sentences.some(s=>normHan(s.zh,false)===normHan(zh,false))){dup++;continue}
+    const py=autoPy(zh);if(!py)nopy++;
+    S.sentences.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),zh,py,words:autoWords(zh),ko:rest.join(' | ').trim(),cat,lv,fav:false,active:true,src:'user',created:Date.now()});n++;
+  }
+  save();$('#addTxt').value='';
+  toast(`${n}문장 등록${dup?` · 중복 ${dup}개 제외`:''}${nopy?` · 병음 직접 입력 필요 ${nopy}개`:''}`);
+  libList();updateBadges();
+}
+function editSentence(s){
+  const m=$('#modal');
+  $('#modalBody').innerHTML=`<h2>문장 수정</h2>
+   <div class="grid" style="gap:12px">
+   <label class="f">한자 원문<input type="text" id="eZh" class="zh" style="font-size:18px" value="${esc(s.zh)}"></label>
+   <label class="f">병음 (한자 1자당 1음절, 띄어쓰기로 구분) <span id="ePyChk" class="muted"></span>
+     <div class="row"><input type="text" id="ePy" style="flex:1" value="${esc(s.py)}"><button class="btn sm" id="eAuto">자동 생성</button></div></label>
+   <label class="f">단어 구분 (띄어쓰기) — 빈칸·복습 단어에 사용<input type="text" id="eW" class="zh" value="${esc(s.words.join(' '))}"></label>
+   <label class="f">한국어 뜻 (선택)<input type="text" id="eKo" value="${esc(s.ko||'')}"></label>
+   <div class="grid g2"><label class="f">카테고리<select id="eCat">${CATS.map(c=>`<option ${c===s.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+   <label class="f">난이도<select id="eLv">${[1,2,3].map(l=>`<option value="${l}" ${s.lv==l?'selected':''}>${'★'.repeat(l)}</option>`).join('')}</select></label></div>
+   </div>
+   <div class="row" style="margin-top:18px"><button class="btn" id="eDel" style="color:var(--ng)">삭제</button><span class="sp"></span><button class="btn" id="eCancel">취소</button><button class="btn pri" id="eSave">저장</button></div>`;
+  m.classList.add('show');
+  const chk=()=>{const n=hanChars($('#eZh').value).length,p=$('#ePy').value.trim().split(/\s+/).filter(Boolean).length;$('#ePyChk').innerHTML=n===p?`<span class="tag ok">한자 ${n} = 음절 ${p}</span>`:`<span class="tag ng">한자 ${n}자 / 음절 ${p}개 — 개수를 맞춰 주세요</span>`};
+  $('#eZh').oninput=chk;$('#ePy').oninput=chk;chk();
+  $('#eAuto').onclick=()=>{const p=autoPy($('#eZh').value);if(!p)return toast('병음 라이브러리를 불러오지 못했어요');$('#ePy').value=p;$('#eW').value=autoWords($('#eZh').value).join(' ');chk()};
+  $('#eCancel').onclick=()=>m.classList.remove('show');
+  $('#eDel').onclick=()=>{if(!confirm('이 문장을 삭제할까요? 학습 기록은 남아요.'))return;S.sentences=S.sentences.filter(x=>x!==s);delete S.reviews[s.id];save();m.classList.remove('show');libList();updateBadges()};
+  $('#eSave').onclick=()=>{
+    const zh=$('#eZh').value.trim();if(!HAN.test(zh))return toast('한자 원문을 입력하세요');
+    const py=$('#ePy').value.trim().replace(/\s+/g,' ');
+    if(hanChars(zh).length!==py.split(' ').filter(Boolean).length&&!confirm('한자 수와 병음 음절 수가 달라요. 이대로 저장하면 글자별 힌트가 비활성화돼요. 저장할까요?'))return;
+    let w=$('#eW').value.trim().split(/\s+/).filter(Boolean);
+    if(hanChars(w.join('')).join('')!==hanChars(zh).join(''))w=autoWords(zh);
+    Object.assign(s,{zh,py,words:w,ko:$('#eKo').value.trim(),cat:$('#eCat').value,lv:+$('#eLv').value});
+    save();m.classList.remove('show');libList();toast('저장했어요');
+  };
+}
+$('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
+
+/* =========================================================
+   화면: 오답노트
+   ========================================================= */
+let wF={err:'',mode:''};
+function qLabel(Q){if(!Q)return '(삭제된 문제)';if(Q.mode==='blank')return Q.s.words.map((w,i)=>Q.idx.includes(i)?'＿':w).join('');if(Q.s)return Q.s.zh;if(Q.t)return Q.t.base+'  →  '+Q.it.cond;if(Q.c)return Q.c.tpl.replace('___','……');return Q.q.q}
+function qAnswer(Q){if(!Q)return '';if(Q.mode==='blank')return Q.idx.map(i=>Q.s.words[i]).join(' / ');if(Q.s)return Q.s.zh;if(Q.t)return Q.it.ans.join(' / ');if(Q.c)return '자유 답안';return '자유 답안'}
+function vWrong(){
+  const all=wrongGroups();
+  const L=all.filter(g=>(!wF.err||g.errs.has(wF.err))&&(!wF.mode||g.mode===wF.mode));
+  $('#main').innerHTML=`<h1>오답노트</h1><p class="sub">틀렸거나 힌트에 의존한 문제가 모여요. 다시 맞히면 ‘해결’로 정리하세요.</p>
+  <div class="card"><div class="row" style="margin-bottom:12px">
+   <div class="chips" id="wErr"><button class="chip ${!wF.err?'on':''}" data-e="">전체 유형</button>${Object.entries(ERR).map(([k,v])=>`<button class="chip ${wF.err===k?'on':''}" data-e="${k}">${v}</button>`).join('')}</div></div>
+   <div class="row" style="margin-bottom:14px"><select id="wMode"><option value="">모든 모드</option>${Object.entries(MODES).filter(([,m])=>!m.off).map(([k,m])=>`<option value="${k}" ${wF.mode===k?'selected':''}>${m.name}</option>`).join('')}</select><span class="sp"></span>
+   <button class="btn pri" id="wStudy" ${L.length?'':'disabled'}>필터된 오답만 학습 (${L.length})</button></div>
+   ${L.length?`<table><tr><th>모드</th><th>문제</th><th>내 마지막 답 / 정답</th><th>유형</th><th>횟수</th><th></th></tr>
+   ${L.map(g=>{const Q=qFromId(g.qid);return `<tr data-q="${esc(g.qid)}"><td><span class="tag">${MODES[g.mode]?.name||g.mode}</span></td>
+    <td class="zh" style="font-size:16px">${esc(qLabel(Q))}</td>
+    <td><div class="zh" style="color:${g.last.ok?'var(--ink2)':'var(--ng)'}">${esc(g.last.input)}</div><div class="zh muted" style="font-size:13px">${esc(qAnswer(Q))}</div></td>
+    <td>${[...g.errs].map(e=>`<span class="tag ${e==='hint'||e==='improve'?'warn':'ng'}" style="margin:1px">${ERR[e]}</span>`).join('')}</td>
+    <td class="muted" style="font-size:13px">${g.count}회${g.hints?`<br>힌트 ${g.hints}`:''}</td>
+    <td><button class="btn sm" data-a="one">학습</button> <button class="btn sm ghost" data-a="res">해결</button></td></tr>`}).join('')}</table>`:'<div class="empty">오답이 없어요 👏</div>'}
+   <p class="muted" style="font-size:12px;margin:14px 0 0">IME 결과만으로 정확한 원인을 알 수 없으면 ‘입력·철자 오류’로 표시해요. 받아쓰기의 입력 오류와 청취 오류도 근거가 없으면 구분하지 않아요.</p></div>`;
+  $$('#wErr .chip').forEach(c=>c.onclick=()=>{wF.err=c.dataset.e;vWrong()});
+  $('#wMode').onchange=e=>{wF.mode=e.target.value;vWrong()};
+  $('#wStudy').onclick=()=>startSession({qids:shuffle(L.map(g=>g.qid))});
+  $$('#main tr[data-q]').forEach(tr=>{
+    tr.querySelector('[data-a=one]').onclick=()=>startSession({qids:[tr.dataset.q]});
+    tr.querySelector('[data-a=res]').onclick=()=>{S.resolved[tr.dataset.q]=Date.now();save();updateBadges();vWrong()};
+  });
+}
+
+/* =========================================================
+   화면: 학습 기록
+   ========================================================= */
+let stRange='d';
+function vStats(){
+  const T=totals();
+  const modeAcc=Object.entries(MODES).filter(([,m])=>!m.off).map(([k,m])=>{const L=S.attempts.filter(a=>a.mode===k);return {k,name:m.name,n:L.length,acc:L.length?Math.round(L.filter(a=>a.ok).length/L.length*100):0}});
+  const lvDist=[0,0,0,0,0,0];S.sentences.forEach(s=>lvDist[level(s.id)]++);
+  const weak=Object.entries(S.weak).sort((a,b)=>b[1]-a[1]).slice(0,24);
+  const pa=posAcc();
+  const slow={};S.attempts.filter(a=>a.mode==='copy'&&a.ok&&a.chars&&a.ms>500).forEach(a=>{const x=slow[a.sid]||(slow[a.sid]={t:0,n:0});x.t+=a.ms/a.chars;x.n++});
+  const slowL=Object.entries(slow).map(([id,v])=>({s:sById(id),v:v.t/v.n/1000})).filter(x=>x.s).sort((a,b)=>b.v-a.v).slice(0,6);
+  const due=S.sentences.filter(isDue).slice(0,12);
+  const hintW={};S.attempts.filter(a=>a.hints>0&&a.sid).forEach(a=>hintW[a.sid]=(hintW[a.sid]||0)+1);
+  const series=stRange==='d'?seriesDaily(30):stRange==='w'?seriesWeekly(12):seriesMonthly(6);
+  $('#main').innerHTML=`<h1>학습 기록</h1><p class="sub">누적 기록과 자동 복습 현황이에요.</p>
+  <div class="grid g4">
+   <div class="card tile"><div class="k">누적 학습 시간</div><div class="v">${fmtDur(T.sec)}</div></div>
+   <div class="card tile"><div class="k">학습한 문장</div><div class="v">${T.studied}<small>/ ${S.sentences.length}</small></div></div>
+   <div class="card tile"><div class="k">만난 어휘</div><div class="v">${T.words}</div></div>
+   <div class="card tile"><div class="k">연속 학습</div><div class="v">${streak()}<small>일</small></div></div>
+   <div class="card tile"><div class="k">한자 입력 속도</div><div class="v">${cpmAvg()||'-'}<small>CPM</small></div></div>
+   <div class="card tile"><div class="k">입력 정확도 (따라쓰기·받아쓰기)</div><div class="v">${T.acc??'-'}<small>${T.acc!=null?'%':''}</small></div></div>
+   <div class="card tile"><div class="k">힌트 사용률</div><div class="v">${T.hintRate}<small>%</small></div></div>
+   <div class="card tile"><div class="k">총 풀이</div><div class="v">${S.attempts.length}</div></div>
+  </div>
+  <div class="card sec"><div class="row"><h2 style="margin:0">학습량 (문제 수)</h2><span class="sp"></span><div class="chips">${[['d','일별'],['w','주별'],['m','월별']].map(([k,l])=>`<button class="chip ${stRange===k?'on':''}" data-r="${k}">${l}</button>`).join('')}</div></div>${barsHTML(series)}</div>
+  <div class="grid g2 sec">
+   <div class="card"><h2>모드별 정답률</h2>${modeAcc.map(m=>`<div class="hbar"><span>${m.name}</span><div class="t"><i style="width:${m.acc}%"></i></div><span class="muted">${m.n?m.acc+'%':'-'} <small>(${m.n})</small></span></div>`).join('')}</div>
+   <div class="card"><h2>숙련도 분포</h2>${lvDist.map((n,i)=>`<div class="hbar"><span><span class="lv lv${i}">Lv.${i}</span></span><div class="t"><i style="width:${n/Math.max(1,S.sentences.length)*100}%;background:var(--blue)"></i></div><span class="muted">${n}</span></div>`).join('')}
+    <p class="muted" style="font-size:12px;margin:8px 0 0">${LVNAME.map((t,i)=>`Lv.${i} ${t}`).join(' · ')}</p></div>
+  </div>
+  <div class="grid g2 sec">
+   <div class="card"><h2>취약 어휘</h2>${weak.length?`<div class="chips">${weak.map(([w,n])=>`<span class="chip zh" title="${n}회">${esc(w)} <small class="muted">${n}</small></span>`).join('')}</div>`:'<div class="muted">아직 없어요</div>'}
+    ${Object.keys(pa).length?`<h2 style="margin-top:18px">빈칸 유형별 정답률</h2>${Object.entries(pa).map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><div class="t"><i style="width:${v.ok/v.n*100}%"></i></div><span class="muted">${Math.round(v.ok/v.n*100)}% <small>(${v.n})</small></span></div>`).join('')}`:''}</div>
+   <div class="card"><h2>복습 예정 문장</h2>${due.length?due.map(s=>`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="zh">${esc(s.zh)}</span><span class="sp"></span><span class="lv lv${level(s.id)}">Lv.${level(s.id)}</span></div>`).join(''):'<div class="muted">없어요</div>'}
+    <p class="muted" style="font-size:12px;margin:10px 0 0">기본 복습 간격 1 · 3 · 7 · 14 · 30일. 오답이면 바로 다시 복습 대상, 힌트를 쓰면 하루 뒤로.</p></div>
+  </div>
+  <div class="grid g2 sec">
+   <div class="card"><h2>입력이 느린 문장 <span class="muted" style="font-weight:400;font-size:12px">글자당 초</span></h2>${slowL.length?slowL.map(x=>`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="zh">${esc(x.s.zh)}</span><span class="sp"></span><span class="muted">${x.v.toFixed(2)}초</span></div>`).join(''):'<div class="muted">기록 없음</div>'}</div>
+   <div class="card"><h2>힌트를 자주 본 문장</h2>${Object.keys(hintW).length?Object.entries(hintW).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([id,n])=>{const s=sById(id);return s?`<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="zh">${esc(s.zh)}</span><span class="sp"></span><span class="muted">${n}회</span></div>`:''}).join(''):'<div class="muted">기록 없음</div>'}</div>
+  </div>`;
+  $$('.chip[data-r]').forEach(c=>c.onclick=()=>{stRange=c.dataset.r;vStats()});
+}
+
+/* =========================================================
+   화면: 설정
+   ========================================================= */
+function vSettings(){
+  const st=S.settings;
+  const vs=('speechSynthesis' in window)?speechSynthesis.getVoices().filter(v=>/^zh/i.test(v.lang)):[];
+  const tg=(id,label,desc)=>`<label class="chk ${st[id]?'on':''}"><input type="checkbox" data-s="${id}" ${st[id]?'checked':''}><div><b>${label}</b><div class="muted" style="font-size:12.5px">${desc}</div></div></label>`;
+  $('#main').innerHTML=`<h1>설정</h1><p class="sub">문제 풀이 방식과 데이터를 관리해요.</p>
+  <div class="card"><h2>힌트 · 채점</h2><div class="grid g2">
+   ${tg('pyHint','병음 기본 표시','끄면 힌트 버튼으로만 확인 (기본: 숨김)')}
+   ${tg('koHint','한국어 뜻 기본 표시','끄면 힌트 버튼으로만 확인 (기본: 숨김)')}
+   ${tg('liveMark','즉시 오답 표시','입력 중 틀린 글자를 바로 빨갛게 표시')}
+   ${tg('gradePunct','문장부호 채점','켜면 ，。？！ 등도 정확히 입력해야 정답')}
+   ${tg('autoSpeak','정답 후 음성 자동 재생','따라 쓰기 결과 화면에서 원문을 읽어줘요')}
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+   <label class="f">입력 지연 기준 (한자 1자당 초)<input type="number" data-n="slowPerChar" min="1" max="20" step="0.5" value="${st.slowPerChar}"></label>
+   <label class="f">빈칸 수<select data-n="blankCount"><option value="1" ${st.blankCount==1?'selected':''}>1개</option><option value="2" ${st.blankCount==2?'selected':''}>최대 2개 (긴 문장)</option></select></label>
+   <label class="f">기본 문제 수<input type="number" data-n="count" min="1" max="60" value="${st.count}"></label>
+  </div></div>
+  <div class="card sec"><h2>음성</h2><div class="grid g2">
+   <label class="f">중국어 음성<select id="sVoice"><option value="">자동 선택</option>${vs.map(v=>`<option ${v.name===st.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+   <label class="f">기본 속도<select data-n="rate">${[0.75,1,1.25].map(r=>`<option value="${r}" ${st.rate==r?'selected':''}>${r}×</option>`).join('')}</select></label></div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="sTest">🔊 테스트: 我今天想去攀岩。</button>${vs.length?'':'<span class="tag ng">중국어 음성을 찾지 못했어요</span>'}</div>
+   ${vs.length?'':`<p class="note" style="margin-top:12px">Windows: 설정 → 시간 및 언어 → 언어 및 지역 → <b>중국어(간체, 중국)</b> 추가 후 ‘음성’ 기능을 설치하면 사용할 수 있어요. Chrome·Edge는 온라인 상태에서 Google/Microsoft 중국어 음성이 제공되기도 해요.</p>`}</div>
+  <div class="card sec"><h2>중국어 입력기(IME) 안내</h2><p class="muted" style="font-size:13.5px;margin:0">Windows의 <b>Microsoft 병음</b> 입력기를 추가하면 <kbd>Win</kbd>+<kbd>Space</kbd>로 전환할 수 있어요. 입력기 없이도 영문 병음(wo jintian…)으로 따라 쓰기·받아쓰기를 할 수 있어요. IME 조합 중 누른 Enter는 제출로 처리하지 않아요.</p></div>
+  <div class="card sec"><h2>데이터</h2><p class="muted" style="font-size:13px;margin:0 0 12px">모든 기록은 이 브라우저의 저장소에 보관돼요. 다른 PC·브라우저로 옮기거나 백업할 때 내보내기를 쓰세요.</p>
+   <div class="row"><button class="btn" id="dExp">JSON 내보내기</button><label class="btn">JSON 가져오기<input type="file" id="dImp" accept=".json" hidden></label><button class="btn" id="dCsv">문장집 CSV 내보내기</button><span class="sp"></span><button class="btn" id="dReset" style="color:var(--ng)">학습 기록 초기화</button></div></div>`;
+  $$('[data-s]').forEach(i=>i.onchange=()=>{st[i.dataset.s]=i.checked;i.closest('.chk').classList.toggle('on',i.checked);save()});
+  $$('[data-n]').forEach(i=>i.onchange=()=>{st[i.dataset.n]=+i.value;save()});
+  $('#sVoice').onchange=e=>{st.voice=e.target.value;pickVoice();save()};
+  $('#sTest').onclick=()=>speak('我今天想去攀岩。');
+  $('#dExp').onclick=()=>download('chflow-backup-'+dkey()+'.json',JSON.stringify(S,null,1),'application/json');
+  $('#dCsv').onclick=()=>{const rows=[['zh','pinyin','ko','category','difficulty','level'],...S.sentences.map(s=>[s.zh,s.py,s.ko||'',s.cat,s.lv,level(s.id)])];download('chflow-sentences.csv','\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+  $('#dImp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.sentences)throw 0;if(!confirm('현재 데이터를 가져온 파일로 바꿀까요?'))return;localStorage.setItem(KEY,JSON.stringify(d));S=load();save();toast('가져왔어요');updateBadges();vSettings()}catch(x){toast('올바른 백업 파일이 아니에요')}};r.readAsText(f)};
+  $('#dReset').onclick=()=>{if(!confirm('학습 기록·오답·복습 일정을 모두 지울까요? (문장 라이브러리는 유지)'))return;Object.assign(S,{attempts:[],reviews:{},weak:{},daily:{},resolved:{}});save();updateBadges();toast('초기화했어요')};
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* 시작 */
+updateBadges();go('home');
+if('speechSynthesis' in window)setTimeout(pickVoice,800);
+</script>
+</body>
+</html>
