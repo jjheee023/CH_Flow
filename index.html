@@ -148,6 +148,35 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 .thumb{width:72px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .cl-item{display:grid;grid-template-columns:70px 52px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 .cl-v{font-family:var(--mono);font-size:20px;font-weight:600}
+/* v1.2.0 문장 구조·문법 해설 */
+.gx{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:#fffdf9;padding:12px 14px}
+.gx-head{display:flex;align-items:center;gap:8px;font-size:14px}
+.gx.closed .gx-body{display:none}
+.segs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 2px;margin:10px 0 6px}
+.seg{display:inline-flex;flex-direction:column;align-items:center;border-radius:8px;padding:3px 8px 2px;border:1px solid transparent}
+.seg .t{font-size:21px;line-height:1.3}
+.seg .l{font-size:11px;color:var(--ink2);white-space:nowrap}
+.segsep{color:#d3cabb;align-self:center;padding:0 1px}
+.g-s{background:#e2ebf4;border-color:#c9d8e8}.g-tp{background:#e3f0ec;border-color:#c7e0d7}.g-v{background:#f6e4df;border-color:#ecc9bf}
+.g-o{background:#e7efdc;border-color:#d0e0bc}.g-m{background:#ece6f5;border-color:#d8cdea}.g-n{background:#f3e1e6;border-color:#e6c3cd}
+.g-a{background:#eeebe5;border-color:#ddd6ca}.g-k{background:#f8ecd2;border-color:#ecd3a1}.g-z{background:#f6efdc;border-color:#e7d9b0}
+.g-w{background:#fbe9c9;border-color:#efcf8f}.g-q{background:#efe3d6;border-color:#dfcbb5}.g-j{background:#f7e3ee;border-color:#ebc6da}
+.gp{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px;font-size:14px}
+.gp-s{margin-top:3px}
+.gp details{margin-top:4px}
+.gp summary{cursor:pointer;color:var(--blue);font-size:13px}
+.gp-d{font-size:13.5px;color:var(--ink2);display:grid;gap:6px;margin-top:6px}
+.gp-d ul{margin:2px 0 0;padding-left:18px}
+.gx-ex{list-style:none;padding-left:0!important}
+.gx-ex li{margin:2px 0}.gx-ex .zh{font-size:16px;color:var(--ink)}
+.th-type{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:12px 14px;text-align:left;cursor:pointer}
+.th-btn b{display:block}.th-btn small{color:var(--ink2);font-size:12.5px}
+.th-btn.on{border-color:var(--accent);background:var(--accent-soft)}
+.th-btn:disabled{opacity:.45;cursor:default}
+.th-btn .n{float:right;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.th-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:900px){.th-type,.th-topics{grid-template-columns:1fr 1fr}.seg .t{font-size:18px}.target{font-size:30px}}
 @media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}main{padding:20px}}
 </style>
 </head>
@@ -175,13 +204,21 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 /* =========================================================
    버전 · 업데이트 내역
    ========================================================= */
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.3.0';
 const CHANGELOG=[
+ {v:'1.3.0',date:'2026-12-18',title:'문법 집중 학습 문장 300개 확충 (총 381문장)',items:[
+  ['UP_004','개선','문법 포인트 30개 × 신규 10문장 = 고유 문장 300개 추가 (기존 81 → 381). 포인트마다 대표 구조 4 · 상황 변형 4 · 대조/응용 2, 난이도 ★150 · ★★120 · ★★★30, 상황 일상 90 · 친구 60 · 취미 45 · 회사 45 · SNS 30 · 여행 30'],
+  ['UP_004','신규','비교(比 · 跟…一样 · 没有…那么)와 연결(因为…所以… · 虽然…但是… · 先…再…) 문법 6개와 해설 추가 → 문법 집중 9주제 모두 출제 가능'],
+  ['UP_004','개선','신규 문장 모두 문법 태그·문장 구조·해설 연결. 따라 쓰기·빈칸·받아쓰기 공용 문장으로 같은 ID 사용']]},
+ {v:'1.2.0',date:'2026-12-18',title:'테마별 따라 쓰기 · 문법 태그와 초급 예문 · 정답 문장 구조·문법 해설',items:[
+  ['UP_001','개선','문장 따라 쓰기 진입 시 학습 방식 선택: 랜덤(기본) · 문법 집중 · 상황별 회화. 난이도는 별도 필터, 문제 수 기본 10. 조건별 문장 수 표시, 0건·부족 시 안내 후 직접 선택. 같은 단어가 겹치지 않게 출제'],
+  ['UP_002','개선','문법 주제 9개 · 문법 포인트 24개를 고정 ID로 추가. 초급 예문 36문장 추가, 기존 문장 28개에 문법 태그·구조 지정 (기본 어순·부정·동작의 양상·조동사·양사·의문 각 8문장 이상)'],
+  ['UP_003','신규','정답 확정 후 문장 구조(한국어 역할 라벨 + 색)와 핵심 문법 1~2개 요약. ‘더 보기’에서 용법·주의점·대조 예문. 접기 상태 기억, 해설이 없는 문장은 기존 화면 그대로']]},
  {v:'1.1.0',date:'2026-12-18',title:'즐겨찾기 학습 · 이미지 상황 퀴즈 · 모든 모드 병음 입력',items:[
   ['UP_001','신규','문제 화면과 결과 화면에서 문제 문장·정답 문장을 ☆ 버튼으로 즐겨찾기. ‘즐겨찾기’ 메뉴에서 모아 보고 모드를 골라 바로 학습'],
   ['UP_002','개선','이미지·상황 표현 퀴즈에 일러스트 100장 적용 (기존 이모지 8문제 대체). 주어를 뺀 답(在聊天)도 인정'],
   ['UP_003','개선','모든 학습 모드에서 영문 병음 입력 인정 (성조 숫자·기호는 선택). 병음 라이브러리를 앱 폴더에 포함해 오프라인에서도 동작'],
-  ['기타','신규','버전 표시 · 업데이트 내역 화면 추가. 이전 버전 파일은 versions 폴더에 보관']]},
+  ['기타','신규','버전 표시 · 업데이트 내역 화면 추가. 이미지·병음 라이브러리를 내장한 HTML 한 파일로 배포 (Drive 빌드/버전 폴더)']]},
  {v:'1.0.0',date:'2026-12-18',title:'첫 버전',items:[
   ['MVP','신규','기획안 1~3차: 학습 모드 6종(따라 쓰기·완성·상황·빈칸·변형·받아쓰기), 문장 라이브러리, 오답노트, 학습 기록, 숙련도·자동 복습']]},
 ];
@@ -291,6 +328,911 @@ const COMPLETES=[
 /* 이미지·상황 (03) — scenario_image_manifest.json v1.0 기반, 이미지는 images/ 폴더 */
 const SCENES=[{"id":"SCN_001","img":"images/SCN_001_cafe_chat.webp","cat":"일상생활","q":"她们在做什么？","ex":["她们在聊天。","她们在喝咖啡。"],"en":"Two adult East Asian women chatting face to face at a cafe table with coffee cups"},{"id":"SCN_002","img":"images/SCN_002_coffee.webp","cat":"일상생활","q":"她想喝什么？","ex":["她想喝咖啡。"],"en":"A woman reaches for a cup of coffee at breakfast"},{"id":"SCN_003","img":"images/SCN_003_climbing.webp","cat":"일상생활","q":"她在做什么？","ex":["她正在攀岩。","她在攀岩。"],"en":"A woman bouldering on an indoor climbing wall with colorful holds and a crash mat"},{"id":"SCN_004","img":"images/SCN_004_movie.webp","cat":"일상생활","q":"他们在做什么？","ex":["他们在看电影。"],"en":"Two people watching a film in a cinema with a big glowing screen"},{"id":"SCN_005","img":"images/SCN_005_commute.webp","cat":"일상생활","q":"他要去哪儿？","ex":["他要去公司。"],"en":"An office worker with a backpack walking toward a modern office entrance in the morning"},{"id":"SCN_006","img":"images/SCN_006_wake_up.webp","cat":"일상생활","q":"她在做什么？","ex":["她在起床。"],"en":"A person sitting up in bed stretching after an alarm clock rings"},{"id":"SCN_007","img":"images/SCN_007_brush_teeth.webp","cat":"일상생활","q":"她在做什么？","ex":["她在刷牙。"],"en":"A woman brushing her teeth in front of a bathroom mirror"},{"id":"SCN_008","img":"images/SCN_008_wash_face.webp","cat":"일상생활","q":"她在做什么？","ex":["她在洗脸。"],"en":"A woman washing her face with water at a bathroom sink"},{"id":"SCN_009","img":"images/SCN_009_breakfast.webp","cat":"일상생활","q":"她在做什么？","ex":["她在吃早饭。"],"en":"A person eating breakfast: bread and eggs on a kitchen table"},{"id":"SCN_010","img":"images/SCN_010_cook.webp","cat":"일상생활","q":"她在做什么？","ex":["她在做饭。"],"en":"A woman stirring vegetables in a pan on a kitchen stove"},{"id":"SCN_011","img":"images/SCN_011_wash_dishes.webp","cat":"일상생활","q":"他在做什么？","ex":["他在洗碗。"],"en":"A man washing dishes in a kitchen sink"},{"id":"SCN_012","img":"images/SCN_012_laundry.webp","cat":"일상생활","q":"她在做什么？","ex":["她在洗衣服。"],"en":"A woman putting clothes in a washing machine"},{"id":"SCN_013","img":"images/SCN_013_clean_room.webp","cat":"일상생활","q":"她在做什么？","ex":["她在打扫房间。"],"en":"A person vacuuming the floor of a tidy living room"},{"id":"SCN_014","img":"images/SCN_014_sleep.webp","cat":"일상생활","q":"他在做什么？","ex":["他在睡觉。"],"en":"A person sleeping peacefully in a bed at night"},{"id":"SCN_015","img":"images/SCN_015_read_book.webp","cat":"일상생활","q":"她在做什么？","ex":["她在看书。"],"en":"A young adult woman reading a book on a sofa"},{"id":"SCN_016","img":"images/SCN_016_drink_water.webp","cat":"일상생활","q":"他在喝什么？","ex":["他在喝水。"],"en":"A man drinking from a clear glass of water"},{"id":"SCN_017","img":"images/SCN_017_eat_noodles.webp","cat":"일상생활","q":"她在吃什么？","ex":["她在吃面条。"],"en":"A young woman eating a bowl of noodles with chopsticks"},{"id":"SCN_018","img":"images/SCN_018_eat_apple.webp","cat":"일상생활","q":"她在吃什么？","ex":["她在吃苹果。"],"en":"A child biting into a red apple"},{"id":"SCN_019","img":"images/SCN_019_shop_market.webp","cat":"일상생활","q":"她在做什么？","ex":["她在买菜。"],"en":"A woman choosing fresh vegetables at a market stall"},{"id":"SCN_020","img":"images/SCN_020_groceries.webp","cat":"일상생활","q":"她买了什么？","ex":["她买了水果和蔬菜。"],"en":"A person carrying a paper grocery bag filled with produce"},{"id":"SCN_021","img":"images/SCN_021_rain.webp","cat":"일상생활","q":"天气怎么样？","ex":["下雨了。","今天下雨。","在下雨。","下雨。"],"en":"A woman holding an umbrella as rain falls outside"},{"id":"SCN_022","img":"images/SCN_022_snow.webp","cat":"일상생활","q":"天气怎么样？","ex":["下雪了。","今天下雪。","在下雪。"],"en":"A person walking through gently falling snow beside snow-covered trees"},{"id":"SCN_023","img":"images/SCN_023_sunny.webp","cat":"일상생활","q":"天气怎么样？","ex":["今天天气很好。","今天是晴天。","天气很好。","晴天。"],"en":"People enjoying a sunny afternoon in a park"},{"id":"SCN_024","img":"images/SCN_024_wind.webp","cat":"일상생활","q":"天气怎么样？","ex":["风很大。","今天刮风。","刮风了。"],"en":"A person whose scarf and hair are blowing strongly in the wind"},{"id":"SCN_025","img":"images/SCN_025_cold.webp","cat":"일상생활","q":"他觉得怎么样？","ex":["他觉得很冷。"],"en":"A person outdoors wearing a thick winter coat, scarf, gloves, shivering"},{"id":"SCN_026","img":"images/SCN_026_hot.webp","cat":"일상생활","q":"她觉得怎么样？","ex":["她觉得很热。"],"en":"A woman fanning herself on a hot summer day, bright sun overhead"},{"id":"SCN_027","img":"images/SCN_027_bus.webp","cat":"여행·교통·쇼핑","q":"他在等什么？","ex":["他在等公交车。"],"en":"A person waiting at a bus stop as a city bus pulls up"},{"id":"SCN_028","img":"images/SCN_028_subway.webp","cat":"여행·교통·쇼핑","q":"他们在哪儿？","ex":["他们在地铁上。"],"en":"Commuters standing inside a subway train, subway windows and handles"},{"id":"SCN_029","img":"images/SCN_029_bike.webp","cat":"여행·교통·쇼핑","q":"她在做什么？","ex":["她在骑自行车。"],"en":"A woman riding a bicycle on a park path"},{"id":"SCN_030","img":"images/SCN_030_walk.webp","cat":"여행·교통·쇼핑","q":"他们在做什么？","ex":["他们在散步。"],"en":"Two friends taking a leisurely walk along a river path"},{"id":"SCN_031","img":"images/SCN_031_taxi.webp","cat":"여행·교통·쇼핑","q":"她在做什么？","ex":["她在打车。"],"en":"A traveler hailing a taxi at the roadside"},{"id":"SCN_032","img":"images/SCN_032_airport.webp","cat":"여행·교통·쇼핑","q":"她在哪儿？","ex":["她在机场。","她要去旅行。"],"en":"A traveler rolling a suitcase through an airport terminal, planes outside windows"},{"id":"SCN_033","img":"images/SCN_033_train.webp","cat":"여행·교통·쇼핑","q":"她坐什么车？","ex":["她坐火车。"],"en":"A traveler sitting by a window on a train watching the countryside"},{"id":"SCN_034","img":"images/SCN_034_hotel.webp","cat":"여행·교통·쇼핑","q":"他在哪儿？","ex":["他在酒店。"],"en":"A traveler with luggage checking in at a hotel reception desk"},{"id":"SCN_035","img":"images/SCN_035_ask_directions.webp","cat":"여행·교통·쇼핑","q":"他在做什么？","ex":["他在问路。"],"en":"A traveler with a map asking a passerby for directions"},{"id":"SCN_036","img":"images/SCN_036_restaurant_order.webp","cat":"여행·교통·쇼핑","q":"她在做什么？","ex":["她在点菜。"],"en":"A diner pointing to a picture menu while a waiter takes an order"},{"id":"SCN_037","img":"images/SCN_037_pay_bill.webp","cat":"여행·교통·쇼핑","q":"她在做什么？","ex":["她在买单。"],"en":"A diner paying a restaurant bill with a card"},{"id":"SCN_038","img":"images/SCN_038_buy_clothes.webp","cat":"여행·교통·쇼핑","q":"她在买什么？","ex":["她在买衣服。"],"en":"A woman choosing a shirt on a clothing rack in a shop"},{"id":"SCN_039","img":"images/SCN_039_try_shoes.webp","cat":"여행·교통·쇼핑","q":"他在做什么？","ex":["他在试鞋。"],"en":"A person sitting on a bench trying on a new sneaker in a shoe store"},{"id":"SCN_040","img":"images/SCN_040_sightseeing.webp","cat":"여행·교통·쇼핑","q":"她在做什么？","ex":["她在拍照。"],"en":"A tourist taking a photo of a traditional Chinese pagoda"},{"id":"SCN_041","img":"images/SCN_041_greeting.webp","cat":"친구·인간관계","q":"他们在做什么？","ex":["他们在打招呼。"],"en":"Two young adult friends smiling and waving as they meet on a street"},{"id":"SCN_042","img":"images/SCN_042_birthday.webp","cat":"친구·인간관계","q":"他们在做什么？","ex":["他们在过生日。"],"en":"Friends gathered around a birthday cake with candles, smiling at birthday person"},{"id":"SCN_043","img":"images/SCN_043_gift.webp","cat":"친구·인간관계","q":"她在做什么？","ex":["她在送礼物。"],"en":"One young woman giving a wrapped gift to another delighted woman"},{"id":"SCN_044","img":"images/SCN_044_phone_call.webp","cat":"친구·인간관계","q":"她在做什么？","ex":["她在打电话。"],"en":"A woman holding a smartphone to her ear talking on it"},{"id":"SCN_045","img":"images/SCN_045_texting.webp","cat":"친구·인간관계","q":"她在做什么？","ex":["她在发消息。"],"en":"A woman typing a message on a smartphone with no readable screen text"},{"id":"SCN_046","img":"images/SCN_046_waiting_friend.webp","cat":"친구·인간관계","q":"他在做什么？","ex":["他在等朋友。"],"en":"A person waiting alone by a park entrance while checking their watch, a friend approaches"},{"id":"SCN_047","img":"images/SCN_047_handshake.webp","cat":"친구·인간관계","q":"他们在做什么？","ex":["他们在握手。"],"en":"Two adults shaking hands at their first meeting"},{"id":"SCN_048","img":"images/SCN_048_happy.webp","cat":"친구·인간관계","q":"她心情怎么样？","ex":["她很开心。"],"en":"A woman smiling brightly after receiving a gift"},{"id":"SCN_049","img":"images/SCN_049_sad.webp","cat":"친구·인간관계","q":"她心情怎么样？","ex":["她很难过。"],"en":"A young adult woman sitting alone with a sad face, wiping a tear"},{"id":"SCN_050","img":"images/SCN_050_tired.webp","cat":"친구·인간관계","q":"他怎么了？","ex":["他很累。"],"en":"An exhausted office worker slumped at a desk, yawning"},{"id":"SCN_051","img":"images/SCN_051_surprise.webp","cat":"친구·인간관계","q":"她的表情怎么样？","ex":["她很惊讶。"],"en":"A woman opening a gift with a surprised expression"},{"id":"SCN_052","img":"images/SCN_052_angry.webp","cat":"친구·인간관계","q":"她怎么了？","ex":["她很生气。"],"en":"An adult woman frowning and folding her arms after a minor disagreement"},{"id":"SCN_053","img":"images/SCN_053_help.webp","cat":"친구·인간관계","q":"她们在做什么？","ex":["她们在搬箱子。","她在帮朋友。","她们在一起搬箱子。"],"en":"One woman helping another carry a heavy box"},{"id":"SCN_054","img":"images/SCN_054_study_chinese.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在学中文。"],"en":"A woman with a Chinese study textbook open, practicing writing in a notebook, text too small to read"},{"id":"SCN_055","img":"images/SCN_055_classroom.webp","cat":"공부·취미·운동","q":"他们在哪儿？","ex":["他们在教室里。"],"en":"A teacher pointing at a chalkboard with no readable writing while students listen"},{"id":"SCN_056","img":"images/SCN_056_library.webp","cat":"공부·취미·운동","q":"她在哪儿？","ex":["她在图书馆。"],"en":"A student selecting a book from library shelves"},{"id":"SCN_057","img":"images/SCN_057_homework.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在做作业。"],"en":"A student doing homework at a desk with notebook and pencil"},{"id":"SCN_058","img":"images/SCN_058_listen_music.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在听音乐。"],"en":"A young woman wearing headphones listening to music on a bench"},{"id":"SCN_059","img":"images/SCN_059_play_guitar.webp","cat":"공부·취미·운동","q":"他在做什么？","ex":["他在弹吉他。"],"en":"A person playing acoustic guitar at home"},{"id":"SCN_060","img":"images/SCN_060_sing.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在唱歌。"],"en":"A woman singing into a microphone on a small stage"},{"id":"SCN_061","img":"images/SCN_061_dance.webp","cat":"공부·취미·운동","q":"他们在做什么？","ex":["他们在跳舞。"],"en":"Two people dancing together in a practice studio"},{"id":"SCN_062","img":"images/SCN_062_draw.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在画画。"],"en":"A woman drawing a still life with pencils at a desk"},{"id":"SCN_063","img":"images/SCN_063_swim.webp","cat":"공부·취미·운동","q":"他在做什么？","ex":["他在游泳。"],"en":"A person swimming freestyle in a clear swimming pool"},{"id":"SCN_064","img":"images/SCN_064_run.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在跑步。"],"en":"A woman jogging on a path in a park in athletic clothing"},{"id":"SCN_065","img":"images/SCN_065_basketball.webp","cat":"공부·취미·운동","q":"他们在做什么？","ex":["他们在打篮球。"],"en":"Two people playing basketball outdoors, one shooting toward hoop"},{"id":"SCN_066","img":"images/SCN_066_badminton.webp","cat":"공부·취미·운동","q":"他们在做什么？","ex":["他们在打羽毛球。"],"en":"Two friends playing badminton across a net"},{"id":"SCN_067","img":"images/SCN_067_hike.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在爬山。"],"en":"A woman hiking on a forest mountain trail with a backpack"},{"id":"SCN_068","img":"images/SCN_068_gym.webp","cat":"공부·취미·운동","q":"他在做什么？","ex":["他在健身。"],"en":"A man lifting dumbbells in a gym"},{"id":"SCN_069","img":"images/SCN_069_climbing_shoes.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在穿攀岩鞋。"],"en":"A woman sitting on a crash mat tightening her climbing shoes before a climb"},{"id":"SCN_070","img":"images/SCN_070_climbing_rest.webp","cat":"공부·취미·운동","q":"她在做什么？","ex":["她在休息。","她在喝水。"],"en":"A tired climber sitting on a bouldering crash mat drinking water"},{"id":"SCN_071","img":"images/SCN_071_office_meeting.webp","cat":"회사·게임 개발","q":"他们在做什么？","ex":["他们在开会。"],"en":"Coworkers seated around a conference table discussing a project, no readable writing"},{"id":"SCN_072","img":"images/SCN_072_computer_work.webp","cat":"회사·게임 개발","q":"她在做什么？","ex":["她在工作。"],"en":"A woman typing on a computer at an office desk"},{"id":"SCN_073","img":"images/SCN_073_presentation.webp","cat":"회사·게임 개발","q":"她在做什么？","ex":["她在做报告。"],"en":"A colleague presenting an abstract bar chart on a screen to a small team"},{"id":"SCN_074","img":"images/SCN_074_lunch_break.webp","cat":"회사·게임 개발","q":"他们在做什么？","ex":["他们在吃午饭。"],"en":"Three coworkers sitting at a table eating lunch together"},{"id":"SCN_075","img":"images/SCN_075_overtime.webp","cat":"회사·게임 개발","q":"她在做什么？","ex":["她在加班。","她在学中文。"],"en":"A woman working alone at a computer in an office at night, city lights outside"},{"id":"SCN_076","img":"images/SCN_076_vfx.webp","cat":"회사·게임 개발","q":"她在做什么？","ex":["她在做游戏特效。"],"en":"A game visual effects artist editing a colorful magical particle burst on a computer screen, clearly abstract fictional spell effect"},{"id":"SCN_077","img":"images/SCN_077_game_art.webp","cat":"회사·게임 개발","q":"她在做什么？","ex":["她在画角色。"],"en":"A digital game artist sketching an original fantasy character on a pen tablet, no recognizable IP"},{"id":"SCN_078","img":"images/SCN_078_review.webp","cat":"회사·게임 개발","q":"他们在做什么？","ex":["他们在讨论工作。"],"en":"Two game artists reviewing an abstract colorful game scene together on a monitor"},{"id":"SCN_079","img":"images/SCN_079_game_play.webp","cat":"회사·게임 개발","q":"他在做什么？","ex":["他在玩游戏。"],"en":"A person playing a video game on a controller in front of a TV, original abstract game on screen"},{"id":"SCN_080","img":"images/SCN_080_video_call.webp","cat":"SNS·인터넷","q":"他们在做什么？","ex":["他们在视频通话。"],"en":"A person talking to a colleague via video chat on a laptop, faces visible but no text"},{"id":"SCN_081","img":"images/SCN_081_watch_short_video.webp","cat":"SNS·인터넷","q":"她在做什么？","ex":["她在看视频。"],"en":"A woman watching a funny short video on her phone, laughing"},{"id":"SCN_082","img":"images/SCN_082_take_selfie.webp","cat":"SNS·인터넷","q":"他们在做什么？","ex":["他们在自拍。"],"en":"Two smiling friends taking a selfie with a phone held at arm's length"},{"id":"SCN_083","img":"images/SCN_083_post_photo.webp","cat":"SNS·인터넷","q":"她在做什么？","ex":["她在发照片。"],"en":"A young woman choosing a vacation photo on a smartphone screen to share, no readable text"},{"id":"SCN_084","img":"images/SCN_084_pets_cat.webp","cat":"생활·건강·반려동물","q":"她在做什么？","ex":["她在摸猫。"],"en":"A woman petting a cat on a couch"},{"id":"SCN_085","img":"images/SCN_085_walk_dog.webp","cat":"생활·건강·반려동물","q":"他在做什么？","ex":["他在遛狗。"],"en":"A man walking a dog on a leash in a park"},{"id":"SCN_086","img":"images/SCN_086_water_plants.webp","cat":"생활·건강·반려동물","q":"她在做什么？","ex":["她在浇花。"],"en":"A woman watering potted plants by her window using a watering can"},{"id":"SCN_087","img":"images/SCN_087_buy_flowers.webp","cat":"생활·건강·반려동물","q":"他在买什么？","ex":["他在买花。"],"en":"A person buying a bouquet from a florist"},{"id":"SCN_088","img":"images/SCN_088_doctor.webp","cat":"생활·건강·반려동물","q":"他们在哪儿？","ex":["他们在诊所里。","他在看病。","他们在医院。","他们在医院里。"],"en":"A doctor listening to a patient's chest with a stethoscope in a clinic"},{"id":"SCN_089","img":"images/SCN_089_headache.webp","cat":"생활·건강·반려동물","q":"她怎么了？","ex":["她头疼。"],"en":"A tired adult woman sitting with fingers against her temples, mildly uncomfortable"},{"id":"SCN_090","img":"images/SCN_090_dentist.webp","cat":"생활·건강·반려동물","q":"他在哪儿？","ex":["他在牙科诊所。"],"en":"A dentist examining a seated patient's teeth in a dental office"},{"id":"SCN_091","img":"images/SCN_091_shopping_online.webp","cat":"생활·건강·반려동물","q":"她在做什么？","ex":["她在网上购物。"],"en":"A person looking at a laptop with a product photo and shipping box beside it, no readable text"},{"id":"SCN_092","img":"images/SCN_092_delivery.webp","cat":"생활·건강·반려동물","q":"他们在做什么？","ex":["她在收快递。","他在送快递。","她在拿快递。"],"en":"A courier handing a cardboard parcel to a woman at her door"},{"id":"SCN_093","img":"images/SCN_093_lost_keys.webp","cat":"생활·건강·반려동물","q":"她在找什么？","ex":["她在找钥匙。"],"en":"A person searching through a backpack for keys with a worried face, empty key hook nearby"},{"id":"SCN_094","img":"images/SCN_094_time_clock.webp","cat":"시간·수량·위치","q":"现在几点？","ex":["现在三点。","三点。","现在三点了。"],"en":"A wall clock with analog hands precisely at three o'clock, a person checking it"},{"id":"SCN_095","img":"images/SCN_095_two_cats.webp","cat":"시간·수량·위치","q":"有几只猫？","ex":["有两只猫。","两只猫。"],"en":"Exactly two cats sitting together by a window"},{"id":"SCN_096","img":"images/SCN_096_three_apples.webp","cat":"시간·수량·위치","q":"有几个苹果？","ex":["有三个苹果。","三个苹果。","有三个。"],"en":"Exactly three red apples in a plain bowl on a table"},{"id":"SCN_097","img":"images/SCN_097_big_small.webp","cat":"시간·수량·위치","q":"哪个箱子比较大？","ex":["左边的箱子比较大。","左边的比较大。","大的在左边。"],"en":"A large blue suitcase beside a much smaller blue suitcase"},{"id":"SCN_098","img":"images/SCN_098_on_table.webp","cat":"시간·수량·위치","q":"书在哪儿？","ex":["书在桌子上。","在桌子上。"],"en":"A red book clearly lying on top of a simple wooden table"},{"id":"SCN_099","img":"images/SCN_099_under_chair.webp","cat":"시간·수량·위치","q":"猫在哪儿？","ex":["猫在椅子下面。","在椅子下面。"],"en":"A cat clearly hiding under a chair"},{"id":"SCN_100","img":"images/SCN_100_next_to_window.webp","cat":"시간·수량·위치","q":"植物在哪儿？","ex":["植物在窗户旁边。","在窗户旁边。"],"en":"A green plant beside a large window in a bright room"}];
 
+/* =========================================================
+   v1.2.0 문법·테마 데이터 (UP_002)
+   - 문법 주제 ID(G_*)와 문법 포인트 ID는 화면 이름과 분리된 고정 키
+   - 문장 메타(SENT_META)는 문장 ID로 연결되는 선택 필드. 저장 데이터에는 쓰지 않고 실행 시 합쳐서 사용
+   ========================================================= */
+const GRAMMAR_TOPICS=[
+ {id:'G_ORDER',name:'기본 어순',desc:'주어·시간·장소·동사·목적어'},
+ {id:'G_NEG',name:'부정',desc:'不 · 没(有)'},
+ {id:'G_ASPECT',name:'동작의 양상',desc:'了 · 过 · 正在'},
+ {id:'G_MODAL',name:'조동사',desc:'会 · 能 · 可以 · 应该 · 想/要'},
+ {id:'G_MEASURE',name:'양사',desc:'个 · 位 · 条 · 本 · 杯'},
+ {id:'G_QUESTION',name:'의문',desc:'吗 · 呢 · 怎么 · 为什么 · 의문사'},
+ {id:'G_DEGREE',name:'정도',desc:'太…了 · 有点(儿)'},
+ {id:'G_COMPARE',name:'비교',desc:'比 · 跟…一样 · 没有…那么'},
+ {id:'G_CONNECT',name:'연결',desc:'因为…所以… · 虽然…但是… · 先…再…'},
+];
+/* 구조 역할: 코드 → [한국어 라벨, 색 그룹] */
+const SEG_ROLES={S:['주어','s'],T:['시간','tp'],P:['장소','tp'],A:['부사','a'],N:['부정','n'],M:['조동사','m'],V:['동사','v'],O:['목적어','o'],C:['결과보어','v'],
+ Q:['수량(수+양사)','q'],D:['지시+양사','q'],K1:['완료 표지','k'],K2:['경험 표지','k'],K3:['진행 표지','k'],Z1:['의문 조사','z'],Z2:['어기 조사','z'],W:['의문사','w'],J:['술어(형용사)','j'],B:['수단·방식','tp']};
+/* 문법 포인트: topic, name, summary, detail, cautions[], examples[[zh,py,ko]], contrast[[zh,py,ko]], pattern, contrastTag */
+const GRAMMAR={
+ ORD_BASIC:{topic:'G_ORDER',name:'기본 어순',pattern:'S+T+P+V+O',
+  summary:'주어 + (시간) + (장소) + 동사 + 목적어 순서로 말해요. 시간·장소는 동사 앞에 와요.',
+  detail:'한국어와 달리 목적어가 동사 뒤에 와요. 시간 표현은 주어 바로 뒤(또는 문장 맨 앞)에, 장소 표현(在+장소)은 그 뒤 동사 바로 앞에 둬요.',
+  cautions:['시간은 주어 앞에 와도 돼요: 明天我去公司。','장소를 문장 끝에 붙이지 않아요: ✗我看书在家 → ✓我在家看书'],
+  examples:[['我明天去公司。','Wǒ míngtiān qù gōngsī.','나 내일 회사에 가.'],['明天我在家休息。','Míngtiān wǒ zài jiā xiūxi.','내일 나는 집에서 쉬어.']]},
+ ORD_PLACE:{topic:'G_ORDER',name:'在 + 장소 + 동사',pattern:'在+P+V',
+  summary:'‘~에서 ~하다’는 在 + 장소를 동사 앞에 둬요.',
+  detail:'여기서 在는 ‘~에서’라는 뜻의 개사예요. 在公园跑步(공원에서 달리다)처럼 동작이 일어나는 곳을 동사보다 먼저 밝혀요.',
+  cautions:['在가 혼자 동사로 쓰이면 ‘~에 있다’: 我在家。(나 집에 있어)','在 + 동사는 ‘~하는 중’(진행)이 될 수 있어요: 我在吃饭。'],
+  examples:[['我在公司吃午饭。','Wǒ zài gōngsī chī wǔfàn.','나는 회사에서 점심을 먹어.']]},
+ NEG_BU:{topic:'G_NEG',name:'不 부정',pattern:'不+V/Adj',contrastTag:'BU_MEI',
+  summary:'不 + 동사·형용사: 현재·미래·습관·의지를 부정해요.',
+  detail:'안 하는 습관(我不喝咖啡), 안 할 생각(我明天不去), 是와 형용사의 부정(不是, 不忙)에 써요.',
+  cautions:['뒤 글자가 4성이면 bú로 읽어요: 不去 bú qù, 不是 bú shì','有는 不로 부정하지 않아요: ✗不有 → ✓没有'],
+  examples:[['我明天不去。','Wǒ míngtiān bú qù.','나 내일 안 가.']],
+  contrast:[['我不喝咖啡。','Wǒ bù hē kāfēi.','나는 커피를 안 마셔. (습관)'],['我没喝咖啡。','Wǒ méi hē kāfēi.','나 커피 안 마셨어. (그 일이 없었음)']]},
+ NEG_MEI:{topic:'G_NEG',name:'没(有) 부정',pattern:'没+V',contrastTag:'BU_MEI',
+  summary:'没(有) + 동사: 일어나지 않은 일을 부정해요. 有의 부정도 没有예요.',
+  detail:'과거에 하지 않은 일(我昨天没去), 아직 하지 않은 일(我还没吃饭), 가진 것이 없음(我没有时间)에 써요.',
+  cautions:['没를 쓰면 완료의 了는 빼요: ✗我没吃了 → ✓我没吃','경험의 过는 그대로 둬요: 我没去过北京。'],
+  examples:[['我还没吃饭。','Wǒ hái méi chī fàn.','나 아직 밥 안 먹었어.']],
+  contrast:[['我不喝咖啡。','Wǒ bù hē kāfēi.','나는 커피를 안 마셔. (습관)'],['我没喝咖啡。','Wǒ méi hē kāfēi.','나 커피 안 마셨어. (그 일이 없었음)']]},
+ ASP_LE:{topic:'G_ASPECT',name:'동사 + 了 (완료)',pattern:'V+了',contrastTag:'LE_GUO',
+  summary:'동사 뒤 了는 그 동작이 완료됐음을 나타내요.',
+  detail:'买了一本书(책 한 권을 샀다)처럼 동작이 끝났음을 보여 줘요. 문장 끝의 了는 ‘상황이 바뀌었다·이미 그렇게 됐다’는 느낌을 더해요.',
+  cautions:['부정은 没 + 동사, 了는 빼요: 我没买书。','了가 늘 과거를 뜻하지는 않아요: 下了课我去找你。(수업 끝나면 너 찾아갈게)'],
+  examples:[['我买了一本书。','Wǒ mǎi le yì běn shū.','나는 책을 한 권 샀어.']],
+  contrast:[['我去了上海。','Wǒ qù le Shànghǎi.','나는 상하이에 갔어. (그 일이 일어남)'],['我去过上海。','Wǒ qù guo Shànghǎi.','나는 상하이에 가 본 적이 있어. (경험)']]},
+ ASP_GUO:{topic:'G_ASPECT',name:'동사 + 过 (경험)',pattern:'V+过',contrastTag:'LE_GUO',
+  summary:'동사 + 过는 ‘~해 본 적이 있다’는 과거 경험을 나타내요.',
+  detail:'我去过中国(중국에 가 본 적이 있다)처럼 지금까지의 경험을 말해요. 언제 했는지보다 경험이 있는지가 중요해요.',
+  cautions:['부정은 没(有) + 동사 + 过: 我没去过北京。','의문은 끝에 吗: 你吃过火锅吗？'],
+  examples:[['我没去过北京。','Wǒ méi qù guo Běijīng.','나는 베이징에 가 본 적이 없어.'],['你吃过火锅吗？','Nǐ chī guo huǒguō ma?','너 훠궈 먹어 본 적 있어?']],
+  contrast:[['我去了上海。','Wǒ qù le Shànghǎi.','나는 상하이에 갔어. (그 일이 일어남)'],['我去过上海。','Wǒ qù guo Shànghǎi.','나는 상하이에 가 본 적이 있어. (경험)']]},
+ ASP_ZHENGZAI:{topic:'G_ASPECT',name:'正在 / 在 + 동사 (진행)',pattern:'正在+V',
+  summary:'正在·在를 동사 앞에 두면 ‘~하는 중’이에요.',
+  detail:'他正在开会(그는 회의 중이야). 문장 끝에 呢를 붙이면 진행 느낌이 더 자연스러워요: 我们正在吃饭呢。',
+  cautions:['부정은 没(在) + 동사: 我没在看电视。','正在은 ‘바로 지금’에 더 초점을 두고, 在는 더 넓게 써요.'],
+  examples:[['我在学中文。','Wǒ zài xué Zhōngwén.','나는 중국어를 배우고 있어.']]},
+ MOD_HUI:{topic:'G_MODAL',name:'会 (할 줄 알다 · ~할 것이다)',pattern:'会+V',contrastTag:'HUI_NENG',
+  summary:'会 + 동사: 배워서 할 줄 아는 능력, 또는 앞으로의 가능성을 나타내요.',
+  detail:'我会游泳(수영할 줄 안다)은 배워서 익힌 능력이에요. 明天会下雨(내일 비가 올 거야)는 가능성·예측이에요.',
+  cautions:['부정은 不会: 我不会开车。'],
+  examples:[['明天会下雨。','Míngtiān huì xià yǔ.','내일 비가 올 거야.']],
+  contrast:[['我会游泳。','Wǒ huì yóuyǒng.','나는 수영할 줄 알아. (배운 능력)'],['我今天不能游泳。','Wǒ jīntiān bù néng yóuyǒng.','나 오늘은 수영 못 해. (상황상 불가)']]},
+ MOD_NENG:{topic:'G_MODAL',name:'能 (할 수 있다)',pattern:'能+V',contrastTag:'HUI_NENG',
+  summary:'能 + 동사: 조건·상황이 되어 할 수 있음을 나타내요.',
+  detail:'我明天不能来(내일은 올 수 없어)처럼 시간·몸 상태·규칙 같은 상황 때문에 되고 안 됨을 말해요.',
+  cautions:['부정은 不能','허락을 구할 때 能도 쓰지만 可以가 더 흔해요: 我能进来吗？'],
+  examples:[['你能帮我吗？','Nǐ néng bāng wǒ ma?','나 좀 도와줄 수 있어?']],
+  contrast:[['我会游泳。','Wǒ huì yóuyǒng.','나는 수영할 줄 알아. (배운 능력)'],['我今天不能游泳。','Wǒ jīntiān bù néng yóuyǒng.','나 오늘은 수영 못 해. (상황상 불가)']]},
+ MOD_KEYI:{topic:'G_MODAL',name:'可以 (해도 된다 · 할 수 있다)',pattern:'可以+V',
+  summary:'可以 + 동사: 허가나 가능을 나타내요. 可以…吗？는 정중하게 허락·부탁을 구하는 말이에요.',
+  detail:'这里可以拍照吗？(여기서 사진 찍어도 돼요?) 대답은 可以。/ 不可以。(또는 不行。)',
+  cautions:['‘하면 안 된다’는 不可以·不能 둘 다 써요.'],
+  examples:[['可以刷卡吗？','Kěyǐ shuā kǎ ma?','카드 결제 되나요?']]},
+ MOD_YINGGAI:{topic:'G_MODAL',name:'应该 (~해야 한다)',pattern:'应该+V',
+  summary:'应该 + 동사: 당연히 그래야 한다는 의무·권유를 나타내요.',
+  detail:'你应该多休息(좀 더 쉬어야 해). ‘아마 ~일 거야’라는 추측으로도 써요: 他应该到了。(그 사람 아마 도착했을 거야)',
+  cautions:['부정은 不应该: 你不应该这么说。'],
+  examples:[['他应该到了。','Tā yīnggāi dào le.','그 사람 아마 도착했을 거야.']]},
+ MOD_XIANG:{topic:'G_MODAL',name:'想 / 要 (~하고 싶다 · ~하려 한다)',pattern:'想/要+V',
+  summary:'想 + 동사는 바람, 要 + 동사는 하려는 의지·계획을 나타내요.',
+  detail:'我想喝咖啡(커피 마시고 싶어), 我要去机场(공항에 가려고 해).',
+  cautions:['‘~하고 싶지 않다’는 보통 不想: 我不想去。 (不要는 ‘~하지 마’라는 금지예요)'],
+  examples:[['我想喝咖啡。','Wǒ xiǎng hē kāfēi.','나 커피 마시고 싶어.'],['我要去机场。','Wǒ yào qù jīchǎng.','나 공항에 가려고 해.']]},
+ MEA_GE:{topic:'G_MEASURE',name:'양사 个',pattern:'수+个+N',
+  summary:'수사 + 양사 + 명사. 个는 가장 두루 쓰는 양사예요.',
+  detail:'三个苹果(사과 세 개), 一个人(한 사람). 숫자와 명사 사이에는 꼭 양사가 들어가요.',
+  cautions:['둘은 两个 (✗二个)','这·那 뒤에도 양사: 这个, 那个'],
+  examples:[['我要三个苹果。','Wǒ yào sān gè píngguǒ.','사과 세 개 주세요.']]},
+ MEA_WEI:{topic:'G_MEASURE',name:'양사 位',pattern:'수/지시+位+사람',
+  summary:'位는 사람을 높여 셀 때 써요.',
+  detail:'那位老师(저 선생님), 几位？(몇 분이세요?)',
+  cautions:['자기 쪽을 셀 때는 个: 我们三个人。'],
+  examples:[['请问，几位？','Qǐngwèn, jǐ wèi?','몇 분이세요?']]},
+ MEA_TIAO:{topic:'G_MEASURE',name:'양사 条',pattern:'수/지시+条+N',
+  summary:'条는 길고 가는 것을 셀 때 써요: 바지·강·길·개·물고기.',
+  detail:'一条裤子(바지 한 벌), 一条狗(개 한 마리), 一条路(길 하나).',
+  cautions:['윗옷은 件: 一件衣服'],
+  examples:[['一条鱼','yì tiáo yú','물고기 한 마리']]},
+ MEA_BEN:{topic:'G_MEASURE',name:'양사 本',pattern:'수+本+N',
+  summary:'本은 책·공책처럼 묶인 것을 셀 때 써요.',
+  detail:'一本书(책 한 권), 两本杂志(잡지 두 권).',
+  cautions:['一의 성조는 뒤 글자에 따라 바뀌어요: 一本 yì běn, 一个 yí gè'],
+  examples:[['两本杂志','liǎng běn zázhì','잡지 두 권']]},
+ MEA_BEI:{topic:'G_MEASURE',name:'양사 杯',pattern:'수+杯+N',
+  summary:'杯는 잔에 담긴 음료를 셀 때 써요.',
+  detail:'一杯咖啡(커피 한 잔), 两杯茶(차 두 잔).',
+  cautions:['병은 瓶: 一瓶水'],
+  examples:[['两杯茶','liǎng bēi chá','차 두 잔']]},
+ Q_MA:{topic:'G_QUESTION',name:'…吗？ (예/아니오 의문)',pattern:'문장+吗',
+  summary:'평서문 끝에 吗를 붙이면 예/아니오로 답하는 의문문이 돼요.',
+  detail:'你喜欢喝茶吗？ 대답은 동사를 되풀이해요: 喜欢。/ 不喜欢。',
+  cautions:['什么·哪·怎么 같은 의문사가 있으면 吗를 쓰지 않아요: ✗你喝什么吗？'],
+  examples:[['你忙吗？','Nǐ máng ma?','너 바빠?']]},
+ Q_NE:{topic:'G_QUESTION',name:'…呢？ (~는?)',pattern:'N+呢',
+  summary:'명사 + 呢？는 앞의 이야기를 받아 ‘~는요?’ 하고 되물어요.',
+  detail:'我很好，你呢？(나는 잘 지내, 너는?) / 我的手机呢？(내 휴대폰은? = 어디 있지?)',
+  cautions:['진행 문장 끝의 呢(正在吃饭呢)는 묻는 말이 아니라 어기 조사예요.'],
+  examples:[['我的手机呢？','Wǒ de shǒujī ne?','내 휴대폰은 어디 갔지?']]},
+ Q_ZENME:{topic:'G_QUESTION',name:'怎么 + 동사 (어떻게)',pattern:'怎么+V',
+  summary:'怎么 + 동사는 방법을 물어요: ‘어떻게 ~해?’',
+  detail:'这个字怎么读？(이 글자 어떻게 읽어?), 你怎么去公司？(회사 어떻게 가?)',
+  cautions:['怎么样은 상태·의견을 물어요: 你最近怎么样？','怎么 + 부정은 ‘왜’ 느낌이에요: 你怎么没来？(왜 안 왔어?)'],
+  examples:[['你怎么没来？','Nǐ zěnme méi lái?','너 왜 안 왔어?']]},
+ Q_WEISHENME:{topic:'G_QUESTION',name:'为什么 (왜)',pattern:'为什么+V',
+  summary:'为什么는 이유를 물어요. 대답은 보통 因为…로 시작해요.',
+  detail:'你为什么学中文？ — 因为我喜欢中国电影。',
+  cautions:['为는 여기서 4성 wèi로 읽어요.'],
+  examples:[['因为我喜欢中国电影。','Yīnwèi wǒ xǐhuan Zhōngguó diànyǐng.','중국 영화를 좋아하거든.']]},
+ Q_WH:{topic:'G_QUESTION',name:'의문사 의문문 (哪·几·多少·怎么样)',pattern:'의문사 그대로',
+  summary:'답이 들어갈 자리에 의문사를 그대로 두면 돼요. 어순은 평서문과 같아요.',
+  detail:'你是哪国人？ — 我是韩国人。 의문사 자리에 답만 바꿔 넣어요.',
+  cautions:['의문사 의문문 끝에는 吗를 붙이지 않아요.','10 미만의 수는 几, 큰 수나 가격은 多少'],
+  examples:[['你最近怎么样？','Nǐ zuìjìn zěnmeyàng?','요즘 어떻게 지내?']]},
+ DEG_TAI:{topic:'G_DEGREE',name:'太 + 형용사 + 了 (너무 ~하다)',pattern:'太+Adj+了',contrastTag:'TAI_YOUDIAN',
+  summary:'太…了는 정도가 지나치다는 뜻이에요. 감탄(太好了！)으로도 써요.',
+  detail:'这条裤子太长了。(이 바지 너무 길어) / 太可爱了！(너무 귀여워!)',
+  cautions:['了를 빼면 어색해요: 太好看了！','不太 + 형용사는 ‘별로 ~하지 않다’: 不太忙'],
+  examples:[['太好了！','Tài hǎo le!','정말 잘됐다!']],
+  contrast:[['太贵了！','Tài guì le!','너무 비싸! (지나침·감탄)'],['有点贵。','Yǒudiǎn guì.','좀 비싸네. (약간 불만)']]},
+ DEG_YOUDIAN:{topic:'G_DEGREE',name:'有点(儿) + 형용사 (좀 ~하다)',pattern:'有点+Adj',contrastTag:'TAI_YOUDIAN',
+  summary:'有点(儿)은 ‘좀·약간 ~하다’로, 주로 바라지 않는 상태에 써요.',
+  detail:'我有点累(좀 피곤해), 这个动作有点慢(이 동작 좀 느려).',
+  cautions:['‘조금 더 ~하게’ 요청은 형용사 + 一点(儿): 再暗一点 / 便宜一点'],
+  examples:[['便宜一点吧。','Piányi yìdiǎn ba.','좀 싸게 해 주세요.']],
+  contrast:[['太贵了！','Tài guì le!','너무 비싸! (지나침·감탄)'],['有点贵。','Yǒudiǎn guì.','좀 비싸네. (약간 불만)']]},
+};
+/* 신규 초급 예문: [id, 한자, 병음(1자1음절), 단어, 한국어, 분류, 난이도] */
+const BUILTIN_V120=[
+['g01','我明天在家看书。','wǒ míng tiān zài jiā kàn shū','我 明天 在 家 看 书','나는 내일 집에서 책을 읽어.','일상생활',1],
+['g02','他每天早上在公园跑步。','tā měi tiān zǎo shang zài gōng yuán pǎo bù','他 每天 早上 在 公园 跑步','그는 매일 아침 공원에서 달리기를 해.','취미·운동',2],
+['g03','我们晚上在餐厅吃饭。','wǒ men wǎn shang zài cān tīng chī fàn','我们 晚上 在 餐厅 吃饭','우리는 저녁에 식당에서 밥을 먹어.','일상생활',2],
+['g04','妈妈今天在超市买水果。','mā ma jīn tiān zài chāo shì mǎi shuǐ guǒ','妈妈 今天 在 超市 买 水果','엄마는 오늘 마트에서 과일을 사.','일상생활',2],
+['g05','我周六在咖啡厅见朋友。','wǒ zhōu liù zài kā fēi tīng jiàn péng you','我 周六 在 咖啡厅 见 朋友','나는 토요일에 카페에서 친구를 만나.','친구·인간관계',2],
+['g06','我不喝咖啡。','wǒ bù hē kā fēi','我 不 喝 咖啡','나는 커피를 안 마셔.','일상생활',1],
+['g07','他今天不去公司。','tā jīn tiān bú qù gōng sī','他 今天 不 去 公司','그는 오늘 회사에 안 가.','회사·게임 개발',1],
+['g08','我昨天没去健身房。','wǒ zuó tiān méi qù jiàn shēn fáng','我 昨天 没 去 健身房','나 어제 헬스장에 안 갔어.','취미·운동',2],
+['g09','我还没吃饭。','wǒ hái méi chī fàn','我 还 没 吃饭','나 아직 밥 안 먹었어.','일상생활',1],
+['g10','他不是老师。','tā bú shì lǎo shī','他 不 是 老师','그는 선생님이 아니야.','친구·인간관계',1],
+['g11','我没有时间。','wǒ méi yǒu shí jiān','我 没有 时间','나는 시간이 없어.','일상생활',1],
+['g12','我去过中国。','wǒ qù guo zhōng guó','我 去 过 中国','나는 중국에 가 본 적이 있어.','여행',1],
+['g13','我没去过北京。','wǒ méi qù guo běi jīng','我 没 去 过 北京','나는 베이징에 가 본 적이 없어.','여행',2],
+['g14','我吃过火锅。','wǒ chī guo huǒ guō','我 吃 过 火锅','나는 훠궈를 먹어 본 적이 있어.','여행',1],
+['g15','我买了一本书。','wǒ mǎi le yì běn shū','我 买 了 一 本 书','나는 책을 한 권 샀어.','일상생활',1],
+['g16','他正在开会。','tā zhèng zài kāi huì','他 正在 开会','그는 지금 회의하는 중이야.','회사·게임 개발',1],
+['g17','我们正在吃饭呢。','wǒ men zhèng zài chī fàn ne','我们 正在 吃饭 呢','우리 지금 밥 먹는 중이야.','일상생활',2],
+['g18','我已经做完作业了。','wǒ yǐ jīng zuò wán zuò yè le','我 已经 做 完 作业 了','나는 이미 숙제를 다 했어.','일상생활',2],
+['g19','我会说一点中文。','wǒ huì shuō yì diǎn zhōng wén','我 会 说 一点 中文','나는 중국어를 조금 할 줄 알아.','친구·인간관계',1],
+['g20','我会游泳。','wǒ huì yóu yǒng','我 会 游泳','나는 수영할 줄 알아.','취미·운동',1],
+['g21','我明天不能来。','wǒ míng tiān bù néng lái','我 明天 不 能 来','나 내일은 못 와.','친구·인간관계',2],
+['g22','这里可以拍照吗？','zhè lǐ kě yǐ pāi zhào ma','这里 可以 拍照 吗','여기서 사진 찍어도 돼요?','여행',2],
+['g23','你应该多休息。','nǐ yīng gāi duō xiū xi','你 应该 多 休息','너는 좀 더 쉬어야 해.','친구·인간관계',2],
+['g24','我们应该早点出发。','wǒ men yīng gāi zǎo diǎn chū fā','我们 应该 早点 出发','우리 좀 일찍 출발해야 해.','여행',2],
+['g25','我有两个弟弟。','wǒ yǒu liǎng gè dì di','我 有 两 个 弟弟','나는 남동생이 두 명 있어.','친구·인간관계',1],
+['g26','那位老师很有名。','nà wèi lǎo shī hěn yǒu míng','那 位 老师 很 有名','저 선생님은 아주 유명해.','친구·인간관계',2],
+['g27','桌子上有一本书。','zhuō zi shang yǒu yì běn shū','桌子 上 有 一 本 书','책상 위에 책이 한 권 있어.','일상생활',2],
+['g28','这条裤子太长了。','zhè tiáo kù zi tài cháng le','这 条 裤子 太 长 了','이 바지는 너무 길어.','여행',2],
+['g29','我想买三个苹果。','wǒ xiǎng mǎi sān gè píng guǒ','我 想 买 三 个 苹果','사과 세 개 사고 싶어.','일상생활',1],
+['g30','他养了一条狗。','tā yǎng le yì tiáo gǒu','他 养 了 一 条 狗','그는 개를 한 마리 키워.','취미·운동',2],
+['g31','你是哪国人？','nǐ shì nǎ guó rén','你 是 哪 国 人','너는 어느 나라 사람이야?','친구·인간관계',1],
+['g32','我很好，你呢？','wǒ hěn hǎo nǐ ne','我 很 好 你 呢','나는 잘 지내, 너는?','친구·인간관계',1],
+['g33','这个字怎么读？','zhè ge zì zěn me dú','这个 字 怎么 读','이 글자 어떻게 읽어?','일상생활',1],
+['g34','你为什么学中文？','nǐ wèi shén me xué zhōng wén','你 为什么 学 中文','너는 왜 중국어를 배워?','친구·인간관계',2],
+['g35','你喜欢喝茶吗？','nǐ xǐ huan hē chá ma','你 喜欢 喝 茶 吗','차 마시는 거 좋아해?','일상생활',1],
+['g36','你怎么去公司？','nǐ zěn me qù gōng sī','你 怎么 去 公司','회사에 어떻게 가?','회사·게임 개발',1],
+];
+/* 문장 메타: g=문법 포인트(앞의 1~2개가 정답 화면 핵심 문법), seg='텍스트:역할코드 …' */
+const SENT_META={
+ s01:{g:['MOD_XIANG','ORD_BASIC'],seg:'我:S 今天:T 想:M 去:V 攀岩:O'},
+ s02:{g:['ORD_BASIC'],seg:'我:S 喜欢:V 攀岩:O'},
+ s03:{g:['ORD_BASIC'],seg:'我:S 今天:T 去:V 公司:O'},
+ s04:{g:['MOD_XIANG','ORD_BASIC'],seg:'我:S 今天:T 想:M 喝:V 咖啡:O'},
+ s06:{g:['ASP_LE'],seg:'我:S 昨天:T 看:V 了:K1 电影:O'},
+ s07:{g:['ASP_LE','Q_MA'],seg:'你:S 吃:V 饭:O 了:K1 吗:Z1'},
+ s08:{g:['Q_MA'],seg:'你:S 周末:T 有:V 空:O 吗:Z1'},
+ s12:{g:['ORD_BASIC'],seg:'我:S 每天:T 坐地铁:B 上班:V'},
+ s13:{g:['DEG_YOUDIAN'],seg:'我:S 有点:A 累:J'},
+ s14:{g:['Q_WH'],seg:'这个:D 多少钱:W'},
+ s15:{g:['MEA_BEI'],seg:'我:S 想要:V 一杯:Q 冰美式:O'},
+ s17:{g:['MOD_KEYI','Q_MA'],seg:'可以:M 刷:V 卡:O 吗:Z1'},
+ s18:{g:['MOD_XIANG'],seg:'我:S 要:M 去:V 机场:O'},
+ s19:{g:['DEG_TAI'],seg:'这个:D 特效:S 太:A 亮:J 了:Z2'},
+ s22:{g:['ASP_LE'],seg:'我:S 已经:A 改:V 好:C 了:K1'},
+ s23:{g:['MOD_KEYI','Q_MA'],seg:'你:S 可以:M 帮:V 我:O 看一下:V 吗:Z1'},
+ s26:{g:['DEG_TAI'],seg:'太:A 可爱:J 了:Z2 吧:Z2'},
+ s27:{g:['DEG_TAI'],seg:'这:S 也:A 太:A 好看:J 了:Z2'},
+ s28:{g:['MOD_XIANG'],seg:'我:S 也:A 想:M 去:V'},
+ s32:{g:['Q_WH'],seg:'你:S 最近:T 怎么样:W'},
+ s34:{g:['ASP_ZHENGZAI'],seg:'我:S 在:K3 学:V 中文:O'},
+ s35:{g:['ASP_ZHENGZAI'],seg:'她们:S 在:K3 聊天:V'},
+ s36:{g:['ASP_GUO'],seg:'我:S 去:V 过:K2 上海:O'},
+ s38:{g:['MOD_HUI'],seg:'明天:T 可能:A 会:M 下雨:V'},
+ s39:{g:['ASP_LE','MEA_BEI'],seg:'我:S 喝:V 了:K1 两杯:Q 咖啡:O'},
+ s41:{g:['MOD_XIANG','MEA_BEN'],seg:'我:S 想:M 买:V 一本:Q 书:O'},
+ s42:{g:['MOD_HUI'],seg:'他:S 会:M 说:V 中文:O'},
+ s45:{g:['DEG_YOUDIAN'],seg:'这个:D 动作:S 有点:A 慢:J'},
+ g01:{g:['ORD_BASIC','ORD_PLACE'],seg:'我:S 明天:T 在家:P 看:V 书:O'},
+ g02:{g:['ORD_BASIC','ORD_PLACE'],seg:'他:S 每天早上:T 在公园:P 跑步:V'},
+ g03:{g:['ORD_BASIC','ORD_PLACE'],seg:'我们:S 晚上:T 在餐厅:P 吃:V 饭:O'},
+ g04:{g:['ORD_BASIC','ORD_PLACE'],seg:'妈妈:S 今天:T 在超市:P 买:V 水果:O'},
+ g05:{g:['ORD_BASIC','ORD_PLACE'],seg:'我:S 周六:T 在咖啡厅:P 见:V 朋友:O'},
+ g06:{g:['NEG_BU'],seg:'我:S 不:N 喝:V 咖啡:O'},
+ g07:{g:['NEG_BU'],seg:'他:S 今天:T 不:N 去:V 公司:O'},
+ g08:{g:['NEG_MEI'],seg:'我:S 昨天:T 没:N 去:V 健身房:O'},
+ g09:{g:['NEG_MEI'],seg:'我:S 还:A 没:N 吃:V 饭:O'},
+ g10:{g:['NEG_BU'],seg:'他:S 不:N 是:V 老师:O'},
+ g11:{g:['NEG_MEI'],seg:'我:S 没:N 有:V 时间:O'},
+ g12:{g:['ASP_GUO'],seg:'我:S 去:V 过:K2 中国:O'},
+ g13:{g:['ASP_GUO','NEG_MEI'],seg:'我:S 没:N 去:V 过:K2 北京:O'},
+ g14:{g:['ASP_GUO'],seg:'我:S 吃:V 过:K2 火锅:O'},
+ g15:{g:['ASP_LE','MEA_BEN'],seg:'我:S 买:V 了:K1 一本:Q 书:O'},
+ g16:{g:['ASP_ZHENGZAI'],seg:'他:S 正在:K3 开会:V'},
+ g17:{g:['ASP_ZHENGZAI'],seg:'我们:S 正在:K3 吃:V 饭:O 呢:Z2'},
+ g18:{g:['ASP_LE'],seg:'我:S 已经:A 做:V 完:C 作业:O 了:K1'},
+ g19:{g:['MOD_HUI'],seg:'我:S 会:M 说:V 一点:Q 中文:O'},
+ g20:{g:['MOD_HUI'],seg:'我:S 会:M 游泳:V'},
+ g21:{g:['MOD_NENG','NEG_BU'],seg:'我:S 明天:T 不:N 能:M 来:V'},
+ g22:{g:['MOD_KEYI','Q_MA'],seg:'这里:P 可以:M 拍:V 照:O 吗:Z1'},
+ g23:{g:['MOD_YINGGAI'],seg:'你:S 应该:M 多:A 休息:V'},
+ g24:{g:['MOD_YINGGAI'],seg:'我们:S 应该:M 早点:A 出发:V'},
+ g25:{g:['MEA_GE'],seg:'我:S 有:V 两个:Q 弟弟:O'},
+ g26:{g:['MEA_WEI'],seg:'那位:D 老师:S 很:A 有名:J'},
+ g27:{g:['MEA_BEN'],seg:'桌子上:P 有:V 一本:Q 书:O'},
+ g28:{g:['MEA_TIAO','DEG_TAI'],seg:'这条:D 裤子:S 太:A 长:J 了:Z2'},
+ g29:{g:['MEA_GE','MOD_XIANG'],seg:'我:S 想:M 买:V 三个:Q 苹果:O'},
+ g30:{g:['MEA_TIAO','ASP_LE'],seg:'他:S 养:V 了:K1 一条:Q 狗:O'},
+ g31:{g:['Q_WH'],seg:'你:S 是:V 哪国人:W'},
+ g32:{g:['Q_NE'],seg:'我:S 很:A 好:J 你:S 呢:Z1'},
+ g33:{g:['Q_ZENME'],seg:'这个:D 字:S 怎么:W 读:V'},
+ g34:{g:['Q_WEISHENME'],seg:'你:S 为什么:W 学:V 中文:O'},
+ g35:{g:['Q_MA'],seg:'你:S 喜欢:V 喝茶:O 吗:Z1'},
+ g36:{g:['Q_ZENME'],seg:'你:S 怎么:W 去:V 公司:O'},
+};
+
+
+/* ---------- v1.3.0 (UP_004) 비교·연결 문법, 역할 코드, 대조 태그 정리 ---------- */
+Object.assign(SEG_ROLES,{G:['비교 표지','k'],H:['비교 대상','o'],L:['연결어','w'],E:['정도보어','v'],U:['수식어','q'],Y:['대상(개사구)','tp']});
+Object.assign(GRAMMAR,{
+ CMP_BI:{topic:'G_COMPARE',name:'A 比 B + 형용사',pattern:'A比B+Adj',contrastTag:'BI_YIYANG_MEIYOU',
+  summary:'A 比 B + 형용사는 ‘A가 B보다 ~하다’예요.',
+  detail:'비교 대상 B를 比 뒤에, 형용사는 마지막에 둬요. 차이의 정도는 형용사 뒤에 붙여요: 大两岁, 便宜一点, 好多了.',
+  cautions:['比 문장에는 很·非常을 쓰지 않아요: ✗他比我很高 → ✓他比我高 / 他比我高多了','‘더’를 강조하려면 更: 他比我更高。'],
+  examples:[['他比我大两岁。','Tā bǐ wǒ dà liǎng suì.','그는 나보다 두 살 많아.']],
+  contrast:[['他比我忙。','Tā bǐ wǒ máng.','그는 나보다 바빠.'],['我没有他那么忙。','Wǒ méiyǒu tā nàme máng.','나는 그만큼 바쁘지 않아.']]},
+ CMP_YIYANG:{topic:'G_COMPARE',name:'A 跟 B 一样 (+형용사)',pattern:'A跟B一样(+Adj)',contrastTag:'BI_YIYANG_MEIYOU',
+  summary:'A 跟 B 一样(+형용사)는 ‘A는 B와 같다 / B만큼 ~하다’예요.',
+  detail:'一样 뒤에 형용사를 붙이면 정도가 같다는 뜻이에요: 我跟你一样高。 다르다는 不一样이에요.',
+  cautions:['부정은 一样 앞에 不: 跟…不一样','跟 대신 和도 써요: 我和你一样。'],
+  examples:[['我跟你一样高。','Wǒ gēn nǐ yíyàng gāo.','나는 너랑 키가 같아.']],
+  contrast:[['这个跟那个一样。','Zhège gēn nàge yíyàng.','이건 저거랑 같아.'],['这个跟那个不一样。','Zhège gēn nàge bù yíyàng.','이건 저거랑 달라.']]},
+ CMP_MEIYOU:{topic:'G_COMPARE',name:'A 没有 B (那么) + 형용사',pattern:'A没有B(那么)+Adj',contrastTag:'BI_YIYANG_MEIYOU',
+  summary:'A 没有 B (那么) + 형용사는 ‘A는 B만큼 ~하지 않다’예요.',
+  detail:'比 문장을 반대 방향에서 말하는 비교예요. 那么(这么)를 넣으면 ‘그만큼’이라는 느낌이 강해져요.',
+  cautions:['不比는 ‘~보다 더하진 않다(비슷하다)’라는 다른 뜻이에요: 他不比我高。','没有 뒤 형용사 앞에 很을 쓰지 않아요.'],
+  examples:[['今天没有昨天那么冷。','Jīntiān méiyǒu zuótiān nàme lěng.','오늘은 어제만큼 춥지 않아.']],
+  contrast:[['他比我忙。','Tā bǐ wǒ máng.','그는 나보다 바빠.'],['我没有他那么忙。','Wǒ méiyǒu tā nàme máng.','나는 그만큼 바쁘지 않아.']]},
+ CON_CAUSE:{topic:'G_CONNECT',name:'因为…所以… (원인 → 결과)',pattern:'因为A，所以B',
+  summary:'因为 + 원인, 所以 + 결과: ‘~해서 ~하다’.',
+  detail:'둘 중 하나만 써도 돼요: 因为下雨，我没出门。 / 下雨了，所以我没出门。',
+  cautions:['원인을 뒤에 말할 때는 所以 없이: 我没出门，因为下雨。'],
+  examples:[['我没出门，因为下雨。','Wǒ méi chūmén, yīnwèi xiàyǔ.','나 외출 안 했어, 비가 와서.']]},
+ CON_CONTRAST:{topic:'G_CONNECT',name:'虽然…但是… (양보·대조)',pattern:'虽然A，但是B',
+  summary:'虽然 + 인정하는 사실, 但是 + 반대되는 내용: ‘~지만 ~하다’.',
+  detail:'但是 대신 可是·不过도 써요. 虽然은 주어 앞이나 뒤 둘 다 가능해요: 他虽然年纪小，… / 虽然他年纪小，…',
+  cautions:['虽然만 쓰고 但是(可是)를 빼면 어색할 때가 많아요.'],
+  examples:[['虽然很贵，但是很好吃。','Suīrán hěn guì, dànshì hěn hǎochī.','비싸긴 하지만 맛있어.']]},
+ CON_SEQUENCE:{topic:'G_CONNECT',name:'先…再… (먼저 ~하고 나서)',pattern:'先A，再B',
+  summary:'先 + 동작1, 再 + 동작2: ‘먼저 ~하고 나서 ~하다’.',
+  detail:'先·再는 부사라서 주어 뒤, 동사 앞에 와요. 아직 하지 않은 일의 순서를 말할 때 써요.',
+  cautions:['이미 끝난 일의 순서는 先…然后…를 더 많이 써요.','여기서 再는 ‘다시’가 아니라 ‘그다음에’예요.'],
+  examples:[['我先洗手，再吃饭。','Wǒ xiān xǐ shǒu, zài chī fàn.','나 먼저 손 씻고 밥 먹을게.']]},
+});
+['MOD_HUI','MOD_NENG','MOD_KEYI'].forEach(k=>GRAMMAR[k].contrastTag='HUI_NENG_KEYI');
+GRAMMAR.MOD_XIANG.contrastTag='XIANG_YAO';
+['DEG_TAI','DEG_YOUDIAN'].forEach(k=>GRAMMAR[k].contrastTag='TAI_YOUDIAN_YIDIAN');
+/* v1.3.0 UP_004 문법 집중 신규 300문장: [id, 한자, 병음, 단어, 한국어, 분류, 난이도] */
+const BUILTIN_V130=[
+["g037","我明天早上在家吃早饭。","wǒ míng tiān zǎo shang zài jiā chī zǎo fàn","我 明天 早上 在家 吃 早饭","나는 내일 아침 집에서 아침을 먹어.","일상생활",1],
+["g038","爸爸每天晚上看新闻。","bà ba měi tiān wǎn shang kàn xīn wén","爸爸 每天 晚上 看 新闻","아빠는 매일 저녁 뉴스를 봐.","일상생활",1],
+["g039","我下午给你打电话。","wǒ xià wǔ gěi nǐ dǎ diàn huà","我 下午 给 你 打电话","내가 오후에 너한테 전화할게.","친구·인간관계",1],
+["g040","我们星期天去游泳。","wǒ men xīng qī tiān qù yóu yǒng","我们 星期天 去 游泳","우리 일요일에 수영하러 가.","취미·운동",1],
+["g041","我晚上上网看视频。","wǒ wǎn shang shàng wǎng kàn shì pín","我 晚上 上网 看 视频","나는 저녁에 인터넷으로 영상을 봐.","SNS·인터넷 문화",1],
+["g042","妹妹现在在学校上课。","mèi mei xiàn zài zài xué xiào shàng kè","妹妹 现在 在 学校 上课","여동생은 지금 학교에서 수업을 들어.","일상생활",2],
+["g043","他周末常常在公园打篮球。","tā zhōu mò cháng cháng zài gōng yuán dǎ lán qiú","他 周末 常常 在 公园 打 篮球","그는 주말에 자주 공원에서 농구를 해.","취미·운동",2],
+["g044","我们下周一开始做新项目。","wǒ men xià zhōu yī kāi shǐ zuò xīn xiàng mù","我们 下 周一 开始 做 新 项目","우리는 다음 주 월요일에 새 프로젝트를 시작해.","회사·게임 개발",2],
+["g045","我们明年夏天去上海旅行。","wǒ men míng nián xià tiān qù shàng hǎi lǚ xíng","我们 明年 夏天 去 上海 旅行","우리는 내년 여름에 상하이로 여행 가.","여행",2],
+["g046","我和朋友上个月在北京见了一面。","wǒ hé péng you shàng gè yuè zài běi jīng jiàn le yí miàn","我 和 朋友 上个 月 在 北京 见了 一面","나는 친구랑 지난달 베이징에서 한 번 만났어.","친구·인간관계",3],
+["g047","我们在会议室讨论工作。","wǒ men zài huì yì shì tǎo lùn gōng zuò","我们 在 会议 室 讨论 工作","우리는 회의실에서 업무를 논의해.","회사·게임 개발",1],
+["g048","我在厨房做饭。","wǒ zài chú fáng zuò fàn","我在 厨房 做饭","나는 부엌에서 밥을 해.","일상생활",1],
+["g049","孩子们在客厅玩。","hái zi men zài kè tīng wán","孩子 们 在 客厅 玩","아이들이 거실에서 놀아.","일상생활",1],
+["g050","我们在门口等你。","wǒ men zài mén kǒu děng nǐ","我们 在 门口 等 你","우리 입구에서 너 기다릴게.","친구·인간관계",1],
+["g051","我在机场换钱。","wǒ zài jī chǎng huàn qián","我在 机场 换 钱","나는 공항에서 환전해.","여행",1],
+["g052","他在电脑上改设计图。","tā zài diàn nǎo shàng gǎi shè jì tú","他在 电脑 上 改 设计 图","그는 컴퓨터로 디자인 시안을 고쳐.","회사·게임 개발",2],
+["g053","我每天在楼下的超市买菜。","wǒ měi tiān zài lóu xià de chāo shì mǎi cài","我 每天 在 楼下 的 超市 买 菜","나는 매일 아래층 마트에서 장을 봐.","일상생활",2],
+["g054","她在咖啡馆跟同事聊天。","tā zài kā fēi guǎn gēn tóng shì liáo tiān","她在 咖啡 馆 跟 同事 聊天","그녀는 카페에서 동료와 이야기해.","친구·인간관계",2],
+["g055","很多人在网上分享照片。","hěn duō rén zài wǎng shàng fēn xiǎng zhào piàn","很多 人 在 网上 分享 照片","많은 사람들이 인터넷에 사진을 공유해.","SNS·인터넷 문화",2],
+["g056","我不在家里练瑜伽，我在健身房练。","wǒ bú zài jiā lǐ liàn yú jiā wǒ zài jiàn shēn fáng liàn","我不 在 家里 练 瑜伽 我在 健身房 练","나는 집에서 요가를 안 하고 헬스장에서 해.","취미·운동",3],
+["g057","我平时不喝奶茶。","wǒ píng shí bù hē nǎi chá","我 平时 不 喝 奶茶","나는 평소에 밀크티를 안 마셔.","일상생활",1],
+["g058","这个菜不辣。","zhè ge cài bú là","这个 菜 不 辣","이 요리는 안 매워.","일상생활",1],
+["g059","我不认识他。","wǒ bú rèn shi tā","我不 认识 他","나는 그를 몰라.","친구·인간관계",1],
+["g060","我不喜欢跑步。","wǒ bù xǐ huan pǎo bù","我不 喜欢 跑步","나는 달리기를 안 좋아해.","취미·운동",1],
+["g061","今天不太冷。","jīn tiān bú tài lěng","今天 不太 冷","오늘은 별로 안 추워.","여행",1],
+["g062","我周末不加班。","wǒ zhōu mò bù jiā bān","我 周末 不 加班","나는 주말에는 야근 안 해.","회사·게임 개발",2],
+["g063","他晚上不去健身房。","tā wǎn shang bú qù jiàn shēn fáng","他 晚上 不去 健身房","그는 저녁에 헬스장에 안 가.","취미·운동",2],
+["g064","我不想发这张照片。","wǒ bù xiǎng fā zhè zhāng zhào piàn","我 不想 发 这 张 照片","이 사진은 올리고 싶지 않아.","SNS·인터넷 문화",2],
+["g065","她不是我姐姐，是我朋友。","tā bú shì wǒ jiě jie shì wǒ péng you","她 不是 我 姐姐 是 我 朋友","그녀는 우리 언니가 아니라 내 친구야.","친구·인간관계",2],
+["g066","我不吃早饭，今天也没吃。","wǒ bù chī zǎo fàn jīn tiān yě méi chī","我 不吃 早饭 今天 也没 吃","나는 원래 아침을 안 먹어. 오늘도 안 먹었어.","일상생활",3],
+["g067","我昨天没带钥匙。","wǒ zuó tiān méi dài yào shi","我 昨天 没 带 钥匙","나는 어제 열쇠를 안 가져왔어.","일상생활",1],
+["g068","家里没有牛奶了。","jiā lǐ méi yǒu niú nǎi le","家里 没有 牛奶 了","집에 우유가 다 떨어졌어.","일상생활",1],
+["g069","他今天没来。","tā jīn tiān méi lái","他 今天 没 来","그는 오늘 안 왔어.","친구·인간관계",1],
+["g070","我还没看邮件。","wǒ hái méi kàn yóu jiàn","我还没 看 邮件","나 아직 메일 안 봤어.","회사·게임 개발",1],
+["g071","我没有微信。","wǒ méi yǒu wēi xìn","我 没有 微 信","나 위챗 없어.","SNS·인터넷 문화",1],
+["g072","这个问题我们还没解决。","zhè ge wèn tí wǒ men hái méi jiě jué","这个 问题 我们 还 没 解决","이 문제는 우리가 아직 해결 못 했어.","회사·게임 개발",2],
+["g073","我昨天晚上没睡好。","wǒ zuó tiān wǎn shang méi shuì hǎo","我 昨天晚上 没 睡 好","나 어젯밤에 잠을 잘 못 잤어.","일상생활",2],
+["g074","我们很久没见面了。","wǒ men hěn jiǔ méi jiàn miàn le","我们 很久 没 见面 了","우리 오랫동안 못 만났네.","친구·인간관계",2],
+["g075","我没订到酒店。","wǒ méi dìng dào jiǔ diàn","我没 订到 酒店","나 호텔 예약 못 했어.","여행",2],
+["g076","我上周没去游泳，这周不想去。","wǒ shàng zhōu méi qù yóu yǒng zhè zhōu bù xiǎng qù","我 上周 没去 游泳 这 周 不想 去","나는 지난주에 수영을 안 갔고, 이번 주도 가고 싶지 않아.","취미·운동",3],
+["g077","我刚才买了两张票。","wǒ gāng cái mǎi le liǎng zhāng piào","我 刚才 买 了 两 张 票","나는 방금 표 두 장을 샀어.","여행",1],
+["g078","我吃了一个面包。","wǒ chī le yí gè miàn bāo","我 吃了 一个 面包","나는 빵 하나를 먹었어.","일상생활",1],
+["g079","妈妈做了很多菜。","mā ma zuò le hěn duō cài","妈妈 做了 很多 菜","엄마가 요리를 많이 했어.","일상생활",1],
+["g080","他给我打了电话。","tā gěi wǒ dǎ le diàn huà","他 给 我 打 了 电话","그가 나한테 전화했어.","친구·인간관계",1],
+["g081","我今天跑了五公里。","wǒ jīn tiān pǎo le wǔ gōng lǐ","我 今天 跑 了 五 公里","나 오늘 5킬로 뛰었어.","취미·운동",1],
+["g082","我已经发了邮件。","wǒ yǐ jīng fā le yóu jiàn","我 已经 发 了 邮件","나 이미 메일 보냈어.","회사·게임 개발",2],
+["g083","昨天我看了一部中国电影。","zuó tiān wǒ kàn le yí bù zhōng guó diàn yǐng","昨天 我 看了 一部 中国 电影","어제 나는 중국 영화 한 편을 봤어.","일상생활",2],
+["g084","她在网上买了一双鞋。","tā zài wǎng shàng mǎi le yì shuāng xié","她在 网上 买 了 一双 鞋","그녀는 인터넷에서 신발 한 켤레를 샀어.","SNS·인터넷 문화",2],
+["g085","我上个月学了游泳。","wǒ shàng gè yuè xué le yóu yǒng","我 上个 月 学 了 游泳","나는 지난달에 수영을 배웠어.","취미·운동",2],
+["g086","我昨天去了他家，以前没去过。","wǒ zuó tiān qù le tā jiā yǐ qián méi qù guo","我 昨天 去了 他家 以前 没去 过","나는 어제 그의 집에 갔어. 전에는 가 본 적이 없었어.","친구·인간관계",3],
+["g087","我以前看过这部电影。","wǒ yǐ qián kàn guo zhè bù diàn yǐng","我 以前 看 过 这 部 电影","나는 예전에 이 영화를 본 적이 있어.","일상생활",1],
+["g088","我吃过北京烤鸭。","wǒ chī guo běi jīng kǎo yā","我 吃 过 北京 烤鸭","나는 베이징 오리구이를 먹어 본 적이 있어.","일상생활",1],
+["g089","你去过台湾吗？","nǐ qù guo tái wān ma","你 去 过 台湾 吗","너 대만에 가 본 적 있어?","여행",1],
+["g090","我见过他的女朋友。","wǒ jiàn guo tā de nǚ péng you","我 见过 他的 女朋友","나 그 사람 여자친구 본 적 있어.","친구·인간관계",1],
+["g091","我用过这个软件。","wǒ yòng guo zhè ge ruǎn jiàn","我 用 过 这个 软件","나 이 소프트웨어 써 본 적 있어.","회사·게임 개발",1],
+["g092","我从来没喝过咖啡。","wǒ cóng lái méi hē guo kā fēi","我 从来没 喝 过 咖啡","나는 한 번도 커피를 마셔 본 적이 없어.","일상생활",2],
+["g093","他小时候学过钢琴。","tā xiǎo shí hou xué guo gāng qín","他 小 时候 学 过 钢琴","그는 어렸을 때 피아노를 배운 적이 있어.","취미·운동",2],
+["g094","这个视频我看过两次。","zhè ge shì pín wǒ kàn guo liǎng cì","这个 视频 我看 过 两次","이 영상 나 두 번 봤어.","SNS·인터넷 문화",2],
+["g095","我们以前合作过一次。","wǒ men yǐ qián hé zuò guo yí cì","我们 以前 合作 过 一次","우리 전에 한 번 같이 일해 본 적 있어.","회사·게임 개발",2],
+["g096","我们见过面，可是我忘了他的名字。","wǒ men jiàn guo miàn kě shì wǒ wàng le tā de míng zi","我们 见过 面 可是 我 忘了 他的 名字","우리 만난 적은 있는데, 그 사람 이름을 잊어버렸어.","친구·인간관계",3],
+["g097","她正在给朋友发消息。","tā zhèng zài gěi péng you fā xiāo xi","她 正在 给 朋友 发 消息","그녀는 친구에게 메시지를 보내는 중이야.","SNS·인터넷 문화",1],
+["g098","我正在洗澡。","wǒ zhèng zài xǐ zǎo","我 正在 洗澡","나 지금 샤워하는 중이야.","일상생활",1],
+["g099","妈妈在做饭呢。","mā ma zài zuò fàn ne","妈妈 在 做饭 呢","엄마는 밥 하고 있어.","일상생활",1],
+["g100","你在干什么？","nǐ zài gàn shén me","你在 干什么","너 뭐 하고 있어?","친구·인간관계",1],
+["g101","他在打篮球。","tā zài dǎ lán qiú","他在 打 篮球","그는 농구하는 중이야.","취미·운동",1],
+["g102","我们正在开会，等一下再说。","wǒ men zhèng zài kāi huì děng yí xià zài shuō","我们 正在 开会 等 一下 再说","우리 지금 회의 중이야, 이따 얘기하자.","회사·게임 개발",2],
+["g103","外面正在下雨。","wài miàn zhèng zài xià yǔ","外面 正在 下雨","밖에 비가 오고 있어.","일상생활",2],
+["g104","孩子们正在公园里踢足球。","hái zi men zhèng zài gōng yuán lǐ tī zú qiú","孩子 们 正在 公园 里 踢 足球","아이들이 공원에서 축구를 하고 있어.","취미·운동",2],
+["g105","我们正在排队买票。","wǒ men zhèng zài pái duì mǎi piào","我们 正在 排队 买 票","우리 표 사려고 줄 서는 중이야.","여행",2],
+["g106","我给你打电话的时候，你在做什么？","wǒ gěi nǐ dǎ diàn huà de shí hou nǐ zài zuò shén me","我 给 你 打电话 的 时候 你在 做 什么","내가 너한테 전화했을 때 너 뭐 하고 있었어?","친구·인간관계",3],
+["g107","我会做简单的动画。","wǒ huì zuò jiǎn dān de dòng huà","我 会 做 简单 的 动画","나는 간단한 애니메이션을 만들 줄 알아.","회사·게임 개발",1],
+["g108","我会做饭。","wǒ huì zuò fàn","我 会 做饭","나는 요리할 줄 알아.","일상생활",1],
+["g109","你会说英语吗？","nǐ huì shuō yīng yǔ ma","你 会说 英语 吗","너 영어 할 줄 알아?","친구·인간관계",1],
+["g110","她会弹吉他。","tā huì tán jí tā","她 会 弹 吉他","그녀는 기타를 칠 줄 알아.","취미·운동",1],
+["g111","我不会开车。","wǒ bú huì kāi chē","我不会 开车","나는 운전할 줄 몰라.","일상생활",1],
+["g112","他会用这个软件做特效。","tā huì yòng zhè ge ruǎn jiàn zuò tè xiào","他 会 用 这个 软件 做 特效","그는 이 소프트웨어로 이펙트를 만들 줄 알아.","회사·게임 개발",2],
+["g113","晚上会下雪。","wǎn shang huì xià xuě","晚上 会 下雪","저녁에 눈이 올 거야.","일상생활",2],
+["g114","这个视频会很火。","zhè ge shì pín huì hěn huǒ","这个 视频 会 很 火","이 영상 엄청 뜰 거야.","SNS·인터넷 문화",2],
+["g115","你放心，他会来接你的。","nǐ fàng xīn tā huì lái jiē nǐ de","你 放心 他 会 来 接 你的","걱정 마, 그 사람이 너 데리러 올 거야.","여행",2],
+["g116","我会游泳，可是今天感冒了，不能游。","wǒ huì yóu yǒng kě shì jīn tiān gǎn mào le bù néng yóu","我 会 游泳 可是 今天 感冒 了 不能 游","수영할 줄은 아는데, 오늘 감기에 걸려서 못 해.","친구·인간관계",3],
+["g117","我今晚不能去健身房。","wǒ jīn wǎn bù néng qù jiàn shēn fáng","我 今晚 不能 去 健身房","나는 오늘 저녁 헬스장에 갈 수 없어.","취미·운동",1],
+["g118","你能帮我开门吗？","nǐ néng bāng wǒ kāi mén ma","你 能 帮 我 开门 吗","문 좀 열어 줄 수 있어?","일상생활",1],
+["g119","我明天能早点回家。","wǒ míng tiān néng zǎo diǎn huí jiā","我 明天 能 早点 回家","나 내일은 좀 일찍 집에 갈 수 있어.","일상생활",1],
+["g120","你明天能来吗？","nǐ míng tiān néng lái ma","你 明天 能 来 吗","너 내일 올 수 있어?","친구·인간관계",1],
+["g121","这里能刷卡吗？","zhè lǐ néng shuā kǎ ma","这里 能 刷卡 吗","여기 카드 돼요?","여행",1],
+["g122","这个文件我今天不能发给你。","zhè ge wén jiàn wǒ jīn tiān bù néng fā gěi nǐ","这个 文件 我 今天 不能 发 给 你","이 파일은 오늘 너한테 못 보내.","회사·게임 개발",2],
+["g123","我一个人能吃三碗饭。","wǒ yí gè rén néng chī sān wǎn fàn","我 一个 人 能吃 三 碗饭","나 혼자서 밥 세 그릇 먹을 수 있어.","일상생활",2],
+["g124","他的腿受伤了，不能踢球了。","tā de tuǐ shòu shāng le bù néng tī qiú le","他的 腿 受伤 了 不能 踢球 了","그는 다리를 다쳐서 이제 공을 못 차.","취미·운동",2],
+["g125","我的手机不能上网了。","wǒ de shǒu jī bù néng shàng wǎng le","我的 手机 不能 上网 了","내 휴대폰이 인터넷이 안 돼.","SNS·인터넷 문화",2],
+["g126","我会开车，但是喝了酒就不能开。","wǒ huì kāi chē dàn shì hē le jiǔ jiù bù néng kāi","我 会 开车 但是 喝了 酒 就不能 开","운전할 줄은 알지만 술을 마시면 못 해.","친구·인간관계",3],
+["g127","这里可以坐吗？","zhè lǐ kě yǐ zuò ma","这里 可以 坐 吗","여기 앉아도 돼요?","여행",1],
+["g128","我可以进来吗？","wǒ kě yǐ jìn lái ma","我 可以 进来 吗","들어가도 돼?","일상생활",1],
+["g129","你可以等我一下吗？","nǐ kě yǐ děng wǒ yí xià ma","你 可以 等 我 一下 吗","나 좀 기다려 줄 수 있어?","친구·인간관계",1],
+["g130","你可以明天再交。","nǐ kě yǐ míng tiān zài jiāo","你 可以 明天 再 交","내일 내도 돼.","회사·게임 개발",1],
+["g131","这里不可以停车。","zhè lǐ bù kě yǐ tíng chē","这里 不 可以 停车","여기는 주차하면 안 돼.","일상생활",1],
+["g132","我们可以用这个方法试试。","wǒ men kě yǐ yòng zhè ge fāng fǎ shì shi","我们 可以 用 这个 方法 试 试","우리 이 방법으로 한번 해 봐도 돼.","회사·게임 개발",2],
+["g133","我可以用一下你的笔吗？","wǒ kě yǐ yòng yí xià nǐ de bǐ ma","我 可以 用 一下 你的 笔 吗","네 펜 좀 써도 돼?","일상생활",2],
+["g134","周末我们可以一起去爬山。","zhōu mò wǒ men kě yǐ yì qǐ qù pá shān","周末 我们 可以 一起去 爬山","주말에 우리 같이 등산 갈 수 있어.","취미·운동",2],
+["g135","这张照片可以发到群里吗？","zhè zhāng zhào piàn kě yǐ fā dào qún lǐ ma","这 张 照片 可以 发 到 群 里 吗","이 사진 단톡방에 올려도 돼?","SNS·인터넷 문화",2],
+["g136","他会做饭，今天也能来，你可以请他帮忙。","tā huì zuò fàn jīn tiān yě néng lái nǐ kě yǐ qǐng tā bāng máng","他 会 做饭 今天 也能 来 你 可以 请 他 帮忙","그는 요리할 줄도 알고 오늘 올 수도 있으니까, 도와 달라고 부탁해도 돼.","친구·인간관계",3],
+["g137","你应该早点休息。","nǐ yīng gāi zǎo diǎn xiū xi","你 应该 早点 休息","너는 좀 일찍 쉬는 게 좋아.","친구·인간관계",1],
+["g138","你应该多喝水。","nǐ yīng gāi duō hē shuǐ","你 应该 多 喝水","물을 많이 마셔야 해.","일상생활",1],
+["g139","我应该打扫房间了。","wǒ yīng gāi dǎ sǎo fáng jiān le","我 应该 打扫 房间 了","나 이제 방 청소해야겠다.","일상생활",1],
+["g140","我们应该多运动。","wǒ men yīng gāi duō yùn dòng","我们 应该 多 运动","우리 운동을 많이 해야 해.","취미·운동",1],
+["g141","这个应该改一下。","zhè ge yīng gāi gǎi yí xià","这个 应该 改 一下","이건 좀 고쳐야 해.","회사·게임 개발",1],
+["g142","你应该跟他道歉。","nǐ yīng gāi gēn tā dào qiàn","你 应该 跟 他 道歉","너 그 사람한테 사과해야 해.","친구·인간관계",2],
+["g143","他应该已经到家了。","tā yīng gāi yǐ jīng dào jiā le","他 应该 已经 到家 了","그 사람 아마 벌써 집에 도착했을 거야.","일상생활",2],
+["g144","你不应该在网上乱说。","nǐ bú yīng gāi zài wǎng shàng luàn shuō","你 不 应该 在 网上 乱说","인터넷에서 함부로 말하면 안 돼.","SNS·인터넷 문화",2],
+["g145","出国以前应该换一点钱。","chū guó yǐ qián yīng gāi huàn yì diǎn qián","出国 以前 应该 换 一点 钱","출국하기 전에 돈을 좀 환전해야 해.","여행",2],
+["g146","你可以去跑步，但是应该先热身。","nǐ kě yǐ qù pǎo bù dàn shì yīng gāi xiān rè shēn","你 可以 去 跑步 但是 应该 先 热身","달리러 가도 되지만 먼저 준비운동을 해야 해.","취미·운동",3],
+["g147","我想周末去爬山。","wǒ xiǎng zhōu mò qù pá shān","我想 周末 去 爬山","나는 주말에 등산하고 싶어.","취미·운동",1],
+["g148","我想吃火锅。","wǒ xiǎng chī huǒ guō","我想 吃 火锅","나 훠궈 먹고 싶어.","일상생활",1],
+["g149","我要去洗手间。","wǒ yào qù xǐ shǒu jiān","我要 去 洗手间","나 화장실 다녀올게.","일상생활",1],
+["g150","你想喝什么？","nǐ xiǎng hē shén me","你想 喝 什么","뭐 마시고 싶어?","친구·인간관계",1],
+["g151","我想请一天假。","wǒ xiǎng qǐng yì tiān jià","我想 请 一天 假","하루 휴가를 내고 싶어.","회사·게임 개발",1],
+["g152","我明天要去出差。","wǒ míng tiān yào qù chū chāi","我 明天 要 去 出差","나 내일 출장 가야 해.","회사·게임 개발",2],
+["g153","我想买一台新电脑。","wǒ xiǎng mǎi yì tái xīn diàn nǎo","我想 买 一台 新 电脑","새 컴퓨터를 한 대 사고 싶어.","일상생활",2],
+["g154","我想在网上开一个小店。","wǒ xiǎng zài wǎng shàng kāi yí gè xiǎo diàn","我想 在 网上 开 一个 小店","인터넷에 작은 가게를 하나 열고 싶어.","SNS·인터넷 문화",2],
+["g155","我们下个月要去日本。","wǒ men xià gè yuè yào qù rì běn","我们 下个月 要 去 日本","우리 다음 달에 일본에 가.","여행",2],
+["g156","我想去，可是那天要上班。","wǒ xiǎng qù kě shì nà tiān yào shàng bān","我想去 可是 那天 要 上班","가고 싶은데 그날 출근해야 해.","친구·인간관계",3],
+["g157","桌上有三个苹果。","zhuō shàng yǒu sān gè píng guǒ","桌上 有三 个 苹果","책상 위에 사과 세 개가 있어.","일상생활",1],
+["g158","我要两个包子。","wǒ yào liǎng gè bāo zi","我要 两 个 包子","만두 두 개 주세요.","일상생활",1],
+["g159","我有一个好朋友。","wǒ yǒu yí gè hǎo péng you","我有 一个 好朋友","나는 좋은 친구가 한 명 있어.","친구·인간관계",1],
+["g160","我们队有十个人。","wǒ men duì yǒu shí gè rén","我们 队 有 十 个人","우리 팀은 열 명이야.","취미·운동",1],
+["g161","这个房间很大。","zhè ge fáng jiān hěn dà","这个 房间 很大","이 방은 커.","여행",1],
+["g162","我今天做了三个设计。","wǒ jīn tiān zuò le sān gè shè jì","我 今天 做了 三 个 设计","나 오늘 디자인을 세 개 했어.","회사·게임 개발",2],
+["g163","那个人是谁？","nà ge rén shì shéi","那个 人 是 谁","저 사람 누구야?","일상생활",2],
+["g164","他每天吃两个鸡蛋。","tā měi tiān chī liǎng gè jī dàn","他 每天 吃 两 个 鸡蛋","그는 매일 달걀을 두 개 먹어.","취미·운동",2],
+["g165","这个博主有很多粉丝。","zhè ge bó zhǔ yǒu hěn duō fěn sī","这个 博 主 有 很多 粉丝","이 블로거는 팬이 많아.","SNS·인터넷 문화",2],
+["g166","我们三个人一起去，一个人五十块。","wǒ men sān gè rén yì qǐ qù yí gè rén wǔ shí kuài","我们 三 个人 一起去 一个 人 五十 块","우리 셋이 같이 가면 한 사람당 50위안이야.","친구·인간관계",3],
+["g167","这位老师很有耐心。","zhè wèi lǎo shī hěn yǒu nài xīn","这位 老师 很有 耐心","이 선생님은 참 인내심이 많아.","일상생활",1],
+["g168","请问，您几位？","qǐng wèn nín jǐ wèi","请问 您 几 位","실례지만, 몇 분이세요?","여행",1],
+["g169","那位是我的老师。","nà wèi shì wǒ de lǎo shī","那位 是 我的 老师","저분은 우리 선생님이야.","친구·인간관계",1],
+["g170","这位是我们的新同事。","zhè wèi shì wǒ men de xīn tóng shì","这位 是 我们 的 新 同事","이분은 우리 새 동료예요.","회사·게임 개발",1],
+["g171","那位先生在等你。","nà wèi xiān sheng zài děng nǐ","那位 先生 在 等 你","저 남자분이 너를 기다리고 있어.","일상생활",1],
+["g172","今天有两位客人来公司。","jīn tiān yǒu liǎng wèi kè rén lái gōng sī","今天 有 两 位 客人 来 公司","오늘 손님 두 분이 회사에 와.","회사·게임 개발",2],
+["g173","那位医生说我没事。","nà wèi yī shēng shuō wǒ méi shì","那位 医生 说 我没 事","그 의사 선생님이 나 괜찮대.","일상생활",2],
+["g174","这位教练教得很好。","zhè wèi jiào liàn jiāo de hěn hǎo","这位 教练 教 得 很好","이 코치님은 잘 가르쳐.","취미·운동",2],
+["g175","这位主播每天晚上直播。","zhè wèi zhǔ bō měi tiān wǎn shang zhí bō","这位 主 播 每天 晚上 直播","이 스트리머는 매일 밤 라이브 방송을 해.","SNS·인터넷 문화",2],
+["g176","我们一共五个人，两位老师，三个学生。","wǒ men yí gòng wǔ gè rén liǎng wèi lǎo shī sān gè xué sheng","我们 一共 五 个人 两 位 老师 三 个 学生","우리는 모두 다섯 명이야. 선생님 두 분과 학생 세 명.","친구·인간관계",3],
+["g177","我收到了一条消息。","wǒ shōu dào le yì tiáo xiāo xi","我 收到 了 一条 消息","나는 메시지 한 통을 받았어.","SNS·인터넷 문화",1],
+["g178","我买了一条裙子。","wǒ mǎi le yì tiáo qún zi","我 买 了 一条 裙子","나 치마 하나 샀어.","일상생활",1],
+["g179","这条路很长。","zhè tiáo lù hěn cháng","这 条 路 很 长","이 길은 길어.","일상생활",1],
+["g180","他送我一条围巾。","tā sòng wǒ yì tiáo wéi jīn","他 送 我 一条 围巾","그가 나한테 목도리를 하나 선물했어.","친구·인간관계",1],
+["g181","我钓了两条鱼。","wǒ diào le liǎng tiáo yú","我 钓了 两 条 鱼","나 물고기 두 마리 낚았어.","취미·운동",1],
+["g182","家门口有一条小河。","jiā mén kǒu yǒu yì tiáo xiǎo hé","家 门口 有 一条 小河","집 앞에 작은 개울이 하나 있어.","일상생활",2],
+["g183","这条跑步路线很漂亮。","zhè tiáo pǎo bù lù xiàn hěn piào liang","这 条 跑步 路线 很 漂亮","이 러닝 코스는 아주 예뻐.","취미·운동",2],
+["g184","老板发了一条通知。","lǎo bǎn fā le yì tiáo tōng zhī","老板 发 了 一条 通知","사장님이 공지를 하나 보냈어.","회사·게임 개발",2],
+["g185","这条街上有很多小吃店。","zhè tiáo jiē shàng yǒu hěn duō xiǎo chī diàn","这 条 街上 有 很多 小吃店","이 거리에는 간식 가게가 많아.","여행",2],
+["g186","我送了朋友一条项链和一件毛衣。","wǒ sòng le péng you yì tiáo xiàng liàn hé yí jiàn máo yī","我 送 了 朋友 一条 项链 和 一件 毛衣","나는 친구에게 목걸이 하나와 스웨터 한 벌을 선물했어.","친구·인간관계",3],
+["g187","书店里有两本中文书。","shū diàn lǐ yǒu liǎng běn zhōng wén shū","书店 里 有 两 本 中文 书","서점에 중국어 책 두 권이 있어.","일상생활",1],
+["g188","我有三本词典。","wǒ yǒu sān běn cí diǎn","我有 三本 词典","나는 사전이 세 권 있어.","일상생활",1],
+["g189","这本书是我朋友的。","zhè běn shū shì wǒ péng you de","这 本 书 是 我 朋友 的","이 책은 내 친구 거야.","친구·인간관계",1],
+["g190","请给我一本笔记本。","qǐng gěi wǒ yì běn bǐ jì běn","请 给 我 一本 笔记 本","공책 한 권 주세요.","회사·게임 개발",1],
+["g191","我在机场买了一本杂志。","wǒ zài jī chǎng mǎi le yì běn zá zhì","我在 机场 买 了 一本 杂志","나는 공항에서 잡지 한 권을 샀어.","여행",1],
+["g192","我这个月看了两本小说。","wǒ zhè ge yuè kàn le liǎng běn xiǎo shuō","我 这个 月 看了 两 本 小说","나 이번 달에 소설 두 권 읽었어.","일상생활",2],
+["g193","他每个月读一本历史书。","tā měi gè yuè dú yì běn lì shǐ shū","他 每 个 月 读 一本 历史 书","그는 매달 역사책을 한 권 읽어.","취미·운동",2],
+["g194","这本说明书写得不清楚。","zhè běn shuō míng shū xiě de bù qīng chu","这 本 说明 书写 得 不 清楚","이 설명서는 명확하게 쓰여 있지 않아.","회사·게임 개발",2],
+["g195","这本书在网上很火。","zhè běn shū zài wǎng shàng hěn huǒ","这 本 书 在 网上 很 火","이 책은 인터넷에서 인기가 많아.","SNS·인터넷 문화",2],
+["g196","我送给他一本书和一张明信片。","wǒ sòng gěi tā yì běn shū hé yì zhāng míng xìn piàn","我 送给 他 一本书 和 一张 明信片","나는 그에게 책 한 권과 엽서 한 장을 선물했어.","친구·인간관계",3],
+["g197","请给我一杯热水。","qǐng gěi wǒ yì bēi rè shuǐ","请 给 我 一杯 热水","따뜻한 물 한 잔 주세요.","일상생활",1],
+["g198","我每天喝八杯水。","wǒ měi tiān hē bā bēi shuǐ","我 每天 喝 八 杯 水","나는 매일 물을 여덟 잔 마셔.","일상생활",1],
+["g199","我请你喝一杯咖啡。","wǒ qǐng nǐ hē yì bēi kā fēi","我 请 你 喝 一杯 咖啡","내가 커피 한 잔 살게.","친구·인간관계",1],
+["g200","我要一杯冰可乐。","wǒ yào yì bēi bīng kě lè","我要 一杯 冰 可乐","아이스 콜라 한 잔 주세요.","여행",1],
+["g201","运动以后喝一杯水。","yùn dòng yǐ hòu hē yì bēi shuǐ","运动 以后 喝 一杯 水","운동한 뒤에는 물을 한 잔 마셔.","취미·운동",1],
+["g202","开会前他喝了三杯咖啡。","kāi huì qián tā hē le sān bēi kā fēi","开会 前 他 喝了 三杯 咖啡","회의 전에 그는 커피를 세 잔 마셨어.","회사·게임 개발",2],
+["g203","这杯茶有点烫。","zhè bēi chá yǒu diǎn tàng","这 杯 茶 有点 烫","이 차 좀 뜨거워.","일상생활",2],
+["g204","比赛以后，我们一起喝了一杯啤酒。","bǐ sài yǐ hòu wǒ men yì qǐ hē le yì bēi pí jiǔ","比赛 以后 我们 一起 喝了 一杯 啤酒","경기가 끝나고 우리는 같이 맥주 한 잔 했어.","취미·운동",2],
+["g205","这家店的奶茶，一杯要三十块。","zhè jiā diàn de nǎi chá yì bēi yào sān shí kuài","这 家 店 的 奶茶 一杯 要 三十 块","이 가게 밀크티는 한 잔에 30위안이야.","SNS·인터넷 문화",2],
+["g206","我喝了两杯酒，还喝了一瓶水。","wǒ hē le liǎng bēi jiǔ hái hē le yì píng shuǐ","我 喝了 两杯 酒 还 喝了 一 瓶 水","나는 술 두 잔에 물도 한 병 마셨어.","친구·인간관계",3],
+["g207","你今天有空吗？","nǐ jīn tiān yǒu kòng ma","你 今天 有空 吗","너 오늘 시간 있어?","친구·인간관계",1],
+["g208","你饿吗？","nǐ è ma","你 饿 吗","배고파?","일상생활",1],
+["g209","这是你的手机吗？","zhè shì nǐ de shǒu jī ma","这 是 你的 手机 吗","이거 네 휴대폰이야?","일상생활",1],
+["g210","你明天上班吗？","nǐ míng tiān shàng bān ma","你 明天 上班 吗","너 내일 출근해?","회사·게임 개발",1],
+["g211","这是去机场的车吗？","zhè shì qù jī chǎng de chē ma","这 是 去 机场 的 车 吗","이거 공항 가는 차예요?","여행",1],
+["g212","报告写完了吗？","bào gào xiě wán le ma","报告 写 完了 吗","보고서 다 썼어?","회사·게임 개발",2],
+["g213","你昨天晚上睡得好吗？","nǐ zuó tiān wǎn shang shuì de hǎo ma","你 昨天晚上 睡得 好 吗","어젯밤에 잘 잤어?","일상생활",2],
+["g214","你周末想去打羽毛球吗？","nǐ zhōu mò xiǎng qù dǎ yǔ máo qiú ma","你 周末 想去 打 羽毛球 吗","주말에 배드민턴 치러 갈래?","취미·운동",2],
+["g215","你看过他的直播吗？","nǐ kàn guo tā de zhí bō ma","你 看 过 他的 直播 吗","그 사람 라이브 방송 본 적 있어?","SNS·인터넷 문화",2],
+["g216","你喝什么？咖啡吗？","nǐ hē shén me kā fēi ma","你 喝 什么 咖啡 吗","뭐 마실래? 커피?","친구·인간관계",3],
+["g217","我喜欢打游戏，你呢？","wǒ xǐ huan dǎ yóu xì nǐ ne","我 喜欢 打 游戏 你 呢","나는 게임하는 걸 좋아해. 너는?","취미·운동",1],
+["g218","我的钥匙呢？","wǒ de yào shi ne","我的 钥匙 呢","내 열쇠 어디 있지?","일상생활",1],
+["g219","我吃面条，你呢？","wǒ chī miàn tiáo nǐ ne","我 吃 面条 你 呢","나는 국수 먹을래, 너는?","일상생활",1],
+["g220","我是学生，你呢？","wǒ shì xué sheng nǐ ne","我是 学生 你 呢","나는 학생이야, 너는?","친구·인간관계",1],
+["g221","我明天休息，你呢？","wǒ míng tiān xiū xi nǐ ne","我 明天 休息 你 呢","나 내일 쉬어, 너는?","회사·게임 개발",1],
+["g222","妈妈呢？她出去了吗？","mā ma ne tā chū qù le ma","妈妈 呢 她 出去 了 吗","엄마는? 나갔어?","일상생활",2],
+["g223","我周六去游泳，周日呢？","wǒ zhōu liù qù yóu yǒng zhōu rì ne","我 周六 去 游泳 周日 呢","나 토요일엔 수영 가는데, 일요일은?","취미·운동",2],
+["g224","我的新视频呢？怎么没有了？","wǒ de xīn shì pín ne zěn me méi yǒu le","我的 新 视频 呢 怎么 没有 了","내 새 영상 어디 갔지? 왜 없어졌지?","SNS·인터넷 문화",2],
+["g225","我们的护照呢？在你包里吗？","wǒ men de hù zhào ne zài nǐ bāo lǐ ma","我们 的 护照 呢 在 你 包里 吗","우리 여권은? 네 가방 안에 있어?","여행",2],
+["g226","他在睡觉呢，你呢？","tā zài shuì jiào ne nǐ ne","他在 睡觉 呢 你 呢","그는 자고 있어. 너는?","친구·인간관계",3],
+["g227","这个软件怎么用？","zhè ge ruǎn jiàn zěn me yòng","这个 软件 怎么 用","이 소프트웨어는 어떻게 써?","회사·게임 개발",1],
+["g228","这个菜怎么做？","zhè ge cài zěn me zuò","这个 菜 怎么 做","이 요리 어떻게 만들어?","일상생활",1],
+["g229","你的名字怎么写？","nǐ de míng zi zěn me xiě","你的 名字 怎么 写","네 이름 어떻게 써?","일상생활",1],
+["g230","去火车站怎么走？","qù huǒ chē zhàn zěn me zǒu","去 火车 站 怎么 走","기차역에 어떻게 가요?","여행",1],
+["g231","你怎么知道的？","nǐ zěn me zhī dao de","你 怎么 知道 的","너 그걸 어떻게 알았어?","친구·인간관계",1],
+["g232","这个问题我们怎么解决？","zhè ge wèn tí wǒ men zěn me jiě jué","这个 问题 我们 怎么 解决","이 문제 우리 어떻게 해결하지?","회사·게임 개발",2],
+["g233","这个用中文怎么说？","zhè ge yòng zhōng wén zěn me shuō","这个 用 中文 怎么说","이거 중국어로 어떻게 말해?","일상생활",2],
+["g234","这个动作怎么做才对？","zhè ge dòng zuò zěn me zuò cái duì","这个 动作 怎么 做 才对","이 동작은 어떻게 해야 맞아?","취미·운동",2],
+["g235","这个表情包怎么下载？","zhè ge biǎo qíng bāo zěn me xià zài","这个 表情 包 怎么 下载","이 이모티콘 어떻게 다운받아?","SNS·인터넷 문화",2],
+["g236","你怎么还没睡？明天不是要早起吗？","nǐ zěn me hái méi shuì míng tiān bú shì yào zǎo qǐ ma","你 怎么 还 没 睡 明天 不是 要 早起 吗","너 왜 아직 안 자? 내일 일찍 일어나야 하는 거 아니야?","친구·인간관계",3],
+["g237","你为什么不来？","nǐ wèi shén me bù lái","你 为什么 不 来","너 왜 안 와?","친구·인간관계",1],
+["g238","你为什么哭？","nǐ wèi shén me kū","你 为什么 哭","너 왜 울어?","일상생활",1],
+["g239","他为什么不吃饭？","tā wèi shén me bù chī fàn","他 为什么 不 吃饭","그는 왜 밥을 안 먹어?","일상생활",1],
+["g240","你为什么喜欢攀岩？","nǐ wèi shén me xǐ huan pān yán","你 为什么 喜欢 攀 岩","너는 왜 클라이밍을 좋아해?","취미·운동",1],
+["g241","飞机为什么还不起飞？","fēi jī wèi shén me hái bù qǐ fēi","飞机 为什么 还 不 起飞","비행기는 왜 아직 안 떠?","여행",1],
+["g242","你为什么没参加会议？","nǐ wèi shén me méi cān jiā huì yì","你 为什么 没 参加 会议","너 왜 회의에 참석 안 했어?","회사·게임 개발",2],
+["g243","今天为什么这么热？","jīn tiān wèi shén me zhè me rè","今天 为什么 这么 热","오늘 왜 이렇게 더워?","일상생활",2],
+["g244","他为什么每天都去健身房？","tā wèi shén me měi tiān dōu qù jiàn shēn fáng","他 为什么 每天 都去 健身房","그는 왜 매일 헬스장에 가?","취미·운동",2],
+["g245","这个视频为什么这么火？","zhè ge shì pín wèi shén me zhè me huǒ","这个 视频 为什么 这么 火","이 영상 왜 이렇게 인기야?","SNS·인터넷 문화",2],
+["g246","为什么迟到了？因为路上堵车。","wèi shén me chí dào le yīn wèi lù shang dǔ chē","为什么 迟到 了 因为 路上 堵车","왜 늦었어? 길이 막혀서.","친구·인간관계",3],
+["g247","你想吃哪种面？","nǐ xiǎng chī nǎ zhǒng miàn","你想 吃 哪 种 面","너는 어떤 종류의 면을 먹고 싶어?","일상생활",1],
+["g248","现在几点？","xiàn zài jǐ diǎn","现在 几点","지금 몇 시야?","일상생활",1],
+["g249","去长城的票多少钱？","qù cháng chéng de piào duō shao qián","去 长城 的 票 多少钱","만리장성 가는 표 얼마예요?","여행",1],
+["g250","你家有几口人？","nǐ jiā yǒu jǐ kǒu rén","你 家有 几 口 人","너희 가족은 몇 명이야?","친구·인간관계",1],
+["g251","会议在哪里开？","huì yì zài nǎ lǐ kāi","会议 在 哪里 开","회의 어디서 해?","회사·게임 개발",1],
+["g252","你们公司有多少员工？","nǐ men gōng sī yǒu duō shao yuán gōng","你们 公司 有 多少 员工","너희 회사 직원은 몇 명이야?","회사·게임 개발",2],
+["g253","你觉得这件衣服怎么样？","nǐ jué de zhè jiàn yī fu zěn me yàng","你 觉得 这 件 衣服 怎么 样","이 옷 어때?","일상생활",2],
+["g254","你一个星期运动几次？","nǐ yí gè xīng qī yùn dòng jǐ cì","你 一个 星期 运动 几次","너 일주일에 운동 몇 번 해?","취미·운동",2],
+["g255","你在哪个平台看直播？","nǐ zài nǎ ge píng tái kàn zhí bō","你在 哪个 平台 看 直播","너 어느 플랫폼에서 라이브 봐?","SNS·인터넷 문화",2],
+["g256","你们班有多少个学生？有几个是中国人？","nǐ men bān yǒu duō shao gè xué sheng yǒu jǐ gè shì zhōng guó rén","你们 班 有 多少个 学生 有 几个 是 中国人","너희 반에 학생이 몇 명이야? 그중 몇 명이 중국인이야?","친구·인간관계",3],
+["g257","这个房间太冷了。","zhè ge fáng jiān tài lěng le","这个 房间 太 冷 了","이 방은 너무 추워.","일상생활",1],
+["g258","这个蛋糕太甜了。","zhè ge dàn gāo tài tián le","这个 蛋糕 太 甜 了","이 케이크 너무 달아.","일상생활",1],
+["g259","你太好了！","nǐ tài hǎo le","你 太好了","너 정말 최고야!","친구·인간관계",1],
+["g260","今天的比赛太精彩了。","jīn tiān de bǐ sài tài jīng cǎi le","今天 的 比赛 太 精彩 了","오늘 경기 정말 멋졌어.","취미·운동",1],
+["g261","这只猫太可爱了！","zhè zhī māo tài kě ài le","这 只 猫 太 可爱 了","이 고양이 너무 귀여워!","SNS·인터넷 문화",1],
+["g262","这个月的工作太多了。","zhè ge yuè de gōng zuò tài duō le","这个 月 的 工作 太多 了","이번 달 일이 너무 많아.","회사·게임 개발",2],
+["g263","这双鞋太贵了，便宜一点吧。","zhè shuāng xié tài guì le pián yi yì diǎn ba","这 双 鞋 太 贵了 便宜 一点 吧","이 신발 너무 비싸요, 좀 깎아 주세요.","일상생활",2],
+["g264","我昨天跑得太快了，现在腿很疼。","wǒ zuó tiān pǎo de tài kuài le xiàn zài tuǐ hěn téng","我 昨天 跑得 太快 了 现在 腿 很 疼","어제 너무 빨리 뛰어서 지금 다리가 아파.","취미·운동",2],
+["g265","这里的风景太美了。","zhè lǐ de fēng jǐng tài měi le","这里 的 风景 太美 了","여기 풍경 정말 아름다워.","여행",2],
+["g266","他不太喜欢说话，但是人太好了。","tā bú tài xǐ huan shuō huà dàn shì rén tài hǎo le","他 不太 喜欢 说话 但是 人 太好了","그는 말하는 걸 별로 안 좋아하지만 사람이 정말 좋아.","친구·인간관계",3],
+["g267","今天有点忙。","jīn tiān yǒu diǎn máng","今天 有点 忙","오늘은 좀 바빠.","회사·게임 개발",1],
+["g268","我有点饿。","wǒ yǒu diǎn è","我 有点 饿","나 좀 배고파.","일상생활",1],
+["g269","这件衣服有点大。","zhè jiàn yī fu yǒu diǎn dà","这 件 衣服 有点 大","이 옷 좀 커.","일상생활",1],
+["g270","他今天有点不高兴。","tā jīn tiān yǒu diǎn bù gāo xìng","他 今天 有点 不 高兴","그는 오늘 좀 기분이 안 좋아.","친구·인간관계",1],
+["g271","这家酒店有点远。","zhè jiā jiǔ diàn yǒu diǎn yuǎn","这 家 酒店 有点 远","이 호텔은 좀 멀어.","여행",1],
+["g272","这个设计有点复杂。","zhè ge shè jì yǒu diǎn fù zá","这个 设计 有点 复杂","이 디자인은 좀 복잡해.","회사·게임 개발",2],
+["g273","外面有点冷，你多穿点衣服。","wài miàn yǒu diǎn lěng nǐ duō chuān diǎn yī fu","外面 有点 冷 你 多 穿点 衣服","밖이 좀 추우니까 옷 좀 더 입어.","일상생활",2],
+["g274","这个视频的声音有点小。","zhè ge shì pín de shēng yīn yǒu diǎn xiǎo","这个 视频 的 声音 有点 小","이 영상 소리가 좀 작아.","SNS·인터넷 문화",2],
+["g275","爬了两个小时，我有点累了。","pá le liǎng gè xiǎo shí wǒ yǒu diǎn lèi le","爬 了 两 个 小时 我 有点 累了","두 시간 올랐더니 좀 피곤해.","취미·운동",2],
+["g276","这个有点贵，能便宜一点吗？","zhè ge yǒu diǎn guì néng pián yi yì diǎn ma","这个 有点 贵 能 便宜 一点 吗","이거 좀 비싼데, 조금 싸게 해 줄 수 있어요?","친구·인간관계",3],
+["g277","今天比昨天暖和。","jīn tiān bǐ zuó tiān nuǎn huo","今天 比 昨天 暖和","오늘은 어제보다 따뜻해.","일상생활",1],
+["g278","我比我妹妹高。","wǒ bǐ wǒ mèi mei gāo","我 比 我 妹妹 高","나는 여동생보다 키가 커.","일상생활",1],
+["g279","他比我大两岁。","tā bǐ wǒ dà liǎng suì","他 比 我 大 两 岁","그는 나보다 두 살 많아.","친구·인간관계",1],
+["g280","跑步比游泳累。","pǎo bù bǐ yóu yǒng lèi","跑步 比 游泳 累","달리기가 수영보다 힘들어.","취미·운동",1],
+["g281","坐地铁比打车快。","zuò dì tiě bǐ dǎ chē kuài","坐 地铁 比 打 车 快","지하철 타는 게 택시보다 빨라.","여행",1],
+["g282","这个版本比上个版本好多了。","zhè ge bǎn běn bǐ shàng gè bǎn běn hǎo duō le","这个 版本 比上 个 版本 好多 了","이 버전이 지난 버전보다 훨씬 좋아.","회사·게임 개발",2],
+["g283","这家店的菜比那家便宜一点。","zhè jiā diàn de cài bǐ nà jiā pián yi yì diǎn","这 家 店 的 菜 比 那 家 便宜 一点","이 가게 음식이 저 가게보다 조금 싸.","일상생활",2],
+["g284","他打球比我打得好。","tā dǎ qiú bǐ wǒ dǎ de hǎo","他 打球 比 我 打得 好","그는 나보다 공을 잘 쳐.","취미·운동",2],
+["g285","今天的粉丝比昨天多了一百个。","jīn tiān de fěn sī bǐ zuó tiān duō le yì bǎi gè","今天 的 粉丝 比 昨天 多 了 一百个","오늘 팔로워가 어제보다 100명 늘었어.","SNS·인터넷 문화",2],
+["g286","他比我更喜欢运动，可是我比他更会做饭。","tā bǐ wǒ gèng xǐ huan yùn dòng kě shì wǒ bǐ tā gèng huì zuò fàn","他 比 我 更 喜欢 运动 可是 我 比 他 更 会 做饭","그는 나보다 운동을 더 좋아하고, 나는 그보다 요리를 더 잘해.","친구·인간관계",3],
+["g287","这杯茶跟那杯一样甜。","zhè bēi chá gēn nà bēi yí yàng tián","这 杯 茶 跟 那 杯 一样 甜","이 차는 저 차만큼 달아.","일상생활",1],
+["g288","我跟你一样高。","wǒ gēn nǐ yí yàng gāo","我 跟 你 一样 高","나는 너랑 키가 같아.","일상생활",1],
+["g289","我的想法跟你一样。","wǒ de xiǎng fǎ gēn nǐ yí yàng","我的 想法 跟 你 一样","내 생각도 너랑 같아.","친구·인간관계",1],
+["g290","这个颜色跟那个一样。","zhè ge yán sè gēn nà ge yí yàng","这个 颜色 跟 那个 一样","이 색은 저것과 같아.","회사·게임 개발",1],
+["g291","她的头像跟我的一样。","tā de tóu xiàng gēn wǒ de yí yàng","她的 头 像 跟 我的 一样","그녀 프로필 사진이 내 거랑 똑같아.","SNS·인터넷 문화",1],
+["g292","新电脑跟旧电脑一样慢。","xīn diàn nǎo gēn jiù diàn nǎo yí yàng màn","新 电脑 跟 旧 电脑 一样 慢","새 컴퓨터도 예전 컴퓨터만큼 느려.","회사·게임 개발",2],
+["g293","他做的菜跟饭店的一样好吃。","tā zuò de cài gēn fàn diàn de yí yàng hǎo chī","他 做的 菜 跟 饭店 的 一样 好吃","그가 만든 음식은 식당 것만큼 맛있어.","일상생활",2],
+["g294","我跑得跟他一样快。","wǒ pǎo de gēn tā yí yàng kuài","我 跑得 跟 他 一样 快","나는 그만큼 빨리 뛰어.","취미·운동",2],
+["g295","这里的天气跟首尔不一样。","zhè lǐ de tiān qì gēn shǒu ěr bù yí yàng","这里 的 天气 跟 首 尔 不 一样","여기 날씨는 서울과 달라.","여행",2],
+["g296","我们俩爱好不一样，但是性格一样。","wǒ men liǎ ài hào bù yí yàng dàn shì xìng gé yí yàng","我们 俩 爱好 不 一样 但是 性格 一样","우리 둘은 취미는 다르지만 성격은 같아.","친구·인간관계",3],
+["g297","今天没有昨天那么冷。","jīn tiān méi yǒu zuó tiān nà me lěng","今天 没有 昨天 那么 冷","오늘은 어제만큼 춥지 않아.","일상생활",1],
+["g298","我没有我哥哥高。","wǒ méi yǒu wǒ gē ge gāo","我 没有 我 哥哥 高","나는 형만큼 키가 크지 않아.","일상생활",1],
+["g299","他没有你那么忙。","tā méi yǒu nǐ nà me máng","他 没有 你 那么 忙","그는 너만큼 바쁘지 않아.","친구·인간관계",1],
+["g300","游泳没有跑步那么累。","yóu yǒng méi yǒu pǎo bù nà me lèi","游泳 没有 跑步 那么 累","수영은 달리기만큼 힘들지 않아.","취미·운동",1],
+["g301","这里没有北京那么热。","zhè lǐ méi yǒu běi jīng nà me rè","这里 没有 北京 那么 热","여기는 베이징만큼 덥지 않아.","여행",1],
+["g302","这个软件没有那个好用。","zhè ge ruǎn jiàn méi yǒu nà ge hǎo yòng","这个 软件 没有 那个 好用","이 소프트웨어는 저것만큼 쓰기 편하지 않아.","회사·게임 개발",2],
+["g303","这家的咖啡没有那家的好喝。","zhè jiā de kā fēi méi yǒu nà jiā de hǎo hē","这 家 的 咖啡 没有 那 家 的 好喝","이 집 커피는 저 집만큼 맛있지 않아.","일상생활",2],
+["g304","我打球没有他打得好。","wǒ dǎ qiú méi yǒu tā dǎ de hǎo","我 打球 没有 他 打得 好","나는 그만큼 공을 잘 치지 못해.","취미·운동",2],
+["g305","这个视频没有上一个那么火。","zhè ge shì pín méi yǒu shàng yí gè nà me huǒ","这个 视频 没有 上 一个 那么 火","이 영상은 지난번 것만큼 인기가 없어.","SNS·인터넷 문화",2],
+["g306","他比我忙，我没有他那么忙。","tā bǐ wǒ máng wǒ méi yǒu tā nà me máng","他 比 我 忙 我 没有 他 那么 忙","그는 나보다 바빠. 나는 그만큼 바쁘지 않아.","친구·인간관계",3],
+["g307","因为下雨，所以我没出门。","yīn wèi xià yǔ suǒ yǐ wǒ méi chū mén","因为 下雨 所以 我没 出门","비가 와서 나는 외출하지 않았어.","일상생활",1],
+["g308","因为太累了，所以我早睡了。","yīn wèi tài lèi le suǒ yǐ wǒ zǎo shuì le","因为 太 累了 所以 我 早睡 了","너무 피곤해서 일찍 잤어.","일상생활",1],
+["g309","因为他生病了，所以没来。","yīn wèi tā shēng bìng le suǒ yǐ méi lái","因为 他 生病 了 所以 没 来","그가 아파서 안 왔어.","친구·인간관계",1],
+["g310","因为工作很多，所以我要加班。","yīn wèi gōng zuò hěn duō suǒ yǐ wǒ yào jiā bān","因为 工作 很多 所以 我要 加班","일이 많아서 야근해야 해.","회사·게임 개발",1],
+["g311","因为飞机晚点了，所以我们到得很晚。","yīn wèi fēi jī wǎn diǎn le suǒ yǐ wǒ men dào de hěn wǎn","因为 飞机 晚 点了 所以 我们 到 得很 晚","비행기가 연착돼서 우리는 늦게 도착했어.","여행",1],
+["g312","因为电脑坏了，所以文件没发出去。","yīn wèi diàn nǎo huài le suǒ yǐ wén jiàn méi fā chū qù","因为 电脑 坏 了 所以 文件 没 发出 去","컴퓨터가 고장 나서 파일을 못 보냈어.","회사·게임 개발",2],
+["g313","我今天不想出去，因为外面太热了。","wǒ jīn tiān bù xiǎng chū qù yīn wèi wài miàn tài rè le","我 今天 不想 出去 因为 外面 太 热 了","밖이 너무 더워서 오늘은 나가기 싫어.","일상생활",2],
+["g314","因为每天运动，所以他身体很好。","yīn wèi měi tiān yùn dòng suǒ yǐ tā shēn tǐ hěn hǎo","因为 每天 运动 所以 他 身体 很好","매일 운동해서 그는 건강해.","취미·운동",2],
+["g315","因为这个视频很有意思，所以我转发了。","yīn wèi zhè ge shì pín hěn yǒu yì si suǒ yǐ wǒ zhuǎn fā le","因为 这个 视频 很 有意思 所以 我 转发 了","이 영상이 재밌어서 공유했어.","SNS·인터넷 문화",2],
+["g316","我没去聚会，不是因为忙，是因为不舒服。","wǒ méi qù jù huì bú shì yīn wèi máng shì yīn wèi bù shū fu","我 没去 聚会 不是 因为 忙 是 因为 不 舒服","모임에 안 간 건 바빠서가 아니라 몸이 안 좋아서야.","친구·인간관계",3],
+["g317","虽然很累，但是我很开心。","suī rán hěn lèi dàn shì wǒ hěn kāi xīn","虽然 很 累 但是 我 很 开心","피곤하지만 나는 아주 기뻐.","친구·인간관계",1],
+["g318","虽然很贵，但是很好吃。","suī rán hěn guì dàn shì hěn hǎo chī","虽然 很 贵 但是 很好 吃","비싸긴 하지만 맛있어.","일상생활",1],
+["g319","虽然下雨了，但是不冷。","suī rán xià yǔ le dàn shì bù lěng","虽然 下雨 了 但是 不冷","비가 오지만 춥지는 않아.","일상생활",1],
+["g320","虽然我很喜欢游泳，但是游得不好。","suī rán wǒ hěn xǐ huan yóu yǒng dàn shì yóu de bù hǎo","虽然 我 很喜欢 游泳 但是 游 得 不好","수영을 아주 좋아하지만 잘하지는 못해.","취미·운동",1],
+["g321","这个地方虽然很远，但是很漂亮。","zhè ge dì fang suī rán hěn yuǎn dàn shì hěn piào liang","这个 地方 虽然 很 远 但是 很 漂亮","이곳은 멀지만 아주 예뻐.","여행",1],
+["g322","虽然时间很紧，但是我们做完了。","suī rán shí jiān hěn jǐn dàn shì wǒ men zuò wán le","虽然 时间 很紧 但是 我们 做 完了","시간은 빠듯했지만 우리는 다 끝냈어.","회사·게임 개발",2],
+["g323","他虽然年纪小，但是很懂事。","tā suī rán nián jì xiǎo dàn shì hěn dǒng shì","他 虽然 年纪 小 但是 很 懂事","그는 나이는 어리지만 철이 들었어.","일상생활",2],
+["g324","虽然比赛输了，但是大家都很努力。","suī rán bǐ sài shū le dàn shì dà jiā dōu hěn nǔ lì","虽然 比赛 输了 但是 大家 都很 努力","경기는 졌지만 모두 열심히 했어.","취미·운동",2],
+["g325","这条视频虽然很短，但是很有意思。","zhè tiáo shì pín suī rán hěn duǎn dàn shì hěn yǒu yì si","这 条 视频 虽然 很短 但是 很 有意思","이 영상은 짧지만 재밌어.","SNS·인터넷 문화",2],
+["g326","我们虽然不常见面，但是关系一直很好。","wǒ men suī rán bù cháng jiàn miàn dàn shì guān xi yì zhí hěn hǎo","我们 虽然 不常 见面 但是 关系 一直 很好","우리는 자주 만나지 않지만 사이는 늘 좋아.","친구·인간관계",3],
+["g327","我们先吃饭，再去看电影。","wǒ men xiān chī fàn zài qù kàn diàn yǐng","我们 先 吃饭 再去 看 电影","우리 먼저 밥 먹고 영화 보러 가자.","친구·인간관계",1],
+["g328","我先洗手，再吃饭。","wǒ xiān xǐ shǒu zài chī fàn","我先 洗手 再 吃饭","나 먼저 손 씻고 밥 먹을게.","일상생활",1],
+["g329","你先休息，再做作业吧。","nǐ xiān xiū xi zài zuò zuò yè ba","你 先 休息 再做 作业 吧","먼저 쉬고 나서 숙제해.","일상생활",1],
+["g330","我先看邮件，再开会。","wǒ xiān kàn yóu jiàn zài kāi huì","我 先看 邮件 再 开会","나 먼저 메일 보고 회의할게.","회사·게임 개발",1],
+["g331","我们先去酒店，再去吃饭。","wǒ men xiān qù jiǔ diàn zài qù chī fàn","我们 先去 酒店 再去 吃饭","우리 먼저 호텔에 갔다가 밥 먹으러 가자.","여행",1],
+["g332","你先发文件给我，我再看看。","nǐ xiān fā wén jiàn gěi wǒ wǒ zài kàn kan","你 先 发 文件 给 我 我再 看看","먼저 파일을 보내 주면 내가 볼게.","회사·게임 개발",2],
+["g333","我们先去超市买东西，再回家做饭。","wǒ men xiān qù chāo shì mǎi dōng xi zài huí jiā zuò fàn","我们 先去 超市 买东西 再 回家 做饭","우리 먼저 마트에서 장을 보고, 집에 가서 밥을 하자.","일상생활",2],
+["g334","跑步以前要先热身，再慢慢跑。","pǎo bù yǐ qián yào xiān rè shēn zài màn màn pǎo","跑步 以前 要 先 热身 再 慢慢 跑","달리기 전에는 먼저 준비운동을 하고 천천히 뛰어야 해.","취미·운동",2],
+["g335","我先拍几张照片，再发到朋友圈。","wǒ xiān pāi jǐ zhāng zhào piàn zài fā dào péng you quān","我先 拍 几 张 照片 再 发 到 朋友 圈","사진 몇 장 먼저 찍고 나서 모멘트에 올릴게.","SNS·인터넷 문화",2],
+["g336","你先别着急，等他来了再说。","nǐ xiān bié zháo jí děng tā lái le zài shuō","你 先 别 着急 等 他 来 了 再说","일단 서두르지 말고, 그 사람이 오면 그때 얘기하자.","친구·인간관계",3]
+];
+/* 신규 문장 메타: g[0]=primaryGrammarId */
+Object.assign(SENT_META,{
+ g037:{g:["ORD_BASIC","ORD_PLACE"],seg:"我:S 明天早上:T 在家:P 吃:V 早饭:O"},
+ g038:{g:["ORD_BASIC"],seg:"爸爸:S 每天晚上:T 看:V 新闻:O"},
+ g039:{g:["ORD_BASIC"],seg:"我:S 下午:T 给你:Y 打:V 电话:O"},
+ g040:{g:["ORD_BASIC"],seg:"我们:S 星期天:T 去:V 游泳:V"},
+ g041:{g:["ORD_BASIC"],seg:"我:S 晚上:T 上网:V 看:V 视频:O"},
+ g042:{g:["ORD_BASIC","ORD_PLACE"],seg:"妹妹:S 现在:T 在学校:P 上课:V"},
+ g043:{g:["ORD_BASIC","ORD_PLACE"],seg:"他:S 周末:T 常常:A 在公园:P 打:V 篮球:O"},
+ g044:{g:["ORD_BASIC"],seg:"我们:S 下周一:T 开始:V 做:V 新项目:O"},
+ g045:{g:["ORD_BASIC"],seg:"我们:S 明年夏天:T 去:V 上海:O 旅行:V"},
+ g046:{g:["ORD_BASIC","ORD_PLACE","ASP_LE"],seg:"我和朋友:S 上个月:T 在北京:P 见:V 了:K1 一面:Q"},
+ g047:{g:["ORD_PLACE","ORD_BASIC"],seg:"我们:S 在会议室:P 讨论:V 工作:O"},
+ g048:{g:["ORD_PLACE"],seg:"我:S 在厨房:P 做饭:V"},
+ g049:{g:["ORD_PLACE"],seg:"孩子们:S 在客厅:P 玩:V"},
+ g050:{g:["ORD_PLACE"],seg:"我们:S 在门口:P 等:V 你:O"},
+ g051:{g:["ORD_PLACE"],seg:"我:S 在机场:P 换:V 钱:O"},
+ g052:{g:["ORD_PLACE"],seg:"他:S 在电脑上:P 改:V 设计图:O"},
+ g053:{g:["ORD_PLACE","ORD_BASIC"],seg:"我:S 每天:T 在楼下的超市:P 买菜:V"},
+ g054:{g:["ORD_PLACE"],seg:"她:S 在咖啡馆:P 跟同事:Y 聊天:V"},
+ g055:{g:["ORD_PLACE"],seg:"很多人:S 在网上:P 分享:V 照片:O"},
+ g056:{g:["ORD_PLACE","NEG_BU"],seg:"我:S 不:N 在家里:P 练:V 瑜伽:O 我:S 在健身房:P 练:V"},
+ g057:{g:["NEG_BU"],seg:"我:S 平时:T 不:N 喝:V 奶茶:O"},
+ g058:{g:["NEG_BU"],seg:"这个:D 菜:S 不:N 辣:J"},
+ g059:{g:["NEG_BU"],seg:"我:S 不:N 认识:V 他:O"},
+ g060:{g:["NEG_BU"],seg:"我:S 不:N 喜欢:V 跑步:O"},
+ g061:{g:["NEG_BU"],seg:"今天:T 不太:N 冷:J"},
+ g062:{g:["NEG_BU"],seg:"我:S 周末:T 不:N 加班:V"},
+ g063:{g:["NEG_BU"],seg:"他:S 晚上:T 不:N 去:V 健身房:O"},
+ g064:{g:["NEG_BU","MOD_XIANG"],seg:"我:S 不:N 想:M 发:V 这张:D 照片:O"},
+ g065:{g:["NEG_BU"],seg:"她:S 不:N 是:V 我姐姐:O 是:V 我朋友:O"},
+ g066:{g:["NEG_BU","NEG_MEI"],seg:"我:S 不:N 吃:V 早饭:O 今天:T 也:A 没:N 吃:V"},
+ g067:{g:["NEG_MEI"],seg:"我:S 昨天:T 没:N 带:V 钥匙:O"},
+ g068:{g:["NEG_MEI"],seg:"家里:P 没:N 有:V 牛奶:O 了:Z2"},
+ g069:{g:["NEG_MEI"],seg:"他:S 今天:T 没:N 来:V"},
+ g070:{g:["NEG_MEI"],seg:"我:S 还:A 没:N 看:V 邮件:O"},
+ g071:{g:["NEG_MEI"],seg:"我:S 没:N 有:V 微信:O"},
+ g072:{g:["NEG_MEI"],seg:"这个问题:O 我们:S 还:A 没:N 解决:V"},
+ g073:{g:["NEG_MEI"],seg:"我:S 昨天晚上:T 没:N 睡:V 好:C"},
+ g074:{g:["NEG_MEI"],seg:"我们:S 很久:T 没:N 见面:V 了:Z2"},
+ g075:{g:["NEG_MEI"],seg:"我:S 没:N 订:V 到:C 酒店:O"},
+ g076:{g:["NEG_MEI","NEG_BU","MOD_XIANG"],seg:"我:S 上周:T 没:N 去:V 游泳:V 这周:T 不:N 想:M 去:V"},
+ g077:{g:["ASP_LE"],seg:"我:S 刚才:T 买:V 了:K1 两张:Q 票:O"},
+ g078:{g:["ASP_LE","MEA_GE"],seg:"我:S 吃:V 了:K1 一个:Q 面包:O"},
+ g079:{g:["ASP_LE"],seg:"妈妈:S 做:V 了:K1 很多:Q 菜:O"},
+ g080:{g:["ASP_LE"],seg:"他:S 给我:Y 打:V 了:K1 电话:O"},
+ g081:{g:["ASP_LE"],seg:"我:S 今天:T 跑:V 了:K1 五公里:Q"},
+ g082:{g:["ASP_LE"],seg:"我:S 已经:A 发:V 了:K1 邮件:O"},
+ g083:{g:["ASP_LE"],seg:"昨天:T 我:S 看:V 了:K1 一部:Q 中国电影:O"},
+ g084:{g:["ASP_LE"],seg:"她:S 在网上:P 买:V 了:K1 一双:Q 鞋:O"},
+ g085:{g:["ASP_LE"],seg:"我:S 上个月:T 学:V 了:K1 游泳:O"},
+ g086:{g:["ASP_LE","ASP_GUO","NEG_MEI"],seg:"我:S 昨天:T 去:V 了:K1 他家:O 以前:T 没:N 去:V 过:K2"},
+ g087:{g:["ASP_GUO"],seg:"我:S 以前:T 看:V 过:K2 这部:D 电影:O"},
+ g088:{g:["ASP_GUO"],seg:"我:S 吃:V 过:K2 北京烤鸭:O"},
+ g089:{g:["ASP_GUO","Q_MA"],seg:"你:S 去:V 过:K2 台湾:O 吗:Z1"},
+ g090:{g:["ASP_GUO"],seg:"我:S 见:V 过:K2 他的女朋友:O"},
+ g091:{g:["ASP_GUO"],seg:"我:S 用:V 过:K2 这个:D 软件:O"},
+ g092:{g:["ASP_GUO","NEG_MEI"],seg:"我:S 从来:A 没:N 喝:V 过:K2 咖啡:O"},
+ g093:{g:["ASP_GUO"],seg:"他:S 小时候:T 学:V 过:K2 钢琴:O"},
+ g094:{g:["ASP_GUO"],seg:"这个视频:O 我:S 看:V 过:K2 两次:Q"},
+ g095:{g:["ASP_GUO"],seg:"我们:S 以前:T 合作:V 过:K2 一次:Q"},
+ g096:{g:["ASP_GUO","ASP_LE"],seg:"我们:S 见:V 过:K2 面:O 可是:L 我:S 忘:V 了:K1 他的名字:O"},
+ g097:{g:["ASP_ZHENGZAI"],seg:"她:S 正在:K3 给朋友:Y 发:V 消息:O"},
+ g098:{g:["ASP_ZHENGZAI"],seg:"我:S 正在:K3 洗澡:V"},
+ g099:{g:["ASP_ZHENGZAI"],seg:"妈妈:S 在:K3 做饭:V 呢:Z2"},
+ g100:{g:["ASP_ZHENGZAI","Q_WH"],seg:"你:S 在:K3 干:V 什么:W"},
+ g101:{g:["ASP_ZHENGZAI"],seg:"他:S 在:K3 打:V 篮球:O"},
+ g102:{g:["ASP_ZHENGZAI"],seg:"我们:S 正在:K3 开会:V 等一下:T 再:A 说:V"},
+ g103:{g:["ASP_ZHENGZAI"],seg:"外面:P 正在:K3 下雨:V"},
+ g104:{g:["ASP_ZHENGZAI"],seg:"孩子们:S 正在:K3 公园里:P 踢:V 足球:O"},
+ g105:{g:["ASP_ZHENGZAI"],seg:"我们:S 正在:K3 排队:V 买:V 票:O"},
+ g106:{g:["ASP_ZHENGZAI","Q_WH"],seg:"我给你打电话的时候:T 你:S 在:K3 做:V 什么:W"},
+ g107:{g:["MOD_HUI"],seg:"我:S 会:M 做:V 简单的:U 动画:O"},
+ g108:{g:["MOD_HUI"],seg:"我:S 会:M 做饭:V"},
+ g109:{g:["MOD_HUI","Q_MA"],seg:"你:S 会:M 说:V 英语:O 吗:Z1"},
+ g110:{g:["MOD_HUI"],seg:"她:S 会:M 弹:V 吉他:O"},
+ g111:{g:["MOD_HUI","NEG_BU"],seg:"我:S 不:N 会:M 开车:V"},
+ g112:{g:["MOD_HUI"],seg:"他:S 会:M 用这个软件:B 做:V 特效:O"},
+ g113:{g:["MOD_HUI"],seg:"晚上:T 会:M 下雪:V"},
+ g114:{g:["MOD_HUI"],seg:"这个视频:S 会:M 很:A 火:J"},
+ g115:{g:["MOD_HUI"],seg:"你:S 放心:V 他:S 会:M 来:V 接:V 你:O 的:Z2"},
+ g116:{g:["MOD_HUI","MOD_NENG"],seg:"我:S 会:M 游泳:V 可是:L 今天:T 感冒:V 了:Z2 不:N 能:M 游:V"},
+ g117:{g:["MOD_NENG","NEG_BU"],seg:"我:S 今晚:T 不:N 能:M 去:V 健身房:O"},
+ g118:{g:["MOD_NENG","Q_MA"],seg:"你:S 能:M 帮:V 我:O 开门:V 吗:Z1"},
+ g119:{g:["MOD_NENG"],seg:"我:S 明天:T 能:M 早点:A 回家:V"},
+ g120:{g:["MOD_NENG","Q_MA"],seg:"你:S 明天:T 能:M 来:V 吗:Z1"},
+ g121:{g:["MOD_NENG","Q_MA"],seg:"这里:P 能:M 刷:V 卡:O 吗:Z1"},
+ g122:{g:["MOD_NENG"],seg:"这个文件:O 我:S 今天:T 不:N 能:M 发:V 给你:Y"},
+ g123:{g:["MOD_NENG"],seg:"我:S 一个人:B 能:M 吃:V 三碗:Q 饭:O"},
+ g124:{g:["MOD_NENG"],seg:"他的腿:S 受伤:V 了:Z2 不:N 能:M 踢球:V 了:Z2"},
+ g125:{g:["MOD_NENG"],seg:"我的手机:S 不:N 能:M 上网:V 了:Z2"},
+ g126:{g:["MOD_NENG","MOD_HUI"],seg:"我:S 会:M 开车:V 但是:L 喝:V 了:K1 酒:O 就:A 不:N 能:M 开:V"},
+ g127:{g:["MOD_KEYI","Q_MA"],seg:"这里:P 可以:M 坐:V 吗:Z1"},
+ g128:{g:["MOD_KEYI","Q_MA"],seg:"我:S 可以:M 进来:V 吗:Z1"},
+ g129:{g:["MOD_KEYI","Q_MA"],seg:"你:S 可以:M 等:V 我:O 一下:Q 吗:Z1"},
+ g130:{g:["MOD_KEYI"],seg:"你:S 可以:M 明天:T 再:A 交:V"},
+ g131:{g:["MOD_KEYI","NEG_BU"],seg:"这里:P 不:N 可以:M 停车:V"},
+ g132:{g:["MOD_KEYI"],seg:"我们:S 可以:M 用这个方法:B 试试:V"},
+ g133:{g:["MOD_KEYI","Q_MA"],seg:"我:S 可以:M 用:V 一下:Q 你的笔:O 吗:Z1"},
+ g134:{g:["MOD_KEYI"],seg:"周末:T 我们:S 可以:M 一起:A 去:V 爬山:V"},
+ g135:{g:["MOD_KEYI","Q_MA"],seg:"这张照片:O 可以:M 发:V 到群里:P 吗:Z1"},
+ g136:{g:["MOD_KEYI","MOD_HUI","MOD_NENG"],seg:"他:S 会:M 做饭:V 今天:T 也:A 能:M 来:V 你:S 可以:M 请:V 他:O 帮忙:V"},
+ g137:{g:["MOD_YINGGAI"],seg:"你:S 应该:M 早点:A 休息:V"},
+ g138:{g:["MOD_YINGGAI"],seg:"你:S 应该:M 多:A 喝:V 水:O"},
+ g139:{g:["MOD_YINGGAI"],seg:"我:S 应该:M 打扫:V 房间:O 了:Z2"},
+ g140:{g:["MOD_YINGGAI"],seg:"我们:S 应该:M 多:A 运动:V"},
+ g141:{g:["MOD_YINGGAI"],seg:"这个:O 应该:M 改:V 一下:Q"},
+ g142:{g:["MOD_YINGGAI"],seg:"你:S 应该:M 跟他:Y 道歉:V"},
+ g143:{g:["MOD_YINGGAI"],seg:"他:S 应该:M 已经:A 到家:V 了:Z2"},
+ g144:{g:["MOD_YINGGAI","NEG_BU"],seg:"你:S 不:N 应该:M 在网上:P 乱:A 说:V"},
+ g145:{g:["MOD_YINGGAI"],seg:"出国以前:T 应该:M 换:V 一点:Q 钱:O"},
+ g146:{g:["MOD_YINGGAI","MOD_KEYI"],seg:"你:S 可以:M 去:V 跑步:V 但是:L 应该:M 先:A 热身:V"},
+ g147:{g:["MOD_XIANG"],seg:"我:S 想:M 周末:T 去:V 爬山:V"},
+ g148:{g:["MOD_XIANG"],seg:"我:S 想:M 吃:V 火锅:O"},
+ g149:{g:["MOD_XIANG"],seg:"我:S 要:M 去:V 洗手间:O"},
+ g150:{g:["MOD_XIANG","Q_WH"],seg:"你:S 想:M 喝:V 什么:W"},
+ g151:{g:["MOD_XIANG"],seg:"我:S 想:M 请:V 一天:Q 假:O"},
+ g152:{g:["MOD_XIANG"],seg:"我:S 明天:T 要:M 去:V 出差:V"},
+ g153:{g:["MOD_XIANG"],seg:"我:S 想:M 买:V 一台:Q 新电脑:O"},
+ g154:{g:["MOD_XIANG"],seg:"我:S 想:M 在网上:P 开:V 一个:Q 小店:O"},
+ g155:{g:["MOD_XIANG"],seg:"我们:S 下个月:T 要:M 去:V 日本:O"},
+ g156:{g:["MOD_XIANG"],seg:"我:S 想:M 去:V 可是:L 那天:T 要:M 上班:V"},
+ g157:{g:["MEA_GE"],seg:"桌上:P 有:V 三个:Q 苹果:O"},
+ g158:{g:["MEA_GE"],seg:"我:S 要:V 两个:Q 包子:O"},
+ g159:{g:["MEA_GE"],seg:"我:S 有:V 一个:Q 好朋友:O"},
+ g160:{g:["MEA_GE"],seg:"我们队:S 有:V 十个:Q 人:O"},
+ g161:{g:["MEA_GE"],seg:"这个:D 房间:S 很:A 大:J"},
+ g162:{g:["MEA_GE","ASP_LE"],seg:"我:S 今天:T 做:V 了:K1 三个:Q 设计:O"},
+ g163:{g:["MEA_GE","Q_WH"],seg:"那个:D 人:S 是:V 谁:W"},
+ g164:{g:["MEA_GE"],seg:"他:S 每天:T 吃:V 两个:Q 鸡蛋:O"},
+ g165:{g:["MEA_GE"],seg:"这个:D 博主:S 有:V 很多:Q 粉丝:O"},
+ g166:{g:["MEA_GE"],seg:"我们三个人:S 一起:A 去:V 一个人:S 五十块:Q"},
+ g167:{g:["MEA_WEI"],seg:"这位:D 老师:S 很:A 有:V 耐心:O"},
+ g168:{g:["MEA_WEI","Q_WH"],seg:"请问:V 您:S 几位:W"},
+ g169:{g:["MEA_WEI"],seg:"那位:D 是:V 我的老师:O"},
+ g170:{g:["MEA_WEI"],seg:"这位:D 是:V 我们的新同事:O"},
+ g171:{g:["MEA_WEI","ASP_ZHENGZAI"],seg:"那位:D 先生:S 在:K3 等:V 你:O"},
+ g172:{g:["MEA_WEI"],seg:"今天:T 有:V 两位:Q 客人:O 来:V 公司:O"},
+ g173:{g:["MEA_WEI"],seg:"那位:D 医生:S 说:V 我没事:O"},
+ g174:{g:["MEA_WEI"],seg:"这位:D 教练:S 教:V 得很好:E"},
+ g175:{g:["MEA_WEI"],seg:"这位:D 主播:S 每天晚上:T 直播:V"},
+ g176:{g:["MEA_WEI","MEA_GE"],seg:"我们:S 一共:A 五个人:Q 两位:Q 老师:O 三个:Q 学生:O"},
+ g177:{g:["MEA_TIAO"],seg:"我:S 收到:V 了:K1 一条:Q 消息:O"},
+ g178:{g:["MEA_TIAO"],seg:"我:S 买:V 了:K1 一条:Q 裙子:O"},
+ g179:{g:["MEA_TIAO"],seg:"这条:D 路:S 很:A 长:J"},
+ g180:{g:["MEA_TIAO"],seg:"他:S 送:V 我:O 一条:Q 围巾:O"},
+ g181:{g:["MEA_TIAO"],seg:"我:S 钓:V 了:K1 两条:Q 鱼:O"},
+ g182:{g:["MEA_TIAO"],seg:"家门口:P 有:V 一条:Q 小河:O"},
+ g183:{g:["MEA_TIAO"],seg:"这条:D 跑步路线:S 很:A 漂亮:J"},
+ g184:{g:["MEA_TIAO"],seg:"老板:S 发:V 了:K1 一条:Q 通知:O"},
+ g185:{g:["MEA_TIAO"],seg:"这条街上:P 有:V 很多:Q 小吃店:O"},
+ g186:{g:["MEA_TIAO"],seg:"我:S 送:V 了:K1 朋友:O 一条:Q 项链:O 和:L 一件:Q 毛衣:O"},
+ g187:{g:["MEA_BEN"],seg:"书店里:P 有:V 两本:Q 中文书:O"},
+ g188:{g:["MEA_BEN"],seg:"我:S 有:V 三本:Q 词典:O"},
+ g189:{g:["MEA_BEN"],seg:"这本:D 书:S 是:V 我朋友的:O"},
+ g190:{g:["MEA_BEN"],seg:"请:V 给:V 我:O 一本:Q 笔记本:O"},
+ g191:{g:["MEA_BEN"],seg:"我:S 在机场:P 买:V 了:K1 一本:Q 杂志:O"},
+ g192:{g:["MEA_BEN"],seg:"我:S 这个月:T 看:V 了:K1 两本:Q 小说:O"},
+ g193:{g:["MEA_BEN"],seg:"他:S 每个月:T 读:V 一本:Q 历史书:O"},
+ g194:{g:["MEA_BEN"],seg:"这本:D 说明书:S 写:V 得不清楚:E"},
+ g195:{g:["MEA_BEN"],seg:"这本:D 书:S 在网上:P 很:A 火:J"},
+ g196:{g:["MEA_BEN"],seg:"我:S 送:V 给他:Y 一本:Q 书:O 和:L 一张:Q 明信片:O"},
+ g197:{g:["MEA_BEI"],seg:"请:V 给:V 我:O 一杯:Q 热水:O"},
+ g198:{g:["MEA_BEI"],seg:"我:S 每天:T 喝:V 八杯:Q 水:O"},
+ g199:{g:["MEA_BEI"],seg:"我:S 请:V 你:O 喝:V 一杯:Q 咖啡:O"},
+ g200:{g:["MEA_BEI"],seg:"我:S 要:V 一杯:Q 冰可乐:O"},
+ g201:{g:["MEA_BEI"],seg:"运动以后:T 喝:V 一杯:Q 水:O"},
+ g202:{g:["MEA_BEI","ASP_LE"],seg:"开会前:T 他:S 喝:V 了:K1 三杯:Q 咖啡:O"},
+ g203:{g:["MEA_BEI","DEG_YOUDIAN"],seg:"这杯:D 茶:S 有点:A 烫:J"},
+ g204:{g:["MEA_BEI"],seg:"比赛以后:T 我们:S 一起:A 喝:V 了:K1 一杯:Q 啤酒:O"},
+ g205:{g:["MEA_BEI"],seg:"这家店的奶茶:S 一杯:Q 要:V 三十块:Q"},
+ g206:{g:["MEA_BEI","ASP_LE"],seg:"我:S 喝:V 了:K1 两杯:Q 酒:O 还:A 喝:V 了:K1 一瓶:Q 水:O"},
+ g207:{g:["Q_MA"],seg:"你:S 今天:T 有:V 空:O 吗:Z1"},
+ g208:{g:["Q_MA"],seg:"你:S 饿:J 吗:Z1"},
+ g209:{g:["Q_MA"],seg:"这:S 是:V 你的手机:O 吗:Z1"},
+ g210:{g:["Q_MA"],seg:"你:S 明天:T 上班:V 吗:Z1"},
+ g211:{g:["Q_MA"],seg:"这:S 是:V 去机场的车:O 吗:Z1"},
+ g212:{g:["Q_MA","ASP_LE"],seg:"报告:O 写:V 完:C 了:K1 吗:Z1"},
+ g213:{g:["Q_MA"],seg:"你:S 昨天晚上:T 睡:V 得好:E 吗:Z1"},
+ g214:{g:["Q_MA","MOD_XIANG"],seg:"你:S 周末:T 想:M 去:V 打:V 羽毛球:O 吗:Z1"},
+ g215:{g:["Q_MA","ASP_GUO"],seg:"你:S 看:V 过:K2 他的直播:O 吗:Z1"},
+ g216:{g:["Q_MA","Q_WH"],seg:"你:S 喝:V 什么:W 咖啡:O 吗:Z1"},
+ g217:{g:["Q_NE"],seg:"我:S 喜欢:V 打游戏:O 你:S 呢:Z1"},
+ g218:{g:["Q_NE"],seg:"我的钥匙:S 呢:Z1"},
+ g219:{g:["Q_NE"],seg:"我:S 吃:V 面条:O 你:S 呢:Z1"},
+ g220:{g:["Q_NE"],seg:"我:S 是:V 学生:O 你:S 呢:Z1"},
+ g221:{g:["Q_NE"],seg:"我:S 明天:T 休息:V 你:S 呢:Z1"},
+ g222:{g:["Q_NE","Q_MA"],seg:"妈妈:S 呢:Z1 她:S 出去:V 了:K1 吗:Z1"},
+ g223:{g:["Q_NE"],seg:"我:S 周六:T 去:V 游泳:V 周日:T 呢:Z1"},
+ g224:{g:["Q_NE","Q_ZENME"],seg:"我的新视频:S 呢:Z1 怎么:W 没:N 有:V 了:Z2"},
+ g225:{g:["Q_NE","Q_MA"],seg:"我们的护照:S 呢:Z1 在:V 你包里:P 吗:Z1"},
+ g226:{g:["Q_NE","ASP_ZHENGZAI"],seg:"他:S 在:K3 睡觉:V 呢:Z2 你:S 呢:Z1"},
+ g227:{g:["Q_ZENME"],seg:"这个:D 软件:S 怎么:W 用:V"},
+ g228:{g:["Q_ZENME"],seg:"这个:D 菜:S 怎么:W 做:V"},
+ g229:{g:["Q_ZENME"],seg:"你的名字:S 怎么:W 写:V"},
+ g230:{g:["Q_ZENME"],seg:"去火车站:O 怎么:W 走:V"},
+ g231:{g:["Q_ZENME"],seg:"你:S 怎么:W 知道:V 的:Z2"},
+ g232:{g:["Q_ZENME"],seg:"这个问题:O 我们:S 怎么:W 解决:V"},
+ g233:{g:["Q_ZENME"],seg:"这个:S 用中文:B 怎么:W 说:V"},
+ g234:{g:["Q_ZENME"],seg:"这个:D 动作:S 怎么:W 做:V 才:A 对:J"},
+ g235:{g:["Q_ZENME"],seg:"这个:D 表情包:S 怎么:W 下载:V"},
+ g236:{g:["Q_ZENME","NEG_MEI"],seg:"你:S 怎么:W 还:A 没:N 睡:V 明天:T 不:N 是:V 要:M 早起:V 吗:Z1"},
+ g237:{g:["Q_WEISHENME","NEG_BU"],seg:"你:S 为什么:W 不:N 来:V"},
+ g238:{g:["Q_WEISHENME"],seg:"你:S 为什么:W 哭:V"},
+ g239:{g:["Q_WEISHENME"],seg:"他:S 为什么:W 不:N 吃饭:V"},
+ g240:{g:["Q_WEISHENME"],seg:"你:S 为什么:W 喜欢:V 攀岩:O"},
+ g241:{g:["Q_WEISHENME"],seg:"飞机:S 为什么:W 还:A 不:N 起飞:V"},
+ g242:{g:["Q_WEISHENME","NEG_MEI"],seg:"你:S 为什么:W 没:N 参加:V 会议:O"},
+ g243:{g:["Q_WEISHENME"],seg:"今天:T 为什么:W 这么:A 热:J"},
+ g244:{g:["Q_WEISHENME"],seg:"他:S 为什么:W 每天:T 都:A 去:V 健身房:O"},
+ g245:{g:["Q_WEISHENME"],seg:"这个视频:S 为什么:W 这么:A 火:J"},
+ g246:{g:["Q_WEISHENME","CON_CAUSE"],seg:"为什么:W 迟到:V 了:K1 因为:L 路上:P 堵车:V"},
+ g247:{g:["Q_WH"],seg:"你:S 想:M 吃:V 哪种面:W"},
+ g248:{g:["Q_WH"],seg:"现在:T 几点:W"},
+ g249:{g:["Q_WH"],seg:"去长城的票:S 多少钱:W"},
+ g250:{g:["Q_WH"],seg:"你家:S 有:V 几口人:W"},
+ g251:{g:["Q_WH"],seg:"会议:S 在哪里:W 开:V"},
+ g252:{g:["Q_WH"],seg:"你们公司:S 有:V 多少员工:W"},
+ g253:{g:["Q_WH"],seg:"你:S 觉得:V 这件衣服:O 怎么样:W"},
+ g254:{g:["Q_WH"],seg:"你:S 一个星期:T 运动:V 几次:W"},
+ g255:{g:["Q_WH"],seg:"你:S 在哪个平台:W 看:V 直播:O"},
+ g256:{g:["Q_WH"],seg:"你们班:S 有:V 多少个学生:W 有:V 几个:W 是:V 中国人:O"},
+ g257:{g:["DEG_TAI"],seg:"这个:D 房间:S 太:A 冷:J 了:Z2"},
+ g258:{g:["DEG_TAI"],seg:"这个:D 蛋糕:S 太:A 甜:J 了:Z2"},
+ g259:{g:["DEG_TAI"],seg:"你:S 太:A 好:J 了:Z2"},
+ g260:{g:["DEG_TAI"],seg:"今天的比赛:S 太:A 精彩:J 了:Z2"},
+ g261:{g:["DEG_TAI"],seg:"这只:D 猫:S 太:A 可爱:J 了:Z2"},
+ g262:{g:["DEG_TAI"],seg:"这个月的工作:S 太:A 多:J 了:Z2"},
+ g263:{g:["DEG_TAI","DEG_YOUDIAN"],seg:"这双:D 鞋:S 太:A 贵:J 了:Z2 便宜:J 一点:Q 吧:Z2"},
+ g264:{g:["DEG_TAI"],seg:"我:S 昨天:T 跑:V 得太快了:E 现在:T 腿:S 很:A 疼:J"},
+ g265:{g:["DEG_TAI"],seg:"这里的风景:S 太:A 美:J 了:Z2"},
+ g266:{g:["DEG_TAI","NEG_BU"],seg:"他:S 不太:N 喜欢:V 说话:O 但是:L 人:S 太:A 好:J 了:Z2"},
+ g267:{g:["DEG_YOUDIAN"],seg:"今天:T 有点:A 忙:J"},
+ g268:{g:["DEG_YOUDIAN"],seg:"我:S 有点:A 饿:J"},
+ g269:{g:["DEG_YOUDIAN"],seg:"这件:D 衣服:S 有点:A 大:J"},
+ g270:{g:["DEG_YOUDIAN"],seg:"他:S 今天:T 有点:A 不:N 高兴:J"},
+ g271:{g:["DEG_YOUDIAN"],seg:"这家:D 酒店:S 有点:A 远:J"},
+ g272:{g:["DEG_YOUDIAN"],seg:"这个:D 设计:S 有点:A 复杂:J"},
+ g273:{g:["DEG_YOUDIAN"],seg:"外面:P 有点:A 冷:J 你:S 多:A 穿:V 点:Q 衣服:O"},
+ g274:{g:["DEG_YOUDIAN"],seg:"这个视频的声音:S 有点:A 小:J"},
+ g275:{g:["DEG_YOUDIAN"],seg:"爬:V 了:K1 两个小时:Q 我:S 有点:A 累:J 了:Z2"},
+ g276:{g:["DEG_YOUDIAN","DEG_TAI","MOD_NENG"],seg:"这个:S 有点:A 贵:J 能:M 便宜:J 一点:Q 吗:Z1"},
+ g277:{g:["CMP_BI"],seg:"今天:S 比:G 昨天:H 暖和:J"},
+ g278:{g:["CMP_BI"],seg:"我:S 比:G 我妹妹:H 高:J"},
+ g279:{g:["CMP_BI"],seg:"他:S 比:G 我:H 大:J 两岁:Q"},
+ g280:{g:["CMP_BI"],seg:"跑步:S 比:G 游泳:H 累:J"},
+ g281:{g:["CMP_BI"],seg:"坐地铁:S 比:G 打车:H 快:J"},
+ g282:{g:["CMP_BI"],seg:"这个版本:S 比:G 上个版本:H 好:J 多了:E"},
+ g283:{g:["CMP_BI"],seg:"这家店的菜:S 比:G 那家:H 便宜:J 一点:Q"},
+ g284:{g:["CMP_BI"],seg:"他:S 打球:V 比:G 我:H 打:V 得好:E"},
+ g285:{g:["CMP_BI"],seg:"今天的粉丝:S 比:G 昨天:H 多:J 了:K1 一百个:Q"},
+ g286:{g:["CMP_BI","MOD_HUI"],seg:"他:S 比:G 我:H 更:A 喜欢:V 运动:O 可是:L 我:S 比:G 他:H 更:A 会:M 做饭:V"},
+ g287:{g:["CMP_YIYANG"],seg:"这杯茶:S 跟:G 那杯:H 一样:G 甜:J"},
+ g288:{g:["CMP_YIYANG"],seg:"我:S 跟:G 你:H 一样:G 高:J"},
+ g289:{g:["CMP_YIYANG"],seg:"我的想法:S 跟:G 你:H 一样:G"},
+ g290:{g:["CMP_YIYANG"],seg:"这个颜色:S 跟:G 那个:H 一样:G"},
+ g291:{g:["CMP_YIYANG"],seg:"她的头像:S 跟:G 我的:H 一样:G"},
+ g292:{g:["CMP_YIYANG"],seg:"新电脑:S 跟:G 旧电脑:H 一样:G 慢:J"},
+ g293:{g:["CMP_YIYANG"],seg:"他做的菜:S 跟:G 饭店的:H 一样:G 好吃:J"},
+ g294:{g:["CMP_YIYANG"],seg:"我:S 跑:V 得:E 跟:G 他:H 一样:G 快:J"},
+ g295:{g:["CMP_YIYANG"],seg:"这里的天气:S 跟:G 首尔:H 不:N 一样:G"},
+ g296:{g:["CMP_YIYANG","CON_CONTRAST"],seg:"我们俩:S 爱好:S 不:N 一样:G 但是:L 性格:S 一样:G"},
+ g297:{g:["CMP_MEIYOU"],seg:"今天:S 没有:G 昨天:H 那么:G 冷:J"},
+ g298:{g:["CMP_MEIYOU"],seg:"我:S 没有:G 我哥哥:H 高:J"},
+ g299:{g:["CMP_MEIYOU"],seg:"他:S 没有:G 你:H 那么:G 忙:J"},
+ g300:{g:["CMP_MEIYOU"],seg:"游泳:S 没有:G 跑步:H 那么:G 累:J"},
+ g301:{g:["CMP_MEIYOU"],seg:"这里:S 没有:G 北京:H 那么:G 热:J"},
+ g302:{g:["CMP_MEIYOU"],seg:"这个软件:S 没有:G 那个:H 好用:J"},
+ g303:{g:["CMP_MEIYOU"],seg:"这家的咖啡:S 没有:G 那家的:H 好喝:J"},
+ g304:{g:["CMP_MEIYOU"],seg:"我:S 打球:V 没有:G 他:H 打:V 得好:E"},
+ g305:{g:["CMP_MEIYOU"],seg:"这个视频:S 没有:G 上一个:H 那么:G 火:J"},
+ g306:{g:["CMP_MEIYOU","CMP_BI"],seg:"他:S 比:G 我:H 忙:J 我:S 没有:G 他:H 那么:G 忙:J"},
+ g307:{g:["CON_CAUSE","NEG_MEI"],seg:"因为:L 下雨:V 所以:L 我:S 没:N 出门:V"},
+ g308:{g:["CON_CAUSE"],seg:"因为:L 太:A 累:J 了:Z2 所以:L 我:S 早:A 睡:V 了:K1"},
+ g309:{g:["CON_CAUSE"],seg:"因为:L 他:S 生病:V 了:K1 所以:L 没:N 来:V"},
+ g310:{g:["CON_CAUSE"],seg:"因为:L 工作:S 很:A 多:J 所以:L 我:S 要:M 加班:V"},
+ g311:{g:["CON_CAUSE"],seg:"因为:L 飞机:S 晚点:V 了:K1 所以:L 我们:S 到:V 得很晚:E"},
+ g312:{g:["CON_CAUSE"],seg:"因为:L 电脑:S 坏:V 了:K1 所以:L 文件:O 没:N 发:V 出去:C"},
+ g313:{g:["CON_CAUSE"],seg:"我:S 今天:T 不:N 想:M 出去:V 因为:L 外面:P 太:A 热:J 了:Z2"},
+ g314:{g:["CON_CAUSE"],seg:"因为:L 每天:T 运动:V 所以:L 他:S 身体:S 很:A 好:J"},
+ g315:{g:["CON_CAUSE"],seg:"因为:L 这个视频:S 很:A 有意思:J 所以:L 我:S 转发:V 了:K1"},
+ g316:{g:["CON_CAUSE","NEG_MEI"],seg:"我:S 没:N 去:V 聚会:O 不:N 是:V 因为:L 忙:J 是:V 因为:L 不:N 舒服:J"},
+ g317:{g:["CON_CONTRAST"],seg:"虽然:L 很:A 累:J 但是:L 我:S 很:A 开心:J"},
+ g318:{g:["CON_CONTRAST"],seg:"虽然:L 很:A 贵:J 但是:L 很:A 好吃:J"},
+ g319:{g:["CON_CONTRAST"],seg:"虽然:L 下雨:V 了:K1 但是:L 不:N 冷:J"},
+ g320:{g:["CON_CONTRAST"],seg:"虽然:L 我:S 很:A 喜欢:V 游泳:O 但是:L 游:V 得不好:E"},
+ g321:{g:["CON_CONTRAST"],seg:"这个地方:S 虽然:L 很:A 远:J 但是:L 很:A 漂亮:J"},
+ g322:{g:["CON_CONTRAST"],seg:"虽然:L 时间:S 很:A 紧:J 但是:L 我们:S 做:V 完:C 了:K1"},
+ g323:{g:["CON_CONTRAST"],seg:"他:S 虽然:L 年纪:S 小:J 但是:L 很:A 懂事:J"},
+ g324:{g:["CON_CONTRAST"],seg:"虽然:L 比赛:S 输:V 了:K1 但是:L 大家:S 都:A 很:A 努力:J"},
+ g325:{g:["CON_CONTRAST","MEA_TIAO"],seg:"这条:D 视频:S 虽然:L 很:A 短:J 但是:L 很:A 有意思:J"},
+ g326:{g:["CON_CONTRAST","NEG_BU"],seg:"我们:S 虽然:L 不:N 常:A 见面:V 但是:L 关系:S 一直:A 很:A 好:J"},
+ g327:{g:["CON_SEQUENCE"],seg:"我们:S 先:L 吃饭:V 再:L 去:V 看:V 电影:O"},
+ g328:{g:["CON_SEQUENCE"],seg:"我:S 先:L 洗手:V 再:L 吃饭:V"},
+ g329:{g:["CON_SEQUENCE"],seg:"你:S 先:L 休息:V 再:L 做:V 作业:O 吧:Z2"},
+ g330:{g:["CON_SEQUENCE"],seg:"我:S 先:L 看:V 邮件:O 再:L 开会:V"},
+ g331:{g:["CON_SEQUENCE"],seg:"我们:S 先:L 去:V 酒店:O 再:L 去:V 吃饭:V"},
+ g332:{g:["CON_SEQUENCE"],seg:"你:S 先:L 发:V 文件:O 给我:Y 我:S 再:L 看看:V"},
+ g333:{g:["CON_SEQUENCE"],seg:"我们:S 先:L 去:V 超市:O 买:V 东西:O 再:L 回家:V 做饭:V"},
+ g334:{g:["CON_SEQUENCE"],seg:"跑步以前:T 要:M 先:L 热身:V 再:L 慢慢:A 跑:V"},
+ g335:{g:["CON_SEQUENCE"],seg:"我:S 先:L 拍:V 几张:Q 照片:O 再:L 发:V 到朋友圈:P"},
+ g336:{g:["CON_SEQUENCE"],seg:"你:S 先:L 别:N 着急:J 等:V 他:S 来:V 了:K1 再:L 说:V"}
+});
+
 const POS={
  '了':'조사','吗':'조사','吧':'조사','过':'조사','的':'조사','啊':'조사','呢':'조사','着':'조사',
  '想':'조동사','要':'조동사','会':'조동사','可以':'조동사','可能':'조동사','能':'조동사','想要':'조동사',
@@ -335,7 +1277,7 @@ function load(){
   ['reviews','accepted','weak','daily','resolved'].forEach(k=>s[k]=s[k]||{});
   s.builtinSeen=s.builtinSeen||[];
   s.dataVersion=s.dataVersion||1;
-  for(const b of BUILTIN){
+  for(const b of [...BUILTIN,...BUILTIN_V120,...BUILTIN_V130]){
     if(s.builtinSeen.includes(b[0]))continue;
     s.sentences.push({id:b[0],zh:b[1],py:b[2],words:b[3].split(' '),ko:b[4],cat:b[5],lv:b[6],fav:false,active:true,src:'builtin',created:Date.now()});
     s.builtinSeen.push(b[0]);
@@ -343,6 +1285,8 @@ function load(){
   return s;
 }
 let saveT=null;
+function flushSave(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+addEventListener('pagehide',flushSave);addEventListener('beforeunload',flushSave);
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('저장 실패: 브라우저 저장 공간을 확인하세요')}},150)}
 
 /* =========================================================
@@ -388,6 +1332,37 @@ function matchAns(v,cands){
   }
   return null;
 }
+/* ---------- v1.2.0 문장 메타 (UP_002) : 저장 데이터와 분리, 문장 ID로 연결 ---------- */
+const metaCache=new Map();
+function metaOf(s){
+  const ck=s?s.id+'|'+s.zh+'|'+s.cat:'';if(metaCache.has(ck))return metaCache.get(ck);
+  const r=metaOf_(s);metaCache.set(ck,r);return r;
+}
+function metaOf_(s){
+  const base={grammarTags:[],points:[],situationTags:s&&s.cat?[s.cat]:[],patternTags:[],contrastTags:[],segments:null,patternGroupId:''};
+  const m=s&&SENT_META[s.id];if(!m)return base;
+  const segs=m.seg.split(' ').map(x=>{const i=x.lastIndexOf(':');return {text:x.slice(0,i),role:x.slice(i+1)}});
+  if(segs.map(x=>x.text).join('')!==hanChars(s.zh).join(''))return base; // 원문이 바뀐 문장은 추측 설명 없이 기본값
+  let pos=0;segs.forEach(x=>{x.start=pos;pos+=[...x.text].length;x.end=pos});
+  const pts=m.g.filter(g=>GRAMMAR[g]);
+  const uniq=a=>[...new Set(a.filter(Boolean))];
+  return {...base,points:pts,grammarTags:uniq(pts.map(g=>GRAMMAR[g].topic)),patternTags:uniq(pts.map(g=>GRAMMAR[g].pattern)),contrastTags:uniq(pts.map(g=>GRAMMAR[g].contrastTag)),segments:segs,patternGroupId:pts.length?'PG_'+pts[0]:''};
+}
+/* 정답 확정 후 문장 구조·문법 해설 (UP_003). 데이터가 없으면 빈 문자열 → 기존 화면 그대로 */
+function explainHTML(s){
+  const m=metaOf(s);if(!m.segments&&!m.points.length)return '';
+  const open=S.settings.gxOpen!==false;
+  const exl=arr=>`<ul class="gx-ex">${arr.map(e=>`<li><span class="zh">${esc(e[0])}</span> <span class="py">${esc(e[1])}</span> <span class="muted">${esc(e[2])}</span></li>`).join('')}</ul>`;
+  return `<div class="gx ${open?'':'closed'}"><div class="gx-head"><b>문장 구조 · 문법</b><span class="sp"></span><button class="btn sm ghost" data-gx>${open?'접기 ▲':'펼치기 ▼'}</button></div><div class="gx-body">
+   ${m.segments?`<div class="segs" aria-label="문장 구조">${m.segments.map(x=>{const r=SEG_ROLES[x.role]||['',''];return `<span class="seg g-${r[1]}"><span class="t zh">${esc(x.text)}</span><span class="l">${esc(r[0])}</span></span>`}).join('<span class="segsep">|</span>')}</div>`:''}
+   ${m.points.slice(0,2).map(p=>{const g=GRAMMAR[p];const t=GRAMMAR_TOPICS.find(x=>x.id===g.topic);return `<div class="gp"><div><span class="tag blue">${esc(t?t.name:'')}</span> <b>${esc(g.name)}</b></div><div class="gp-s">${esc(g.summary)}</div>
+    <details><summary>더 보기</summary><div class="gp-d"><div><b>용법</b> ${esc(g.detail)}</div>${g.cautions&&g.cautions.length?`<div><b>주의점</b><ul>${g.cautions.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>`:''}${g.contrast?`<div><b>대조 예문</b>${exl(g.contrast)}</div>`:''}${g.examples?`<div><b>예문</b>${exl(g.examples)}</div>`:''}</div></details></div>`}).join('')}
+  </div></div>`;
+}
+function bindGx(){$$('[data-gx]').forEach(b=>b.onclick=()=>{const box=b.closest('.gx');const c=box.classList.toggle('closed');S.settings.gxOpen=!c;save();b.textContent=c?'펼치기 ▼':'접기 ▲';const a=$('#ans');if(a)a.focus()})}
+
+/* 이미지: 단일 HTML 빌드에서는 IMGDATA에 내장, 개발본에서는 images/ 폴더 */
+const imgSrc=p=>(window.IMGDATA&&IMGDATA[p])||esc(p);
 const accKeyOf=v=>HAN.test(v)?v.trim():'py:'+normPy(v);
 const isPyInput=v=>!HAN.test(v);
 
@@ -568,7 +1543,7 @@ function go(v,arg){
   if(view==='session'&&v!=='session')speechSynthesis&&speechSynthesis.cancel();
   view=v;$$('.nav').forEach(n=>n.classList.toggle('on',n.dataset.v===v));
   window.scrollTo(0,0);
-  ({home:vHome,setup:vSetup,library:vLibrary,favs:vFavs,wrong:vWrong,stats:vStats,settings:vSettings,changelog:vChangelog,session:vSession,summary:vSummary})[v](arg);
+  ({home:vHome,copySetup:vCopySetup,setup:vSetup,library:vLibrary,favs:vFavs,wrong:vWrong,stats:vStats,settings:vSettings,changelog:vChangelog,session:vSession,summary:vSummary})[v](arg);
 }
 $$('.nav').forEach(n=>n.onclick=()=>{if(view==='session'&&sess&&sess.i<sess.q.length&&!confirm('학습을 중단할까요? 지금까지 푼 문제는 기록돼요.'))return;go(n.dataset.v)});
 function updateBadges(){
@@ -645,7 +1620,7 @@ function vHome(){
   $('#hWrong').onclick=()=>startSession({qids:wg.map(g=>g.qid)});
   $('#hFav').onclick=()=>go('favs');
   $('#hFavGo').onclick=()=>startFavSession(['copy','blank','dictation']);
-  $$('.mode[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MODES[m].off)return toast('메신저 대화는 AI 연결이 필요해서 4차 단계로 남겨 두었어요');startSession({modes:[m]})});
+  $$('.mode[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(MODES[m].off)return toast('메신저 대화는 AI 연결이 필요해서 4차 단계로 남겨 두었어요');if(m==='copy'||m==='blank'||m==='dictation'){const c=copyCfg();c.modes=[m];S.settings.copyTheme=c;save();return go('copySetup')}startSession({modes:[m]})});
 }
 
 /* =========================================================
@@ -667,9 +1642,10 @@ function vSetup(){
     <label class="f">복습 문장 비율 (%)<input type="number" id="sRev" min="0" max="100" step="10" value="${st.reviewRatio}"></label>
    </div>
    <div class="row" style="margin-top:14px"><label class="row" style="gap:6px"><input type="checkbox" id="sFav"> 즐겨찾기 문장만</label><label class="row" style="gap:6px"><input type="checkbox" id="sDue"> 복습 예정 문장만</label></div>
-   <p class="note" style="margin:14px 0 0">변형·완성·상황 문제는 준비된 문제 세트에서 출제돼요. 따라 쓰기·빈칸·받아쓰기는 라이브러리의 ‘학습 대상’ 문장에서 출제돼요.</p>
+   <p class="note" style="margin:14px 0 0">문법 주제나 상황별로 집중하려면 <a href="#" id="toCopyTheme">테마 학습 (따라 쓰기·빈칸·받아쓰기) →</a><br>변형·완성·상황 문제는 준비된 문제 세트에서 출제돼요. 따라 쓰기·빈칸·받아쓰기는 라이브러리의 ‘학습 대상’ 문장에서 출제돼요.</p>
   </div>
   <div class="row sec"><span class="sp"></span><button class="btn pri" id="sGo" style="padding:11px 26px;font-size:16px">시작하기 ▶</button></div>`;
+  $('#toCopyTheme').onclick=e=>{e.preventDefault();go('copySetup')};
   $$('#mSel input').forEach(i=>i.onchange=()=>{i.checked?setupSel.add(i.value):setupSel.delete(i.value);i.closest('.chk').classList.toggle('on',i.checked)});
   $('#sGo').onclick=()=>{
     if(!setupSel.size)return toast('모드를 하나 이상 고르세요');
@@ -697,7 +1673,7 @@ function renderQ(){
   qs={Q,start:null,hints:[],done:false,composing:false,pyShown:S.settings.pyHint,koShown:S.settings.koHint,charHints:new Set()};
   const m=MODES[Q.mode];
   $('#main').innerHTML=`
-   <div class="qtop"><span class="tag blue">${m.n} ${m.name}</span>${qFavTop(Q)}<div class="prog"><i style="width:${sess.i/sess.q.length*100}%"></i></div><span class="muted" style="font-size:13px">${sess.i+1} / ${sess.q.length}</span><button class="btn sm ghost" id="qEnd">종료 <kbd>Esc</kbd></button></div>
+   <div class="qtop"><span class="tag blue">${m.n} ${m.name}</span>${themeLabel()}${qFavTop(Q)}<div class="prog"><i style="width:${sess.i/sess.q.length*100}%"></i></div><span class="muted" style="font-size:13px">${sess.i+1} / ${sess.q.length}</span><button class="btn sm ghost" id="qEnd">종료 <kbd>Esc</kbd></button></div>
    <div class="qcard" id="qcard"></div>
    <div class="keys"><kbd>Enter</kbd> 제출·다음 &nbsp; <kbd>Alt</kbd>+<kbd>1</kbd> 병음 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>2</kbd> 뜻 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>R</kbd> 음성 재생 &nbsp; IME 조합 중 Enter는 제출되지 않아요</div>`;
   $('#qEnd').onclick=endSession;bindFav($('.qtop'));
@@ -748,7 +1724,7 @@ function lock(ok){qs.done=true;const el=$('#ans');if(el){el.readOnly=true;el.cla
 function nextQ(){speechSynthesis&&speechSynthesis.cancel();sess.i++;renderQ()}
 function retryQ(){renderQ()}
 function navBtns(retry){return `<div class="row" style="margin-top:14px">${retry?'<button class="btn" id="fbRetry">다시 입력</button>':''}<span class="sp"></span><button class="btn pri" id="fbNext">다음 <kbd style="background:transparent;color:#fff;border-color:#ffffff66">Enter</kbd></button></div>`}
-function bindNav(){bindFav($('#fb')||document);const n=$('#fbNext');if(n)n.onclick=nextQ;const r=$('#fbRetry');if(r)r.onclick=retryQ;$$('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
+function bindNav(){bindFav($('#fb')||document);bindGx();const n=$('#fbNext');if(n)n.onclick=nextQ;const r=$('#fbRetry');if(r)r.onclick=retryQ;$$('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
 function sayBtn(t){return `<button class="btn sm" data-say="${esc(t)}">🔊 듣기</button>`}
 
 function diffHan(s,v){
@@ -818,7 +1794,7 @@ function rCopy(Q){
     const cpm=han&&ms>500?Math.round(chars/(ms/60000)):null;
     feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'다시 확인해 보세요'}</div>
       ${ok?'':`<div style="margin-bottom:8px">${d.html}</div><div class="muted" style="font-size:12.5px;margin-bottom:8px">입력: <span class="zh">${esc(v)}</span></div>`}
-      ${sentenceInfo(s)}
+      ${sentenceInfo(s)}${explainHTML(s)}
       <div class="meta"><span>⏱ ${(ms/1000).toFixed(1)}초</span>${cpm?`<span>⌨ ${cpm} CPM</span>`:''}<span>방식: ${han?'한자':'영문 병음'}</span>${qs.hints.length?`<span class="tag warn">힌트 ${qs.hints.length}</span>`:''}${slow?'<span class="tag warn">입력 지연</span>':''}${err&&err!=='hint'?`<span class="tag ng">${ERR[err]}</span>`:''}</div>
       <div class="row" style="margin-top:10px">${sayBtn(s.zh)}${favBtn(s.zh,'이 문장 즐겨찾기',{from:'따라 쓰기'})}</div>${navBtns(!ok)}`);
     bindNav();
@@ -861,7 +1837,7 @@ function rDict(Q){
     $$('#tgt .c').forEach((el,i)=>el.classList.add(ok||!d.bad.has(i)?'done':'bad'));
     feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'원문과 비교해 보세요'}</div>
      ${ok?'':`<div style="margin-bottom:8px">${d.html}</div><div class="muted" style="font-size:12.5px;margin-bottom:8px">입력: <span class="zh">${esc(v)}</span></div>`}
-     ${sentenceInfo(s)}
+     ${sentenceInfo(s)}${explainHTML(s)}
      ${ww.length?`<div class="meta"><span>복습 목록에 추가: <span class="zh">${ww.map(esc).join(', ')}</span></span></div><div class="muted" style="font-size:12px;margin-top:4px">입력 오류인지 청취 오류인지는 확실한 근거가 없어 구분하지 않아요.</div>`:''}
      <div class="meta"><span>⏱ ${(ms/1000).toFixed(1)}초</span><span>재생 ${plays}회</span>${qs.hints.length?`<span class="tag warn">힌트 ${qs.hints.length}</span>`:''}</div>
      <div class="row" style="margin-top:10px">${sayBtn(s.zh)}<button class="btn sm" data-slow="1">🐢 0.75×</button>${favBtn(s.zh,'이 문장 즐겨찾기',{from:'받아쓰기'})}</div>${navBtns(!ok)}`);
@@ -914,7 +1890,7 @@ function rBlank(Q){
     $$('.blank').forEach(b=>{b.textContent=s.words[+b.dataset.b];b.style.color=ok?'var(--ok)':'var(--ng)'});
     feedback(ok?'ok':'ng',`<div class="st">${ok?'정답 ✓':'정답과 달라요'}</div>
       <div class="muted" style="font-size:13px">빈칸 정답: <span class="zh" style="font-size:18px;color:var(--ink)">${idx.map(i=>esc(s.words[i])).join(' / ')}</span> · 내 답: <span class="zh">${esc(v)}</span></div>
-      <div style="margin-top:8px">${sentenceInfo(s)}</div>
+      <div style="margin-top:8px">${sentenceInfo(s)}</div>${explainHTML(s)}
       ${!ok?`<div class="selfgrade"><button class="btn sm" id="accOk">내 답도 자연스러워요 (정답 인정)</button></div>`:''}
       <div class="row" style="margin-top:10px">${sayBtn(s.zh)}${favBtn(s.zh,'이 문장 즐겨찾기',{from:'빈칸 채우기'})}</div>${navBtns(!ok)}`);
     bindNav();
@@ -1045,7 +2021,7 @@ function rComp(Q){
 function rSit(Q){
   const q=Q.q;const key='q:'+q.id;const meta={from:'이미지·상황',img:q.img,scn:q.id,cat:catOfScene(q.cat)};
   $('#qcard').innerHTML=`<div class="instr">장면을 보고 중국어 질문에 중국어로 답하세요. (한자 또는 영문 병음 · 주어 생략 가능)</div>
-   <div class="sceneimg"><img src="${esc(q.img)}" alt="" onerror="this.parentElement.classList.add('noimg')"><div class="ph">이미지를 불러오지 못했어요.<br>앱 폴더의 images 폴더를 확인해 주세요.<br><small>${esc(q.en)}</small></div></div>
+   <div class="sceneimg"><img src="${imgSrc(q.img)}" alt="" onerror="this.parentElement.classList.add('noimg')"><div class="ph">이미지를 불러오지 못했어요.<br><small>${esc(q.en)}</small></div></div>
    <div class="row"><div class="target" style="font-size:30px;margin:0">${esc(q.q)}</div><button class="btn sm" id="sSay">🔊</button><span class="sp"></span><span class="tag">${esc(q.cat)}</span></div>
    <div class="pyline" id="pyl"></div><div class="koline" id="kol"></div>
    ${inputHTML('중국어로 답하기 (한자 또는 병음)…')}
@@ -1084,7 +2060,7 @@ document.addEventListener('keydown',e=>{
   else if(e.altKey&&(e.key==='2'||e.code==='Digit2')){e.preventDefault();const b=$('#hKo')||$('#hEx');b&&!qs.done&&b.click()}
   else if(e.altKey&&e.code==='KeyR'){e.preventDefault();if(qs.replay)qs.replay();else{const s=qs.Q.s||(qs.Q.sid&&sById(qs.Q.sid));if(qs.Q.mode==='situation')speak(qs.Q.q.q);else if(s)speak(s.zh)}}
   else if(e.key==='Escape'&&!$('#modal').classList.contains('show')){endSession()}
-  else if(e.key==='Enter'&&qs.done&&!qs.pending&&e.target.id!=='ans'&&!e.target.closest('button')){e.preventDefault();nextQ()}
+  else if(e.key==='Enter'&&qs.done&&!qs.pending&&e.target.id!=='ans'&&!e.target.closest('button,summary,details')){e.preventDefault();nextQ()}
 });
 
 /* ---------- 세션 결과 ---------- */
@@ -1101,7 +2077,7 @@ function vSummary(){
    <div class="row sec"><button class="btn" id="smHome">대시보드</button><span class="sp"></span>${wrongQ.length?`<button class="btn" id="smWrong">틀린 문제만 다시 (${wrongQ.length})</button>`:''}<button class="btn pri" id="smAgain">같은 설정으로 한 번 더</button></div>`;
   $('#smHome').onclick=()=>go('home');
   const w=$('#smWrong');if(w)w.onclick=()=>startSession({qids:wrongQ});
-  $('#smAgain').onclick=()=>startSession(sess.opts.qids?{qids:sess.opts.qids}:sess.opts);
+  $('#smAgain').onclick=()=>{if(sess.opts.theme)return startThemeSession(sess.opts.theme);startSession(sess.opts.qids?{qids:sess.opts.qids}:sess.opts)};
 }
 
 /* =========================================================
@@ -1139,7 +2115,7 @@ function libList(){
   ${L.map(s=>{const lv=level(s.id);const r=S.reviews[s.id];return `<tr data-id="${s.id}">
    <td><button class="star ${s.fav?'on':''}" data-a="fav">★</button></td>
    <td><div class="zh" style="font-size:18px">${esc(s.zh)}</div><div class="py" style="font-size:13px">${esc(pyByWords(s))}</div><div class="muted" style="font-size:12.5px">${esc(s.ko||'')}</div></td>
-   <td><span class="tag">${esc(s.cat)}</span><div class="muted" style="font-size:12px;margin-top:3px">${'★'.repeat(s.lv)}${s.src==='user'?' · 직접 등록':''}</div></td>
+   <td><span class="tag">${esc(s.cat)}</span><div class="muted" style="font-size:12px;margin-top:3px">${'★'.repeat(s.lv)}${s.src==='user'?' · 직접 등록':''}</div>${metaOf(s).grammarTags.map(t=>{const g=GRAMMAR_TOPICS.find(x=>x.id===t);return g?`<span class="tag blue" style="margin:3px 3px 0 0">${esc(g.name)}</span>`:''}).join('')}</td>
    <td><span class="lv lv${lv}" title="${LVNAME[lv]}">Lv.${lv}</span>${r&&r.wrong?`<div class="muted" style="font-size:11.5px;margin-top:3px">오답 ${r.wrong}</div>`:''}</td>
    <td class="muted" style="font-size:13px">${r&&r.n?relDay(r.next):'-'}</td>
    <td><input type="checkbox" data-a="act" ${s.active?'checked':''}></td>
@@ -1208,6 +2184,65 @@ function editSentence(s){
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')});
 
 /* =========================================================
+   화면: 문장 따라 쓰기 — 테마/난이도 선택 (UP_001)
+   ========================================================= */
+const THEME_TYPES=[['random','랜덤 학습','기본 · 난이도만 골라 무작위로'],['grammar','문법 집중','문법 주제 하나를 집중 반복'],['situation','상황별 회화','일상·여행·회사 등 상황 카테고리'],
+ ['pattern','표현·패턴','데이터 준비 후 제공',1],['contrast','헷갈리는 표현','데이터 준비 후 제공',1],['review','맞춤 복습','추후 제공 (오답·즐겨찾기 활용)',1]];
+const THEME_MODES=[['copy','01 따라 쓰기'],['blank','04 빈칸 채우기'],['dictation','06 받아쓰기']];
+function copyCfg(){const c={type:'random',topic:'',sit:'',lv:'',count:10,modes:['copy'],...(S.settings.copyTheme||{})};if(!Array.isArray(c.modes)||!c.modes.length)c.modes=['copy'];return c}
+function themePool(c){return S.sentences.filter(s=>s.active&&(!c.lv||s.lv==c.lv)&&(c.type==='random'||(c.type==='grammar'&&!!c.topic&&metaOf(s).grammarTags.includes(c.topic))||(c.type==='situation'&&!!c.sit&&s.cat===c.sit)))}
+function themeName(c){if(!c)return '';if(c.type==='grammar'){const t=GRAMMAR_TOPICS.find(x=>x.id===c.topic);return '문법 집중 · '+(t?t.name:'')}if(c.type==='situation')return '상황별 · '+c.sit;return '랜덤'}
+function themeLabel(){const c=sess&&sess.opts&&sess.opts.theme;return c?`<span class="tag">${esc(themeName(c))}${c.lv?' · '+'★'.repeat(c.lv):''}</span>`:''}
+/* 최근에 덜 본 문장 우선 + 이미 고른 문장과 단어가 덜 겹치는 문장 우선 (중복 최소화) */
+function pickDiverse(pool,n){
+  const last=id=>{const r=S.reviews[id];return r?r.last:0};
+  const cand=shuffle(pool).sort((a,b)=>last(a.id)-last(b.id));const out=[],seen=new Set();
+  while(out.length<n&&cand.length){let bi=0,bs=-1;for(let i=0;i<Math.min(cand.length,8);i++){const w=cand[i].words||[];const sc=w.filter(x=>!seen.has(x)).length/Math.max(1,w.length);if(sc>bs){bs=sc;bi=i}}
+    const s=cand.splice(bi,1)[0];out.push(s);(s.words||[]).forEach(x=>seen.add(x))}
+  return out;
+}
+function startThemeSession(c,n){
+  const modes=(c.modes&&c.modes.length?c.modes:['copy']);
+  if(c.type==='random')return startSession({modes,lv:c.lv,count:n||c.count,theme:{...c}});
+  const pool=themePool(c);if(!pool.length)return toast('조건에 맞는 문장이 없어요');
+  const k=Math.min(pool.length,n||c.count);
+  const q=pickDiverse(pool,k).map((s,i)=>{const m=modes[i%modes.length];if(m==='blank'){const ix=pickBlank(s,S.settings.blankCount);if(ix)return 'blank:'+s.id+':'+ix.join(',');return 'copy:'+s.id}return (m==='dictation'?'dict:':'copy:')+s.id});
+  startSession({qids:q,theme:{...c}});
+}
+function vCopySetup(){
+  const c=copyCfg();
+  const keep=()=>{S.settings.copyTheme={...c};save()};
+  const lvs=[['','전체'],['1','★ 기초'],['2','★★ 중급'],['3','★★★ 심화']];
+  const render=()=>{
+    const pool=themePool(c);const n=pool.length;const need=Math.max(1,Math.min(60,+c.count||10));
+    let status='',canStart=true,startLabel='시작하기 ▶',startN=need;
+    if(c.type==='grammar'&&!c.topic){status='문법 주제를 하나 골라 주세요.';canStart=false}
+    else if(c.type==='situation'&&!c.sit){status='상황 카테고리를 하나 골라 주세요.';canStart=false}
+    else if(n===0){status='<span class="tag ng">0문장</span> 조건에 맞는 문장이 없어요. 난이도를 ‘전체’로 바꾸거나 다른 주제를 골라 보세요.';canStart=false}
+    else if(n<need){status=`<span class="tag warn">부족</span> 이 조건의 문장은 <b>${n}개</b>예요. ${n}문장으로 시작하거나 조건을 바꿔 보세요.`;startLabel=`${n}문장으로 시작 ▶`;startN=n}
+    else status=`<span class="tag ok">${n}문장</span> 중 <b>${need}문장</b>을 ${c.type==='random'?'무작위로':'단어가 겹치지 않게'} 출제해요.`;
+    $('#main').innerHTML=`<h1>문장 학습 · 테마 선택</h1><p class="sub">따라 쓰기·빈칸·받아쓰기는 같은 문장을 써요. 학습 방식과 난이도를 따로 고를 수 있고, 선택은 다음에 들어와도 그대로 남아요.</p>
+    <div class="card"><h2>학습 모드 <span class="muted" style="font-weight:400;font-size:13px">여러 개를 고르면 번갈아 출제</span></h2><div class="chips" id="thModes">${THEME_MODES.map(([k,l])=>`<button class="chip ${c.modes.includes(k)?'on':''}" data-m="${k}">${l}</button>`).join('')}</div></div>
+    <div class="card sec"><h2>학습 방식</h2><div class="th-type">${THEME_TYPES.map(([k,l,d,off])=>`<button class="th-btn ${c.type===k?'on':''}" data-t="${k}" ${off?'disabled':''}><b>${l}${off?' <span class="tag">준비 중</span>':''}</b><small>${d}</small></button>`).join('')}</div></div>
+    ${c.type==='grammar'?`<div class="card sec"><h2>문법 주제</h2><div class="th-topics">${GRAMMAR_TOPICS.map(t=>{const k=themePool({...c,topic:t.id}).length;return `<button class="th-btn ${c.topic===t.id?'on':''}" data-g="${t.id}"><span class="n">${k}</span><b>${t.name}</b><small class="zh">${t.desc}</small></button>`}).join('')}</div>
+      <p class="muted" style="font-size:12.5px;margin:10px 0 0">오른쪽 숫자는 현재 난이도 조건에서 출제할 수 있는 문장 수예요.</p></div>`:''}
+    ${c.type==='situation'?`<div class="card sec"><h2>상황</h2><div class="chips">${CATS.map(k=>`<button class="chip ${c.sit===k?'on':''}" data-s="${k}">${k} <small>${themePool({...c,sit:k}).length}</small></button>`).join('')}</div></div>`:''}
+    <div class="card sec"><h2>난이도 · 문제 수</h2><div class="row"><div class="chips" id="thLv">${lvs.map(([v,l])=>`<button class="chip ${c.lv===v?'on':''}" data-lv="${v}">${l} <small>${themePool({...c,lv:v}).length}</small></button>`).join('')}</div><span class="sp"></span>
+      <label class="row" style="gap:6px;font-size:13px">문제 수 <input type="number" id="thCnt" min="1" max="60" value="${need}" style="width:80px"></label></div></div>
+    <div class="row sec"><span id="thStatus" style="font-size:14px">${status}</span><span class="sp"></span><button class="btn" id="thMix">여러 모드 섞기</button><button class="btn pri" id="thGo" ${canStart?'':'disabled'} style="padding:11px 24px">${startLabel}</button></div>`;
+    $$('#thModes [data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(c.modes.includes(m)){if(c.modes.length>1)c.modes=c.modes.filter(x=>x!==m)}else c.modes=[...c.modes,m];keep();render()});
+    $$('[data-t]').forEach(b=>b.onclick=()=>{c.type=b.dataset.t;keep();render()});
+    $$('[data-g]').forEach(b=>b.onclick=()=>{c.topic=b.dataset.g;keep();render()});
+    $$('[data-s]').forEach(b=>b.onclick=()=>{c.sit=b.dataset.s;keep();render()});
+    $$('[data-lv]').forEach(b=>b.onclick=()=>{c.lv=b.dataset.lv;keep();render()});
+    $('#thCnt').onchange=e=>{c.count=Math.max(1,Math.min(60,+e.target.value||10));keep();render()};
+    $('#thMix').onclick=()=>go('setup');
+    $('#thGo').onclick=()=>{if(canStart)startThemeSession(c,startN)};
+  };
+  render();
+}
+
+/* =========================================================
    화면: 즐겨찾기
    ========================================================= */
 let favModes=new Set(['copy','blank','dictation']);
@@ -1225,7 +2260,7 @@ function vFavs(){
    <div class="row" style="margin-top:14px"><span class="muted" style="font-size:13px">${L.length}문장${sc?` · 이미지 장면 ${sc}개`:''}</span><span class="sp"></span><button class="btn pri" id="fvGo" ${L.length?'':'disabled'}>학습 시작 ▶</button></div></div>
   <div class="card sec">${L.length?`<table><tr><th style="width:28px"></th><th>문장</th><th>출처</th><th>숙련도</th><th style="width:130px"></th></tr>
    ${L.map(x=>{const lv=level(x.id);return `<tr data-id="${x.id}"><td><button class="star on" data-a="unfav" title="즐겨찾기 해제">★</button></td>
-    <td><div class="row" style="gap:12px;flex-wrap:nowrap">${x.img?`<img class="thumb" src="${esc(x.img)}" alt="" onerror="this.remove()">`:''}<div><div class="zh" style="font-size:18px">${esc(x.zh)}</div><div class="py" style="font-size:13px">${esc(pyByWords(x)||pyOf(x.zh))}</div>${x.ko?`<div class="muted" style="font-size:12.5px">${esc(x.ko)}</div>`:''}</div></div></td>
+    <td><div class="row" style="gap:12px;flex-wrap:nowrap">${x.img?`<img class="thumb" src="${imgSrc(x.img)}" alt="" onerror="this.remove()">`:''}<div><div class="zh" style="font-size:18px">${esc(x.zh)}</div><div class="py" style="font-size:13px">${esc(pyByWords(x)||pyOf(x.zh))}</div>${x.ko?`<div class="muted" style="font-size:12.5px">${esc(x.ko)}</div>`:''}</div></div></td>
     <td><span class="tag">${esc(x.from||(x.src==='builtin'?'기본 문장':'라이브러리'))}</span><div class="muted" style="font-size:12px;margin-top:3px">${esc(x.cat)}</div></td>
     <td><span class="lv lv${lv}" title="${LVNAME[lv]}">Lv.${lv}</span></td>
     <td style="white-space:nowrap"><button class="btn sm" data-a="say">🔊</button> <button class="btn sm" data-a="one">이 문장 학습</button></td></tr>`}).join('')}</table>`:'<div class="empty">아직 즐겨찾기한 문장이 없어요.<br>문제를 풀 때 ☆ 버튼을 눌러 보세요.</div>'}</div>`;
@@ -1242,10 +2277,10 @@ function vFavs(){
    화면: 업데이트 내역
    ========================================================= */
 function vChangelog(){
-  $('#main').innerHTML=`<h1>업데이트 내역</h1><p class="sub">현재 버전 <b>v${APP_VERSION}</b>. 이전 버전 파일은 앱 폴더의 <code>versions/</code> 안에 버전별로 보관돼요.</p>
+  $('#main').innerHTML=`<h1>업데이트 내역</h1><p class="sub">현재 버전 <b>v${APP_VERSION}</b>. 버전별 HTML은 Google Drive ‘빌드’ 폴더의 버전 폴더(v1.0.0, v1.1.0 …)에 보관돼요.</p>
   ${CHANGELOG.map((c,i)=>`<div class="card ${i?'sec':''}"><div class="row"><span class="cl-v">v${c.v}</span>${i===0?'<span class="tag ok">현재</span>':''}<span class="muted" style="font-size:13px">${c.date}</span><span class="sp"></span><b>${esc(c.title)}</b></div>
    <div style="margin-top:10px">${c.items.map(([id,k,t])=>`<div class="cl-item"><span class="muted" style="font-family:var(--mono);font-size:12.5px">${esc(id)}</span><span><span class="tag ${k==='신규'?'blue':k==='수정'?'ng':'warn'}">${esc(k)}</span></span><span>${esc(t)}</span></div>`).join('')}</div>
-   ${i>0?`<p class="muted" style="font-size:12.5px;margin:10px 0 0">이 버전 파일: <code>versions/v${c.v}/index.html</code> — 학습 데이터는 같은 브라우저 저장소를 함께 쓰니 비교 확인용으로만 열어 주세요.</p>`:''}</div>`).join('')}`;
+   ${i>0?`<p class="muted" style="font-size:12.5px;margin:10px 0 0">이 버전 파일: Drive ‘빌드/v${c.v}/Ch_flow_v${c.v}.html’ — 학습 데이터는 같은 브라우저 저장소를 함께 쓰니 비교 확인용으로만 열어 주세요.</p>`:''}</div>`).join('')}`;
 }
 function showWhatsNew(){
   if(S.seenVersion===APP_VERSION)return;
