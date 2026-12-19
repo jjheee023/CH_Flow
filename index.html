@@ -208,8 +208,10 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 /* =========================================================
    버전 · 업데이트 내역
    ========================================================= */
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.3.2';
 const CHANGELOG=[
+ {v:'1.3.2',date:'2026-12-19',title:'정답이어도 다시 입력',items:[
+  ['UX','개선','정답·오답 상관없이 결과 화면에 ‘다시 입력’ 표시 (Shift+Enter). 같은 문제를 반복 연습 가능']]},
  {v:'1.3.1',date:'2026-12-19',title:'결과 화면 버튼 위치 · 다시 입력 단축키',items:[
   ['UX','개선','‘다시 입력’·‘다음’ 버튼을 입력창 바로 아래 힌트 줄 오른쪽으로 옮김 (결과 상자 맨 아래에서 이동)'],
   ['UX','신규','틀린 뒤 Shift+Enter로 다시 입력, Enter로 다음 문제']]},
@@ -1682,7 +1684,7 @@ function renderQ(){
   $('#main').innerHTML=`
    <div class="qtop"><span class="tag blue">${m.n} ${m.name}</span>${themeLabel()}${qFavTop(Q)}<div class="prog"><i style="width:${sess.i/sess.q.length*100}%"></i></div><span class="muted" style="font-size:13px">${sess.i+1} / ${sess.q.length}</span><button class="btn sm ghost" id="qEnd">종료 <kbd>Esc</kbd></button></div>
    <div class="qcard" id="qcard"></div>
-   <div class="keys"><kbd>Enter</kbd> 제출·다음 &nbsp; <kbd>Shift</kbd>+<kbd>Enter</kbd> 틀린 문제 다시 입력 &nbsp; <kbd>Alt</kbd>+<kbd>1</kbd> 병음 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>2</kbd> 뜻 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>R</kbd> 음성 재생 &nbsp; IME 조합 중 Enter는 제출되지 않아요</div>`;
+   <div class="keys"><kbd>Enter</kbd> 제출·다음 &nbsp; <kbd>Shift</kbd>+<kbd>Enter</kbd> 같은 문제 다시 입력 &nbsp; <kbd>Alt</kbd>+<kbd>1</kbd> 병음 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>2</kbd> 뜻 힌트 &nbsp; <kbd>Alt</kbd>+<kbd>R</kbd> 음성 재생 &nbsp; IME 조합 중 Enter는 제출되지 않아요</div>`;
   $('#qEnd').onclick=endSession;bindFav($('.qtop'));
   ({copy:rCopy,dictation:rDict,blank:rBlank,transform:rTrans,complete:rComp,situation:rSit})[Q.mode](Q);
 }
@@ -1730,7 +1732,7 @@ function feedback(cls,html){
 function lock(ok){qs.done=true;const el=$('#ans');if(el){el.readOnly=true;el.classList.add(ok?'okb':'ngb');el.focus()}}
 function nextQ(){speechSynthesis&&speechSynthesis.cancel();sess.i++;renderQ()}
 function retryQ(){renderQ()}
-function navBtns(retry){qs.retry=!!retry;return ''}
+function navBtns(retry){qs.retry=true;return ''} /* v1.3.2: 정답이어도 다시 입력 가능 */
 function bindNav(){bindFav($('#fb')||document);bindGx();const box=$('#qActs');if(box&&qs.done){box.innerHTML=(qs.retry?'<button class="btn" id="fbRetry">↺ 다시 입력 <kbd>Shift</kbd>+<kbd>Enter</kbd></button>':'')+'<button class="btn pri" id="fbNext">다음 <kbd class="kw">Enter</kbd></button>'}const n=$('#fbNext');if(n)n.onclick=nextQ;const r=$('#fbRetry');if(r)r.onclick=retryQ;$$('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say))}
 function sayBtn(t){return `<button class="btn sm" data-say="${esc(t)}">🔊 듣기</button>`}
 
